@@ -1,5 +1,5 @@
 import Head from 'next/head';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/router';
 import { getPortalFileData } from '../lib/supabase-config';
 
@@ -25,14 +25,14 @@ const normalizePhone = (raw) =>
     .replace(/^(00)?20/, '')
     .replace(/^0+/, '');
 
-// يقبل كود القضية JELR أو كود الخدمة المهنية RE/CO/AD، ويوحّد الشرطات المنسوخة.
+// يقبل كود المكتب (MJ / AJ / Q / JELR / RE / CO / AD ...) ويوحّد الشرطات المنسوخة.
 const normalizeCode = (raw) => {
   const cleaned = toEnglishDigits(raw)
     .trim()
     .toUpperCase()
     .replace(/[\u2010-\u2015\u2212]/g, '-')
     .replace(/\s+/g, '');
-  return /^(JELR|MA|RE|CO|AD)-/.test(cleaned) ? cleaned : `JELR-${cleaned}`;
+  return /^[A-Z]{1,6}-/.test(cleaned) ? cleaned : `MJ-${cleaned}`;
 };
 
 export default function ClientInquiry() {
@@ -48,6 +48,17 @@ export default function ClientInquiry() {
   const consentRef = useRef(null);
   const attempts = useRef(0);
   const lockUntil = useRef(0);
+
+  // تعبئة الكود والهاتف تلقائياً عند فتح الرابط من واتساب أو باركود QR
+  useEffect(() => {
+    if (!router.isReady) return;
+    if (typeof router.query.code === 'string' && router.query.code.trim()) {
+      setCode(router.query.code.trim().toUpperCase());
+    }
+    if (typeof router.query.phone === 'string' && router.query.phone.trim()) {
+      setPhone(normalizePhone(router.query.phone));
+    }
+  }, [router.isReady, router.query.code, router.query.phone]);
 
   // ملاحظة: هذا تقييد شكلي في المتصفح فقط. الحماية الفعلية من التخمين
   // يجب أن تكون في الخادم (تحديد عدد المحاولات لكل IP ولكل رقم هاتف).
@@ -188,7 +199,7 @@ export default function ClientInquiry() {
                     autoComplete="off"
                     autoCapitalize="characters"
                     spellCheck={false}
-                    placeholder="JELR-26-0001-ABC123"
+                    placeholder="MJ-26-7K9P2M"
                     value={code}
                     onChange={(e) => setCode(e.target.value.toUpperCase())}
                     aria-invalid={errors.code ? 'true' : undefined}
@@ -196,7 +207,7 @@ export default function ClientInquiry() {
                   />
                 </div>
                 <p id="cp-code-hint" className="cp-hint">
-                  كود القضية يبدأ بـ <bdi>JELR</bdi>، وكود الخدمة المهنية يبدأ بـ <bdi>RE</bdi> أو <bdi>CO</bdi> أو <bdi>AD</bdi>.
+                  أدخل الكود كما وصلك من المكتب (مثال: <bdi>MJ-26-7K9P2M</bdi>).
                 </p>
                 {errors.code && <p id="cp-code-err" className="cp-error">{errors.code}</p>}
               </div>
