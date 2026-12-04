@@ -474,6 +474,7 @@ export default function ClientInquiryResult() {
   const fileType = data.file_type || 'judicial';
   const file = data.file || data.case;
   const isJudicial = fileType === 'judicial';
+  const displayCode = file.main_file_code || file.file_code || file.case_code || '';
 
   const todayStart = new Date().setHours(0, 0, 0, 0);
   const tomorrowStart = todayStart + 24 * 60 * 60 * 1000;
@@ -486,7 +487,7 @@ export default function ClientInquiryResult() {
   let view;
 
   if (isJudicial) {
-    const sessions = sortByDateDesc(data.sessions, 'session_date');
+    const sessions = sortByDateDesc(data.sessions || data.events, 'session_date');
     const status = (sessions[0] && sessions[0].case_status) || 'جديدة';
     const lastHeld = sessions.find(isHeld);
     const upcoming = sessions.filter((s) => !isHeld(s)).pop();
@@ -497,7 +498,7 @@ export default function ClientInquiryResult() {
       pageTitle: 'نتيجة الاستعلام | جاد الرب',
       kind: KIND_LABELS.judicial,
       badge: val(file.client_role, 'عميل'),
-      code: file.case_code || '',
+      code: displayCode,
       summary: {
         main: {
           label: 'الجلسة القادمة',
@@ -525,12 +526,12 @@ export default function ClientInquiryResult() {
         ],
       },
       facts: [
-        { label: 'كود القضية', value: val(file.case_code, 'غير متاح'), ltr: true },
+        { label: 'كود القضية', value: val(displayCode, 'غير متاح'), ltr: true },
         { label: 'رقم القضية', value: val(caseNo) },
         { label: 'المحكمة', value: val(file.court_name) },
         { label: 'الدائرة', value: val(file.circuit) },
         { label: 'اسم الخصم', value: val(file.opponent_name) },
-        { label: 'موضوع الدعوى', value: val(file.case_subject), wide: true },
+        { label: 'موضوع الدعوى', value: val(file.case_subject || file.title || file.description), wide: true },
       ],
       timeline: {
         title: 'سجل الجلسات',
@@ -559,7 +560,7 @@ export default function ClientInquiryResult() {
       pageTitle: 'متابعة الخدمة المهنية | جاد الرب',
       kind: KIND_LABELS[fileType] || 'ملف مهني',
       badge: 'خدمة مهنية',
-      code: file.file_code || '',
+      code: displayCode,
       summary: {
         main: { label: 'الحالة الحالية', value: val(file.status, 'قيد الإجراء'), note: null },
         side: [
@@ -568,7 +569,7 @@ export default function ClientInquiryResult() {
         ],
       },
       facts: [
-        { label: 'كود الملف', value: val(file.file_code, 'غير متاح'), ltr: true },
+        { label: 'كود الملف', value: val(displayCode, 'غير متاح'), ltr: true },
         { label: 'اسم الخدمة', value: val(file.title) },
         ...(file.description ? [{ label: 'وصف الخدمة', value: file.description, wide: true }] : []),
       ],
