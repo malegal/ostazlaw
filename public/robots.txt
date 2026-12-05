@@ -1,9 +1,7 @@
-# *
 User-agent: *
 Allow: /
+Disallow: /client-inquiry-result
+Disallow: /api/
 
-# Host
 Host: https://jadelrablaw.vercel.app/
-
-# Sitemaps
 Sitemap: https://jadelrablaw.vercel.app/sitemap.xml
