@@ -1,82 +1,87 @@
+import { useState, useMemo } from 'react';
 import Layout from '../components/Layout';
 import Head from 'next/head';
 import Link from 'next/link';
-// نستخدم مصدري المحتوى الحاليين دون نقل أو تغيير ملفات الأخبار والمقالات.
 import { getAllArticles, getAllNews } from '../lib/github';
 import Icon from '../components/Icon';
+import {
+  SITE_URL,
+  OG_IMAGE,
+  ORGANIZATION_SCHEMA,
+  FOUNDER_SCHEMA,
+  WEBSITE_SCHEMA,
+} from '../lib/seo';
 
-// الصفحة الموحّدة تعرض الأخبار والمكتبة في وجهة واحدة مع الحفاظ على بطاقات كل قسم.
+const ARTICLE_CATEGORIES = [
+  { value: '', label: 'كل التصنيفات' },
+  { value: 'general', label: 'عام' },
+  { value: 'civil', label: 'مدني' },
+  { value: 'commercial', label: 'تجاري' },
+  { value: 'criminal', label: 'جنائي' },
+  { value: 'family', label: 'أحوال شخصية' },
+  { value: 'administrative', label: 'إداري' },
+  { value: 'constitutional', label: 'دستوري' },
+  { value: 'labor', label: 'عمالي' },
+  { value: 'arbitration', label: 'تحكيم' },
+];
+
 export default function NewsArchive({ newsItems, articles }) {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('');
+
+  const filteredNews = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return newsItems;
+    return newsItems.filter(
+      (item) =>
+        (item.title || '').toLowerCase().includes(q) ||
+        (item.description || '').toLowerCase().includes(q)
+    );
+  }, [newsItems, searchQuery]);
+
+  const filteredArticles = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return articles.filter((article) => {
+      const matchSearch =
+        !q ||
+        (article.title || '').toLowerCase().includes(q) ||
+        (article.description || '').toLowerCase().includes(q);
+      const matchCat = !selectedCategory || (article.category || 'general') === selectedCategory;
+      return matchSearch && matchCat;
+    });
+  }, [articles, searchQuery, selectedCategory]);
+
   return (
     <Layout>
       <Head>
         <title>الأخبار والمكتبة | جاد الرب للمحاماة والاستشارات القانونية</title>
         <meta name="description" content="الأخبار والمقالات والدراسات القانونية التي تنشرها جاد الرب للمحاماة والاستشارات القانونية." />
-        <link rel="canonical" href="https://ostazlaw.vercel.app/news-archive" />
+        <link rel="canonical" href={`${SITE_URL}/news-archive`} />
         <meta property="og:title" content="الأخبار والمكتبة | جاد الرب للمحاماة والاستشارات القانونية" />
         <meta property="og:description" content="الأخبار والمقالات والدراسات القانونية التي تنشرها جاد الرب للمحاماة والاستشارات القانونية." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://ostazlaw.vercel.app/news-archive" />
-        <meta property="og:image" content="https://ostazlaw.vercel.app/og-image.jpg" />
+        <meta property="og:url" content={`${SITE_URL}/news-archive`} />
+        <meta property="og:image" content={OG_IMAGE} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://ostazlaw.vercel.app/og-image.jpg" />
+        <meta name="twitter:image" content={OG_IMAGE} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@graph": [
-              {
-                "@type": "LegalService",
-                "@id": "https://ostazlaw.vercel.app/#organization",
-                "name": "جاد الرب للمحاماة والاستشارات القانونية",
-                "alternateName": "JAD ELRAB",
-                "description": "مكتب محاماة مصرية تقدم خدمات المحاماة والاستشارات القانونية للأفراد والشركات.",
-                "url": "https://ostazlaw.vercel.app/",
-                "email": "ma.law.firm@outlook.com",
-                "telephone": "+201101076000",
-                "areaServed": { "@type": "Country", "name": "مصر" },
-                "availableLanguage": ["Arabic", "English"],
-                "sameAs": [
-                  "https://www.facebook.com/malegal",
-                  "https://x.com/mahmoud_a_hamyd",
-                  "https://www.linkedin.com/in/mahmoud-abdel-hamid-0a4664374"
-                ],
-                "address": {
-                  "@type": "PostalAddress",
-                  "addressLocality": "أسوان",
-                  "addressCountry": "مصر"
-                }
-              },
-              {
-                "@type": "Person",
-                "@id": "https://ostazlaw.vercel.app/#founder",
-                "name": "محمود عبد الحميد جاد الرب",
-                "jobTitle": "المحامي بالنقض والدستورية والإدارية العليا",
-                "worksFor": { "@id": "https://ostazlaw.vercel.app/#organization" },
-                "url": "/about",
-                "image": {
-                  "@type": "ImageObject",
-                  "url": "/mahmoud-abdel-hamid-lawyer-portrait.webp",
-                  "caption": "الأستاذ محمود عبد الحميد جاد الرب – المحامي بالنقض والدستورية والإدارية العليا"
-                }
-              },
+              ORGANIZATION_SCHEMA,
+              FOUNDER_SCHEMA,
               {
                 "@type": "CollectionPage",
-                "@id": "https://ostazlaw.vercel.app/news-archive#webpage",
-                "url": "https://ostazlaw.vercel.app/news-archive",
+                "@id": `${SITE_URL}/news-archive#webpage`,
+                "url": `${SITE_URL}/news-archive`,
                 "name": "الأخبار والمكتبة",
                 "description": "الأخبار والمقالات والدراسات القانونية التي تنشرها جاد الرب.",
-                "isPartOf": { "@id": "https://ostazlaw.vercel.app/#website" },
-                "about": { "@id": "https://ostazlaw.vercel.app/#organization" }
+                "isPartOf": { "@id": `${SITE_URL}/#website` },
+                "about": { "@id": `${SITE_URL}/#organization` }
               },
-              {
-                "@type": "WebSite",
-                "@id": "https://ostazlaw.vercel.app/#website",
-                "name": "جاد الرب للمحاماة والاستشارات القانونية",
-                "url": "https://ostazlaw.vercel.app/",
-                "description": "مكتب محاماة مصرية تقدم خدمات المحاماة والاستشارات القانونية."
-              }
+              WEBSITE_SCHEMA
             ]
           })
         }} />
@@ -90,28 +95,46 @@ export default function NewsArchive({ newsItems, articles }) {
           <div className="hero-title-wrap reveal">
             <span className="en-tag">News &amp; Library</span>
             <h1>الأخبار <span className="gold-text">والمكتبة</span></h1>
-            {/* العنوان الفرعي يعرّف نطاق الصفحة قبل تقسيمها إلى قسمي الأخبار والمقالات. */}
             <p className="sub">الأخبار والمقالات</p>
+            <div className="archive-filter-bar">
+              <div className="archive-search-wrap">
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="ابحث في الأخبار والمقالات القانونية..."
+                  aria-label="ابحث في الأخبار والمقالات"
+                />
+              </div>
+              <select
+                value={selectedCategory}
+                onChange={(e) => setSelectedCategory(e.target.value)}
+                aria-label="تصفية المقالات حسب التصنيف"
+              >
+                {ARTICLE_CATEGORIES.map((c) => (
+                  <option key={c.value || 'all'} value={c.value}>{c.label}</option>
+                ))}
+              </select>
+            </div>
           </div>
         </div>
       </section>
 
       <section className="blog-section" aria-label="الأخبار والمستجدات">
         <div className="inner">
-          {/* القسم الأول مخصص للأخبار والمستجدات مع نفس شبكة البطاقات المعتمدة. */}
           <div className="section-heading">
             <span className="eyebrow">● الأخبار والمستجدات</span>
             <h2>الأخبار والمستجدات</h2>
             <p>آخر أخبار وإنجازات جاد الرب وتطورات العمل القانوني.</p>
           </div>
           <div className="experience-grid">
-            {newsItems.length === 0 ? (
+            {filteredNews.length === 0 ? (
               <div className="col-span-full text-center py-16">
                 <Icon name="newspaper" style={{ fontSize: '3rem', opacity: '0.3', marginBottom: '1rem' }} />
-                <p className="text-charcoal/50">لا توجد أخبار حالياً.</p>
+                <p className="text-charcoal/50">لا توجد أخبار مطابقة حالياً.</p>
               </div>
             ) : (
-              newsItems.map((item) => {
+              filteredNews.map((item) => {
                 const badgeColors = {
                   'إنجاز قضائي': { background: 'var(--matte-gold)', color: '#000' },
                   'فعالية': { background: 'var(--deep-navy)', color: '#fff' },
@@ -141,14 +164,12 @@ export default function NewsArchive({ newsItems, articles }) {
         </div>
       </section>
 
-      {/* فاصل بصري يوضح انتقال المستخدم من الأخبار إلى المكتبة دون إنشاء صفحة أو شريط جديد. */}
       <div className="content-divider" aria-hidden="true">
         <span className="divider-line"></span>
         <span className="divider-icon"><Icon name="book-open" /></span>
         <span className="divider-line"></span>
       </div>
 
-      {/* قسم المكتبة القانونية داخل نفس الصفحة لتجميع المحتوى التحريري في وجهة واحدة. */}
       <section className="blog-section library-section" aria-label="المقالات والآراء">
         <div className="inner">
           <div className="section-heading">
@@ -157,13 +178,13 @@ export default function NewsArchive({ newsItems, articles }) {
             <p>اطلع على أحدث ما ننشره من مقالات ودراسات في مجال القانون المصري.</p>
           </div>
           <div className="blog-grid">
-            {articles.length === 0 ? (
+            {filteredArticles.length === 0 ? (
               <div className="col-span-full text-center py-16">
                 <Icon name="book-open" style={{ fontSize: '3rem', opacity: '0.3', marginBottom: '1rem' }} />
-                <p className="text-charcoal/50">لا توجد مقالات قانونية حالياً</p>
+                <p className="text-charcoal/50">لا توجد مقالات قانونية مطابقة حالياً</p>
               </div>
             ) : (
-              articles.map((article) => (
+              filteredArticles.map((article) => (
                 <div key={article.slug} className="blog-card reveal">
                   <div className="card-body">
                     <span className="badge">دراسة قانونية</span>
@@ -189,15 +210,21 @@ export default function NewsArchive({ newsItems, articles }) {
         @keyframes orbFloat { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(40px, -30px) scale(1.05); } }
         .hero-blog .hero-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; width: 100%; }
         .hero-blog .hero-title-wrap { text-align: center; }
-        .hero-blog .hero-title-wrap .en-tag { font-size: 0.65rem; font-weight: 800; letter-spacing: 0.4em; text-transform: uppercase; color: var(--matte-gold); opacity: 0.5; display: block; margin-bottom: 0.3rem; }
+        .hero-blog .hero-title-wrap .en-tag { font-size: 0.65rem; font-weight: 800; letter-spacing: 0.4em; text-transform: uppercase; color: var(--matte-gold); opacity: 0.7; display: block; margin-bottom: 0.3rem; }
         .hero-blog .hero-title-wrap h1 { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 900; color: #fff; line-height: 1.1; }
         .hero-blog .hero-title-wrap h1 .gold-text { color: var(--matte-gold); }
-        .hero-blog .hero-title-wrap .sub { font-size: clamp(1rem, 1.3vw, 1.2rem); font-weight: 400; color: rgba(255,255,255,0.5); max-width: 700px; margin: 0.8rem auto 0; line-height: 1.7; }
+        .hero-blog .hero-title-wrap .sub { font-size: clamp(1rem, 1.3vw, 1.2rem); font-weight: 400; color: rgba(255,255,255,0.65); max-width: 700px; margin: 0.8rem auto 0; line-height: 1.7; }
+        .archive-filter-bar { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; max-width: 640px; margin: 1.6rem auto 0; }
+        .archive-search-wrap { flex: 1; min-width: 220px; }
+        .archive-filter-bar input, .archive-filter-bar select { width: 100%; padding: 0.7rem 1rem; border-radius: 10px; border: 1px solid rgba(176,141,87,0.35); background: rgba(255,255,255,0.08); color: #fff; font-size: 0.92rem; outline: none; }
+        .archive-filter-bar input::placeholder { color: rgba(255,255,255,0.55); }
+        .archive-filter-bar select { width: auto; min-width: 160px; cursor: pointer; }
+        .archive-filter-bar select option { color: #0B111B; background: #fff; }
+        .archive-filter-bar input:focus, .archive-filter-bar select:focus { border-color: var(--matte-gold); background: rgba(255,255,255,0.12); }
         .blog-section { padding: 5rem 2rem; background: var(--warm-off-white); }
         .content-divider { display: flex; align-items: center; gap: 1rem; padding: 0 2rem; background: var(--warm-off-white); color: var(--matte-gold); }
         .divider-line { flex: 1; height: 1px; background: rgba(176,141,87,0.35); }
         .divider-icon { width: 2.3rem; height: 2.3rem; border: 1px solid rgba(176,141,87,0.45); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; font-size: 0.95rem; background: var(--section-light, #fff); }
-        /* يفصل بصريًا بين الأخبار والمكتبة مع إبقاء الصفحة والهوية البصرية موحّدة. */
         .library-section { background: var(--section-light, #fff); border-top: 1px solid rgba(176,141,87,0.08); }
         .section-heading { max-width: 1200px; margin: 0 auto 2rem; text-align: center; }
         .section-heading .eyebrow { color: var(--matte-gold); font-weight: 700; }
@@ -230,7 +257,6 @@ export default function NewsArchive({ newsItems, articles }) {
 }
 
 export async function getStaticProps() {
-  // تحميل المصدرين معًا يحافظ على ملفات المحتوى الحالية ويجمع عرضهما في صفحة واحدة.
   const [newsItems, articles] = await Promise.all([getAllNews(), getAllArticles()]);
   const processedNews = newsItems.map((n) => ({ ...n, date: n.date ? new Date(n.date).toISOString() : null }));
   const processedArticles = articles.map((a) => ({ ...a, date: a.date ? new Date(a.date).toISOString() : null }));

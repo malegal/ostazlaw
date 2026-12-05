@@ -6,6 +6,13 @@ import { getAllArticles, getAllNews } from '../lib/github';
 import ArticleCard from '../components/ArticleCard';
 import NewsCard from '../components/NewsCard';
 import Icon from '../components/Icon';
+import {
+  SITE_URL,
+  OG_IMAGE,
+  ORGANIZATION_SCHEMA,
+  FOUNDER_SCHEMA,
+  WEBSITE_SCHEMA,
+} from '../lib/seo';
 
 export default function Home({ articles, news }) {
   const latestArticles = articles && articles.length > 0 ? articles.slice(0, 3) : [];
@@ -14,35 +21,49 @@ export default function Home({ articles, news }) {
   return (
     <Layout>
       <Head>
-        {/* SEO/AEO: هذه البيانات تستهدف البحث المحلي في أسوان وتشرح للمحركات هوية المكتب وخدماته؛ حافظ على اتساقها مع صفحة خدماتنا والتخصصات عند أي تعديل. */}
-        {/* الاسم الرسمي الكامل "مكتب جاد الرب للمحاماة والاستشارات القانونية" يُستخدم في العناصر الرسمية (title, schema)
-            بينما يبقى شعار الهيرو "جاد الرب للمحاماة" أخف بصريًا كاسم برانديد ظاهر للزائر */}
         <title>مكتب محاماة في أسوان للاستشارات والعقود والعقارات | جاد الرب</title>
         <meta name="description" content="مكتب جاد الرب للمحاماة في أسوان يقدم الاستشارات القانونية والتمثيل القضائي للأفراد والشركات والمستثمرين في العقود والعقارات والمنازعات المدنية والخدمات القانونية للأعمال في مصر." />
-        <link rel="canonical" href="https://ostazlaw.vercel.app/" />
+        <link rel="canonical" href={`${SITE_URL}/`} />
         <meta property="og:title" content="مكتب محاماة في أسوان | جاد الرب للمحاماة والاستشارات القانونية" />
         <meta property="og:description" content="استشارات وتمثيل قانوني للأفراد والشركات والمستثمرين في العقود والعقارات والمنازعات المدنية والخدمات القانونية للأعمال." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://ostazlaw.vercel.app/" />
-        <meta property="og:image" content="https://ostazlaw.vercel.app/og-image.jpg" />
+        <meta property="og:url" content={`${SITE_URL}/`} />
+        <meta property="og:image" content={OG_IMAGE} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:locale" content="ar_EG" />
         <meta property="og:site_name" content="JAD ELRAB" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://ostazlaw.vercel.app/og-image.jpg" />
+        <meta name="twitter:image" content={OG_IMAGE} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@graph": [
-              { "@type": "LegalService", "@id": "https://ostazlaw.vercel.app/#organization", "name": "مكتب جاد الرب للمحاماة والاستشارات القانونية", "alternateName": "JAD ELRAB", "description": "مكتب محاماة مصري مقره أسوان، يقدم الاستشارات والتمثيل القانوني وصياغة العقود للأفراد والشركات والمستثمرين في مختلف محافظات مصر.", "url": "https://ostazlaw.vercel.app/", "email": "ma.law.firm@outlook.com", "telephone": "+201101076000", "areaServed": [{ "@type": "City", "name": "أسوان" }, { "@type": "Country", "name": "مصر" }], "availableLanguage": ["Arabic", "English"], "sameAs": ["https://www.facebook.com/malegal", "https://x.com/mahmoud_a_hamyd", "https://www.linkedin.com/in/mahmoud-abdel-hamid-0a4664374"], "address": { "@type": "PostalAddress", "addressLocality": "أسوان", "addressCountry": "EG" }, "priceRange": "$$" },
-              { "@type": "Person", "@id": "https://ostazlaw.vercel.app/#founder", "name": "محمود عبد الحميد جاد الرب", "jobTitle": "المحامي بالنقض والدستورية والإدارية العليا", "worksFor": { "@id": "https://ostazlaw.vercel.app/#organization" }, "url": "/about", "image": { "@type": "ImageObject", "url": "/mahmoud-abdel-hamid-lawyer-portrait.webp", "caption": "الأستاذ محمود عبد الحميد جاد الرب – المحامي بالنقض والدستورية والإدارية العليا" } },
-              { "@type": "WebPage", "@id": "https://ostazlaw.vercel.app/#webpage", "url": "https://ostazlaw.vercel.app/", "name": "مكتب محاماة في أسوان – جاد الرب للمحاماة", "description": "خدمات قانونية للأفراد والشركات والمستثمرين في أسوان ومختلف محافظات مصر.", "isPartOf": { "@id": "https://ostazlaw.vercel.app/#website" }, "about": { "@id": "https://ostazlaw.vercel.app/#organization" }, "primaryImageOfPage": { "@type": "ImageObject", "url": "/mahmoud-abdel-hamid-lawyer-portrait.webp", "caption": "الأستاذ محمود عبد الحميد جاد الرب – المحامي بالنقض والدستورية والإدارية العليا" } },
-              { "@type": "BreadcrumbList", "@id": "https://ostazlaw.vercel.app/#breadcrumb", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://ostazlaw.vercel.app/" }] },
-              { "@type": "WebSite", "@id": "https://ostazlaw.vercel.app/#website", "name": "مكتب جاد الرب للمحاماة والاستشارات القانونية", "url": "https://ostazlaw.vercel.app/", "description": "مكتب محاماة مصري يقدم استشارات وتمثيلاً قضائياً وحلولاً قانونية." },
+              ORGANIZATION_SCHEMA,
+              FOUNDER_SCHEMA,
+              {
+                "@type": "WebPage",
+                "@id": `${SITE_URL}/#webpage`,
+                "url": `${SITE_URL}/`,
+                "name": "مكتب محاماة في أسوان – جاد الرب للمحاماة",
+                "description": "خدمات قانونية للأفراد والشركات والمستثمرين في أسوان ومختلف محافظات مصر.",
+                "isPartOf": { "@id": `${SITE_URL}/#website` },
+                "about": { "@id": `${SITE_URL}/#organization` },
+                "primaryImageOfPage": {
+                  "@type": "ImageObject",
+                  "url": `${SITE_URL}/mahmoud-abdel-hamid-lawyer-portrait.webp`,
+                  "caption": "الأستاذ محمود عبد الحميد جاد الرب – المحامي بالنقض والدستورية والإدارية العليا"
+                }
+              },
+              {
+                "@type": "BreadcrumbList",
+                "@id": `${SITE_URL}/#breadcrumb`,
+                "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "الرئيسية", "item": `${SITE_URL}/` }]
+              },
+              WEBSITE_SCHEMA,
               {
                 "@type": "FAQPage",
-                "@id": "https://ostazlaw.vercel.app/#faq-segments",
+                "@id": `${SITE_URL}/#faq-segments`,
                 "mainEntity": [
                   {
                     "@type": "Question",
@@ -66,9 +87,6 @@ export default function Home({ articles, news }) {
         }} />
       </Head>
 
-      {/* الهيرو: عنوان واحد + سطر قيمة مدمج + زر إجراء واحد. بلا أي عناصر تفاعلية إضافية،
-          وبلا أي أنماط inline على النص الرئيسي حتى يبقى الخط بنفس وضوح النسخة الأصلية
-          (نفس الكلاسات hero-title / hero-subtitle / hero-protection-message كما كانت). */}
       <section className="hero" aria-label="الرسالة الرئيسية">
         <div className="hero-bg"><div className="glow"></div><div className="glow-2"></div></div>
         <div className="hero-content">
@@ -77,19 +95,20 @@ export default function Home({ articles, news }) {
           <p className="hero-subtitle">محمود عبد الحميد جاد الرب<br />المحامي بالنقض والدستورية والإدارية العليا</p>
           <p className="hero-protection-message">نحمي حقوقك ومصالحك، ونساعدك على تفادي النزاع قبل أن يبدأ.</p>
 
-          {/* جملة دعم قرار ملاصقة للزر بصريًا: أكبر قليلًا من نص الزر، بعيدة عن السطر
-              الذي فوقها وقريبة جدًا من الزر حتى تُقرأ كوحدة واحدة معه.
-              ملاحظة: حجم الزر الفعلي (btn-gold) غير معروف لي من ملف CSS، فقدّرته
-              بحوالي 16-17px وجعلت هذه الجملة 19px — راجعها بصريًا وأخبرني إن احتاجت ضبطًا. */}
-          <p className="hero-value" style={{ color: '#FFFFFF', fontSize: '28px', fontWeight: 500, margin: '28px 0 8px' }}>
-            لا تتخذ قرارك القانوني وحدك
-          </p>
+          <p className="hero-value">لا تتخذ قرارك القانوني وحدك</p>
 
           <div className="hero-cta-group">
             <Link href="/contact?tab=consult#service-form" className="btn-gold hero-consultation-cta">ابدأ استشارتك المجانية</Link>
             <Link href="/client-inquiry" className="btn-outline-gold case-tracking-cta">عميل حالي؟ تابع ملفك</Link>
           </div>
           <style jsx>{`
+            .hero-value {
+              color: #FFFFFF;
+              font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+              font-weight: 500;
+              margin: 22px 0 12px;
+              opacity: 0.92;
+            }
             .hero-cta-group {
               display: flex;
               flex-direction: row;
@@ -106,9 +125,6 @@ export default function Home({ articles, news }) {
             }
           `}</style>
 
-          {/* شريط الثقة: بدّلت الفواصل النقطية داخل جملة واحدة بعناصر flex مستقلة مع
-              flexWrap. الفائدة: عند التفاف السطر على شاشة ضيقة (كما في الهاتف)، لا تُترك
-              نقطة "·" معلّقة في آخر أو أول سطر — كل عنصر يلتف كوحدة كاملة مستقلة. */}
           <div
             className="hero-trust-line"
             style={{
@@ -226,7 +242,6 @@ export default function Home({ articles, news }) {
             <div className="process-step reveal"><span className="num">03</span><div className="step-content"><h4>نوضح لك الرأي القانوني والخطوة المناسبة</h4><p>نراجع المعلومات الأساسية ونوضح لك الموقف القانوني الأولي، وما إذا كنت تحتاج إلى مكالمة أو واتساب أو موعد أو مراجعة مستندات.</p></div></div>
           </div>
           <p className="process-note"><Icon name="paperclip" /> لا تحتاج إلى رفع مستند في البداية. وإذا كان لديك عقد أو إنذار أو مستند ذو صلة، يمكنك ذكره أو إرفاقه لاحقًا بحسب طبيعة المسألة.</p>
-          {/* نقطة تحويل مبكرة: تمسك نية التواصل وهي في قمتها، بدل ما تنتظر الزائر لحد آخر الصفحة */}
           <div className="section-cta"><Link href="/contact?tab=consult#service-form" className="btn-outline-gold">اعرض مسألتك في استشارة أولية مجانية</Link></div>
         </div>
       </section>
