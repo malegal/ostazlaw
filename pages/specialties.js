@@ -17,27 +17,27 @@ export default function Specialties() {
         {/* SEO/AEO: الصفحة بوابة تجميع للتخصصات؛ الصفحات المستقلة مستقبلًا يجب أن ترث نفس الاسم والوصف والروابط الداخلية. */}
         <title>تخصصات قانونية في أسوان | عقارات وعقود ومنازعات – جاد الرب</title>
         <meta name="description" content="تخصصات مكتب جاد الرب للمحاماة في أسوان: المنازعات المدنية والعقارية، العقود والملكية والتسجيل، خدمات الشركات والمستثمرين، والمنازعات الإدارية والعمالية والطعون." />
-        <link rel="canonical" href="https://ostazlaw.vercel.app/specialties" />
+        <link rel="canonical" href="https://jadelrablaw.vercel.app/specialties" />
         <meta property="og:title" content="تخصصات قانونية في أسوان | عقارات وعقود ومنازعات – جاد الرب" />
         <meta property="og:description" content="تعرف على تخصصات جاد الرب في المنازعات المدنية والعقارية، العقود، الملكية والتسجيل، خدمات الشركات والمستثمرين والطعون." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://ostazlaw.vercel.app/specialties" />
-        <meta property="og:image" content="https://ostazlaw.vercel.app/og-image.jpg" />
+        <meta property="og:url" content="https://jadelrablaw.vercel.app/specialties" />
+        <meta property="og:image" content="https://jadelrablaw.vercel.app/og-image.jpg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://ostazlaw.vercel.app/og-image.jpg" />
+        <meta name="twitter:image" content="https://jadelrablaw.vercel.app/og-image.jpg" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@graph": [
               {
                 "@type": "LegalService",
-                "@id": "https://ostazlaw.vercel.app/#organization",
+                "@id": "https://jadelrablaw.vercel.app/#organization",
                 "name": "جاد الرب للمحاماة والاستشارات القانونية",
                 "alternateName": "JAD ELRAB",
                 "description": "مكتب محاماة مصري يقدم خدمات المحاماة والاستشارات القانونية للأفراد والشركات والمستثمرين.",
-                "url": "https://ostazlaw.vercel.app/",
+                "url": "https://jadelrablaw.vercel.app/",
                 "email": "ma.law.firm@outlook.com",
                 "telephone": "+201101076000",
                 "areaServed": [{ "@type": "City", "name": "أسوان" }, { "@type": "Country", "name": "مصر" }],
@@ -55,31 +55,31 @@ export default function Specialties() {
               },
               {
                 "@type": "Person",
-                "@id": "https://ostazlaw.vercel.app/#founder",
+                "@id": "https://jadelrablaw.vercel.app/#founder",
                 "name": "محمود عبد الحميد جاد الرب",
                 "jobTitle": "المحامي بالنقض والدستورية والإدارية العليا",
-                "worksFor": { "@id": "https://ostazlaw.vercel.app/#organization" },
-                "url": "https://ostazlaw.vercel.app/about",
+                "worksFor": { "@id": "https://jadelrablaw.vercel.app/#organization" },
+                "url": "https://jadelrablaw.vercel.app/about",
                 "image": {
                   "@type": "ImageObject",
-                  "url": "https://ostazlaw.vercel.app/mahmoud-abdel-hamid-lawyer-portrait.webp",
+                  "url": "https://jadelrablaw.vercel.app/mahmoud-abdel-hamid-lawyer-portrait.webp",
                   "caption": "الأستاذ محمود عبد الحميد جاد الرب – المحامي بالنقض والدستورية والإدارية العليا"
                 }
               },
               {
                 "@type": "CollectionPage",
-                "@id": "https://ostazlaw.vercel.app/specialties#webpage",
-                "url": "https://ostazlaw.vercel.app/specialties",
+                "@id": "https://jadelrablaw.vercel.app/specialties#webpage",
+                "url": "https://jadelrablaw.vercel.app/specialties",
                 "name": "التخصصات القانونية",
                 "description": "قائمة شاملة بتخصصات جاد الرب للمحاماة والاستشارات القانونية",
-                "isPartOf": { "@id": "https://ostazlaw.vercel.app/#website" },
-                "about": { "@id": "https://ostazlaw.vercel.app/#organization" }
+                "isPartOf": { "@id": "https://jadelrablaw.vercel.app/#website" },
+                "about": { "@id": "https://jadelrablaw.vercel.app/#organization" }
               },
               {
                 "@type": "WebSite",
-                "@id": "https://ostazlaw.vercel.app/#website",
+                "@id": "https://jadelrablaw.vercel.app/#website",
                 "name": "جاد الرب للمحاماة والاستشارات القانونية",
-                "url": "https://ostazlaw.vercel.app/",
+                "url": "https://jadelrablaw.vercel.app/",
                 "description": "مكتب محاماة مصري يقدم خدمات المحاماة والاستشارات القانونية للأفراد والشركات والمستثمرين."
               }
             ]

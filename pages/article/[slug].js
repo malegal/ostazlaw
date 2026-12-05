@@ -30,7 +30,7 @@ export default function ArticlePage({ article, contentHtml }) {
     );
   }
 
-  const articleUrl = `https://ostazlaw.vercel.app/article/${encodeURIComponent(article.slug)}`;
+  const articleUrl = `https://jadelrablaw.vercel.app/article/${encodeURIComponent(article.slug)}`;
   const articleDescription = article.description || `اقرأ مقال ${article.title} من ${SITE_NAME}.`;
   const articleImage = absoluteUrl(article.image);
   const publishedDate = article.date || undefined;
@@ -68,7 +68,7 @@ export default function ArticlePage({ article, contentHtml }) {
             "datePublished": publishedDate,
             "dateModified": publishedDate,
             "author": { "@type": "Person", "name": article.author || 'محمود عبد الحميد جاد الرب' },
-            "publisher": { "@type": "Organization", "name": SITE_NAME, "logo": { "@type": "ImageObject", "url": 'https://ostazlaw.vercel.app/icon-512.png' } },
+            "publisher": { "@type": "Organization", "name": SITE_NAME, "logo": { "@type": "ImageObject", "url": 'https://jadelrablaw.vercel.app/icon-512.png' } },
             "inLanguage": "ar-EG"
           })
         }} />

@@ -40,18 +40,18 @@ export default function FAQ() {
       <Head>
         <title>الأسئلة الشائعة | جاد الرب للمحاماة والاستشارات القانونية</title>
         <meta name="description" content="إجابات عملية عن الاستشارات القانونية، متابعة الملفات، العقود، العقارات، وخدمات الشركات لدى مكتب جاد الرب للمحاماة والاستشارات القانونية في أسوان ومختلف محافظات مصر." />
-        <link rel="canonical" href="https://ostazlaw.vercel.app/faq" />
+        <link rel="canonical" href="https://jadelrablaw.vercel.app/faq" />
         <meta property="og:title" content="الأسئلة الشائعة | جاد الرب للمحاماة والاستشارات القانونية" />
         <meta property="og:description" content="إجابات عملية عن الاستشارات القانونية وخدمات الأفراد والشركات والمستثمرين وطرق التواصل والمتابعة." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://ostazlaw.vercel.app/faq" />
-        <meta property="og:image" content="https://ostazlaw.vercel.app/og-image.jpg" />
+        <meta property="og:url" content="https://jadelrablaw.vercel.app/faq" />
+        <meta property="og:image" content="https://jadelrablaw.vercel.app/og-image.jpg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="الأسئلة الشائعة | جاد الرب للمحاماة والاستشارات القانونية" />
         <meta name="twitter:description" content="إجابات عملية عن الاستشارات القانونية وخدمات الأفراد والشركات والمستثمرين وطرق التواصل والمتابعة." />
-        <meta name="twitter:image" content="https://ostazlaw.vercel.app/og-image.jpg" />
+        <meta name="twitter:image" content="https://jadelrablaw.vercel.app/og-image.jpg" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",

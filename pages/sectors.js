@@ -69,23 +69,23 @@ export default function Sectors() {
         {/* SEO/AEO: العنوان والوصف يستهدفان خدمات الأفراد والشركات والمستثمرين في أسوان؛ يجب تحديثهما مع أي تغيير جوهري في نطاق العمل. */}
         <title>خدمات قانونية للأفراد والشركات والمستثمرين في أسوان | جاد الرب</title>
         <meta name="description" content="خدمات مكتب جاد الرب للمحاماة في أسوان للأفراد والشركات ورجال الأعمال، وتشمل العقود والعقارات والمنازعات المدنية والاستثمار والشراكات والخدمات القانونية للأعمال في مختلف محافظات مصر." />
-        <link rel="canonical" href="https://ostazlaw.vercel.app/sectors" />
+        <link rel="canonical" href="https://jadelrablaw.vercel.app/sectors" />
         <meta property="og:title" content="خدمات قانونية للأفراد والشركات والمستثمرين في أسوان | جاد الرب" />
         <meta property="og:description" content="تعرف على خدمات جاد الرب في العقود والعقارات والمنازعات المدنية والاستثمار والشراكات والخدمات القانونية للأعمال." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://ostazlaw.vercel.app/sectors" />
-        <meta property="og:image" content="https://ostazlaw.vercel.app/og-image.jpg" />
+        <meta property="og:url" content="https://jadelrablaw.vercel.app/sectors" />
+        <meta property="og:image" content="https://jadelrablaw.vercel.app/og-image.jpg" />
         <meta name="twitter:card" content="summary_large_image" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           '@context': 'https://schema.org',
           '@graph': [
             {
               '@type': 'LegalService',
-              '@id': 'https://ostazlaw.vercel.app/#organization',
+              '@id': 'https://jadelrablaw.vercel.app/#organization',
               name: 'مكتب جاد الرب للمحاماة والاستشارات القانونية',
               alternateName: 'JAD ELRAB',
               description: 'مكتب محاماة مقره أسوان ويقدم خدماته للأفراد والشركات والمستثمرين في مختلف محافظات مصر.',
-              url: 'https://ostazlaw.vercel.app/',
+              url: 'https://jadelrablaw.vercel.app/',
               email: 'ma.law.firm@outlook.com',
               telephone: '+201101076000',
               areaServed: [{ '@type': 'City', name: 'أسوان' }, { '@type': 'Country', name: 'مصر' }],
@@ -94,12 +94,12 @@ export default function Sectors() {
             },
             {
               '@type': 'CollectionPage',
-              '@id': 'https://ostazlaw.vercel.app/sectors#webpage',
-              url: 'https://ostazlaw.vercel.app/sectors',
+              '@id': 'https://jadelrablaw.vercel.app/sectors#webpage',
+              url: 'https://jadelrablaw.vercel.app/sectors',
               name: 'خدمات قانونية للأفراد والشركات والمستثمرين',
               description: 'خدمات جاد الرب للمحاماة في العقود والعقارات والمنازعات المدنية والاستثمار والشراكات والخدمات القانونية للأعمال.',
-              isPartOf: { '@id': 'https://ostazlaw.vercel.app/#website' },
-              about: { '@id': 'https://ostazlaw.vercel.app/#organization' },
+              isPartOf: { '@id': 'https://jadelrablaw.vercel.app/#website' },
+              about: { '@id': 'https://jadelrablaw.vercel.app/#organization' },
             },
             {
               '@type': 'FAQPage',

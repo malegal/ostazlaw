@@ -22,27 +22,27 @@ export default function About() {
       <Head>
         <title>عن مكتب جاد الرب للمحاماة في أسوان | خبرة مهنية منذ 2005</title>
         <meta name="description" content="تعرّف على مكتب جاد الرب للمحاماة والاستشارات القانونية في أسوان، ونهجه في فهم الوقائع وتحليل المراكز القانونية وحماية مصالح الأفراد والشركات والمستثمرين في مصر." />
-        <link rel="canonical" href="https://ostazlaw.vercel.app/about" />
+        <link rel="canonical" href="https://jadelrablaw.vercel.app/about" />
         <meta property="og:title" content="عنا | مكتب جاد الرب للمحاماة والاستشارات القانونية" />
         <meta property="og:description" content="مكتب محاماة مصري يقدم خدمات المحاماة والاستشارات القانونية للأفراد والشركات." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://ostazlaw.vercel.app/about" />
-        <meta property="og:image" content="https://ostazlaw.vercel.app/og-image.jpg" />
+        <meta property="og:url" content="https://jadelrablaw.vercel.app/about" />
+        <meta property="og:image" content="https://jadelrablaw.vercel.app/og-image.jpg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://ostazlaw.vercel.app/og-image.jpg" />
+        <meta name="twitter:image" content="https://jadelrablaw.vercel.app/og-image.jpg" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@graph": [
               {
                 "@type": "LegalService",
-                "@id": "https://ostazlaw.vercel.app/#organization",
+                "@id": "https://jadelrablaw.vercel.app/#organization",
                 "name": "مكتب جاد الرب للمحاماة والاستشارات القانونية",
                 "alternateName": "JAD ELRAB",
                 "description": "مكتب محاماة مصري يقدم خدمات المحاماة والاستشارات القانونية للأفراد والشركات.",
-                "url": "https://ostazlaw.vercel.app/",
+                "url": "https://jadelrablaw.vercel.app/",
                 "email": "ma.law.firm@outlook.com",
                 "telephone": "+201101076000",
                 "areaServed": { "@type": "Country", "name": "مصر" },
@@ -60,10 +60,10 @@ export default function About() {
               },
               {
                 "@type": "Person",
-                "@id": "https://ostazlaw.vercel.app/#founder",
+                "@id": "https://jadelrablaw.vercel.app/#founder",
                 "name": "محمود عبد الحميد جاد الرب",
                 "jobTitle": "المحامي بالنقض والدستورية والإدارية العليا",
-                "worksFor": { "@id": "https://ostazlaw.vercel.app/#organization" },
+                "worksFor": { "@id": "https://jadelrablaw.vercel.app/#organization" },
                 "url": "/about",
                 "image": {
                   "@type": "ImageObject",
@@ -73,11 +73,11 @@ export default function About() {
               },
               {
                 "@type": "AboutPage",
-                "@id": "https://ostazlaw.vercel.app/about#webpage",
-                "url": "https://ostazlaw.vercel.app/about",
+                "@id": "https://jadelrablaw.vercel.app/about#webpage",
+                "url": "https://jadelrablaw.vercel.app/about",
                 "name": "عنا",
-                "isPartOf": { "@id": "https://ostazlaw.vercel.app/#website" },
-                "about": { "@id": "https://ostazlaw.vercel.app/#organization" },
+                "isPartOf": { "@id": "https://jadelrablaw.vercel.app/#website" },
+                "about": { "@id": "https://jadelrablaw.vercel.app/#organization" },
                 "primaryImageOfPage": {
                   "@type": "ImageObject",
                   "url": "/mahmoud-abdel-hamid-lawyer-portrait.webp",
@@ -86,9 +86,9 @@ export default function About() {
               },
               {
                 "@type": "WebSite",
-                "@id": "https://ostazlaw.vercel.app/#website",
+                "@id": "https://jadelrablaw.vercel.app/#website",
                 "name": "مكتب جاد الرب للمحاماة والاستشارات القانونية",
-                "url": "https://ostazlaw.vercel.app/",
+                "url": "https://jadelrablaw.vercel.app/",
                 "description": "مكتب محاماة مصري يقدم خدمات المحاماة والاستشارات القانونية للأفراد والشركات والمستثمرين."
               }
             ]

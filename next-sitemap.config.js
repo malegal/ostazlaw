@@ -1,7 +1,7 @@
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {
   // SEO: الشرطة المائلة النهائية مطابقة للـ canonical في الصفحة الرئيسية لتفادي إشارتين مختلفتين للجذر.
-  siteUrl: 'https://ostazlaw.vercel.app/',
+  siteUrl: 'https://jadelrablaw.vercel.app/',
   generateRobotsTxt: true,
   generateIndexSitemap: false,
   robotsTxtOptions: {

@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 
 const pagesDir = path.join(__dirname, '..', 'pages');
-const imageUrl = 'https://ostazlaw.vercel.app/og-image.jpg';
+const imageUrl = 'https://jadelrablaw.vercel.app/og-image.jpg';
 
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {

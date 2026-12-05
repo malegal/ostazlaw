@@ -4,7 +4,7 @@ import Head from 'next/head';
 import { useState, useEffect } from 'react';
 import Icon from '../components/Icon';
 
-const SITE = 'https://ostazlaw.vercel.app';
+const SITE = 'https://jadelrablaw.vercel.app';
 const OFFICE_NAME = 'مكتب جاد الرب للمحاماة والاستشارات القانونية';
 const WHATSAPP_URL = 'https://wa.me/201101076000';
 
