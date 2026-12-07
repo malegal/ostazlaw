@@ -49,7 +49,7 @@ export default function About() {
                   '@type': 'AboutPage',
                   '@id': `${SITE_URL}/about#webpage`,
                   url: `${SITE_URL}/about`,
-                  name: 'مكتبك القانوني في أسوان',
+                  name: 'مكتبنا القانوني في أسوان',
                   isPartOf: { '@id': `${SITE_URL}/#website` },
                   about: { '@id': `${SITE_URL}/#organization` },
                   primaryImageOfPage: {
