@@ -5,6 +5,7 @@ import { useState } from 'react';
 import Icon from '../components/Icon';
 
 export default function Specialties() {
+  const yearsExp = Math.max(20, new Date().getFullYear() - 2005);
   const [activeSpecialty, setActiveSpecialty] = useState(null);
 
   const toggleSpecialty = (id) => {
@@ -38,7 +39,7 @@ export default function Specialties() {
                 "alternateName": "JAD ELRAB",
                 "description": "مكتب محاماة مصري يقدم خدمات المحاماة والاستشارات القانونية للأفراد والشركات والمستثمرين.",
                 "url": "https://jadelrablaw.vercel.app/",
-                "email": "ma.law.firm@outlook.com",
+                "contactPoint": { "@type": "ContactPoint", "telephone": "+201101076000", "contactType": "customer service", "url": "https://jadelrablaw.vercel.app/contact" },
                 "telephone": "+201101076000",
                 "areaServed": [{ "@type": "City", "name": "أسوان" }, { "@type": "Country", "name": "مصر" }],
                 "availableLanguage": ["Arabic", "English"],
@@ -94,8 +95,8 @@ export default function Specialties() {
         <div className="hero-inner">
           <div className="hero-title-wrap reveal">
             <span className="en-tag">مجالات العمل القانوني</span>
-            <h1>تخصصات قانونية <span className="gold-text">تبدأ من فهم المسألة</span></h1>
-            <p className="sub">نساعد الأفراد والشركات والمستثمرين على فهم مواقفهم القانونية في العقود والعقارات والمنازعات والاستثمارات. اختر المجال الأقرب إلى مسألتك، أو أرسل لنا ملخصًا عنها إذا لم تكن متأكدًا من التصنيف المناسب.</p>
+            <h1>تخصصاتنا <span className="gold-text">القانونية</span></h1>
+            <p className="sub">نقدم خدماتنا في تخصصات قانونية مختلفة نستند فيها إلى خبرة عملية تزيد على {yearsExp} عاماً.</p>
           </div>
           <div className="hero-badges">
             <span className="hero-badge">المنازعات المدنية</span>
@@ -181,7 +182,7 @@ export default function Specialties() {
       <section className="cta-section" aria-label="طلب استشارة">
         <div className="section-inner reveal">
           <span className="eyebrow" style={{ display: 'block', fontSize: '0.65rem', fontWeight: '800', letterSpacing: '0.25em', textTransform: 'uppercase', color: 'var(--matte-gold)', opacity: '0.5', marginBottom: '0.3rem' }}>● تواصل معنا</span>
-          <h2>لست متأكدًا من التخصص المناسب؟</h2>
+          <h2>اطلب استشارتك المجانية الآن</h2>
           <p>أرسل ملخصًا لما حدث، وسنبدأ بفهم المسألة وتحديد المجال القانوني الأقرب والخطوة التالية المناسبة، دون التزام.</p>
           <Link href="/contact?tab=consult#service-form" className="btn-gold">ابدأ استشارتك المجانية <Icon name="arrow-left" style={{ marginRight: '8px' }} /></Link>
         </div>

@@ -2754,3 +2754,30 @@ html {
 .section-gray .btn-read {
     color: #8A6A3A;
 }
+
+/* ==========================================================
+   ARTICLE/NEWS CARD THUMBNAILS & ACTIVE MOBILE NAV
+   ========================================================== */
+.blog-card .card-thumb,
+.experience-card .card-thumb {
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 10px 10px 0 0;
+    background: #0B111B;
+}
+.experience-card .card-thumb {
+    border-radius: 8px;
+}
+.blog-card .card-thumb img,
+.experience-card .card-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.mobile-menu nav a.active {
+    color: var(--matte-gold);
+    border-right: 3px solid var(--matte-gold);
+    padding-right: 0.75rem;
+}

@@ -1,11 +1,21 @@
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 import { useState, useEffect, useRef } from 'react';
 import Icon from './Icon';
 
 export default function Header() {
+  const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef();
   const menuToggleRef = useRef();
+
+  const isActive = (href) => {
+    if (href === '/') return router.pathname === '/';
+    if (href === '/news-archive') {
+      return ['/news-archive', '/article/[slug]', '/news/[slug]', '/blog'].includes(router.pathname);
+    }
+    return router.pathname === href;
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -54,13 +64,19 @@ export default function Header() {
           </div>
         </div>
         <nav className="header-nav">
-          <Link href="/">الرئيسية</Link>
-          <Link href="/about">عن المكتب</Link>
-          <Link href="/specialties">التخصصات</Link>
-          <Link href="/sectors">خدماتنا</Link>
-          <Link href="/news-archive"><span className="desktop-nav-label-full">المقالات القانونية</span><span className="desktop-nav-label-short">المقالات</span></Link>
-          <Link href="/faq">الأسئلة الشائعة</Link>
-          <Link href="/contact"><span className="desktop-nav-label-full">تواصل معنا</span><span className="desktop-nav-label-short">تواصل</span></Link>
+          <Link href="/" className={isActive('/') ? 'active' : ''}>الرئيسية</Link>
+          <Link href="/about" className={isActive('/about') ? 'active' : ''}>عن المكتب</Link>
+          <Link href="/specialties" className={isActive('/specialties') ? 'active' : ''}>التخصصات</Link>
+          <Link href="/sectors" className={isActive('/sectors') ? 'active' : ''}>خدماتنا</Link>
+          <Link href="/news-archive" className={isActive('/news-archive') ? 'active' : ''}>
+            <span className="desktop-nav-label-full">المقالات القانونية</span>
+            <span className="desktop-nav-label-short">المقالات</span>
+          </Link>
+          <Link href="/faq" className={isActive('/faq') ? 'active' : ''}>الأسئلة الشائعة</Link>
+          <Link href="/contact" className={isActive('/contact') ? 'active' : ''}>
+            <span className="desktop-nav-label-full">تواصل معنا</span>
+            <span className="desktop-nav-label-short">تواصل</span>
+          </Link>
         </nav>
         <div className="header-actions">
           <Link href="/contact?tab=consult#service-form" className="header-consult-link">استشارة مجانية</Link>
@@ -86,13 +102,13 @@ export default function Header() {
           <Icon name="times" />
         </button>
         <nav>
-          <Link href="/" onClick={closeMenu}>الرئيسية</Link>
-          <Link href="/about" onClick={closeMenu}>عن المكتب</Link>
-          <Link href="/specialties" onClick={closeMenu}>التخصصات</Link>
-          <Link href="/sectors" onClick={closeMenu}>خدماتنا</Link>
-          <Link href="/news-archive" onClick={closeMenu}>المقالات القانونية</Link>
-          <Link href="/faq" onClick={closeMenu}>الأسئلة الشائعة</Link>
-          <Link href="/contact" onClick={closeMenu}>تواصل معنا</Link>
+          <Link href="/" className={isActive('/') ? 'active' : ''} onClick={closeMenu}>الرئيسية</Link>
+          <Link href="/about" className={isActive('/about') ? 'active' : ''} onClick={closeMenu}>عن المكتب</Link>
+          <Link href="/specialties" className={isActive('/specialties') ? 'active' : ''} onClick={closeMenu}>التخصصات</Link>
+          <Link href="/sectors" className={isActive('/sectors') ? 'active' : ''} onClick={closeMenu}>خدماتنا</Link>
+          <Link href="/news-archive" className={isActive('/news-archive') ? 'active' : ''} onClick={closeMenu}>المقالات القانونية</Link>
+          <Link href="/faq" className={isActive('/faq') ? 'active' : ''} onClick={closeMenu}>الأسئلة الشائعة</Link>
+          <Link href="/contact" className={isActive('/contact') ? 'active' : ''} onClick={closeMenu}>تواصل معنا</Link>
           <Link href="/contact?tab=consult#service-form" className="mobile-consult-link" onClick={closeMenu}>ابدأ استشارتك المجانية</Link>
           <Link href="/client-inquiry" className="mobile-track-link" onClick={closeMenu}><Icon name="folder-open" /> تابع ملفك</Link>
         </nav>

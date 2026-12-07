@@ -10,17 +10,24 @@ function formatReadingTime(minutes) {
 
 export default function ArticleCard({ article }) {
   const minutes = article.readingMinutes || Math.ceil((article.title || '').length / 40) || 1;
+  const typeLabel = article.contentType || 'دراسة قانونية';
+
   return (
     <div className="blog-card">
+      {article.image && (
+        <Link href={`/article/${article.slug}`} className="card-thumb" aria-label={article.title}>
+          <img src={article.image} alt={article.title} loading="lazy" />
+        </Link>
+      )}
       <div className="card-body">
-        <span className="badge">📘 دراسة قانونية</span>
+        <span className="badge">{typeLabel}</span>
         <h3>{article.title}</h3>
         <div className="meta">
           <span><Icon name="clock" /> {formatReadingTime(minutes)}</span>
           {article.date && <span><Icon name="calendar-alt" /> {new Date(article.date).toLocaleDateString('ar-EG')}</span>}
         </div>
         <Link href={`/article/${article.slug}`} className="btn-read">
-          استعراض الدراسة <Icon name="arrow-left" />
+          المزيد ...
         </Link>
       </div>
     </div>
