@@ -28,8 +28,8 @@ export default function About() {
           content={`أكثر من ${yearsExp} عاماً بجانب الأفراد والشركات والمستثمرين في أسوان ومختلف محافظات مصر، نصغي إليك أولاً ثم نشرح لك موقفك بوضوح.`}
         />
         <link rel="canonical" href={`${SITE_URL}/about`} />
-        <meta property="og:title" content="مكتبك القانوني في أسوان | مكتب جاد الرب للمحاماة والاستشارات القانونية" />
-        <meta property="og:description" content="نصغي إليك أولاً ثم نشرح لك موقفك بوضوح، بخبرة تمتد منذ 2005." />
+        <meta property="og:title" content="مكتبنا القانوني في أسوان | مكتب جاد الرب للمحاماة والاستشارات القانونية" />
+        <meta property="og:description" content="نصغي إليك أولاً ثم نشرح لك موقفك القانوني بوضوح، بخبرة تمتد منذ 2005." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${SITE_URL}/about`} />
         <meta property="og:image" content={OG_IMAGE} />
@@ -72,7 +72,7 @@ export default function About() {
         <div className="hero-inner">
           <div className="hero-title-wrap reveal">
             <span className="en-tag">YOUR LEGAL PARTNER IN ASWAN</span>
-            <h1><span className="gold-text">مكتبك القانوني في أسوان</span></h1>
+            <h1><span className="gold-text">مكتبنا القانوني في أسوان</span></h1>
             <p className="hero-lead">
               أكثر من {yearsExp} عاماً بجانب الأفراد والشركات والمستثمرين، نصغي إليك أولاً ثم نشرح لك موقفك بوضوح.
             </p>
@@ -91,7 +91,7 @@ export default function About() {
             <div className="def-text reveal">
               <h2>مكتبك على بُعد خطوات <span className="gold-text">من المحكمة</span></h2>
               <p>
-                نحن في أسوان، شارع كسر الحجر المتفرع من كورنيش النيل، أمام مجمع المحاكم. من المجمع، بجوار العمارة الرمادية، ستجد الشارع الجانبي الصغير الذي يقع فيه مكتبنا. وإن ضللت الطريق فاتصل بنا ونرشدك.
+                نحن في أسوان، شارع كسر الحجر المتفرع من كورنيش النيل، أمام مجمع المحاكم. .
               </p>
               <p>
                 تستند خبرة المكتب منذ عام <strong>2005</strong> إلى ممارسة عملية في الاستشارات القانونية والتمثيل القضائي للأفراد والشركات والمستثمرين في أسوان ومختلف محافظات مصر.
@@ -218,7 +218,7 @@ export default function About() {
       </section>
 
       {/* لماذا يثق بنا العملاء؟ */}
-      <section className="section section-gray" aria-label="لماذا يثق بنا العملاء؟">
+      <section className="section section-gray" aria-label="لماذا وثق بنا العملاء؟">
         <div className="section-inner">
           <div className="section-head reveal">
             <h2>لماذا يثق بنا العملاء؟</h2>
