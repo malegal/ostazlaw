@@ -89,7 +89,7 @@ export default function About() {
         <div className="inner">
           <div className="def-grid">
             <div className="def-text reveal">
-              <h2>مكتبك على بُعد خطوات <span className="gold-text">من المحكمة</span></h2>
+              <h2>مكتبنا على بُعد خطوات <span className="gold-text">من المحكمة</span></h2>
               <p>
                 نحن في أسوان، شارع كسر الحجر المتفرع من كورنيش النيل، أمام مجمع المحاكم. .
               </p>
@@ -221,7 +221,7 @@ export default function About() {
       <section className="section section-gray" aria-label="لماذا وثق بنا العملاء؟">
         <div className="section-inner">
           <div className="section-head reveal">
-            <h2>لماذا يثق بنا العملاء؟</h2>
+            <h2>لماذا وثق بنا العملاء؟</h2>
             <p>التزام مهني واضح يحمي وقتك وحقوقك وخصوصيتك.</p>
           </div>
           <div className="trust-grid">
