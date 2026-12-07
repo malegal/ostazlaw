@@ -378,7 +378,7 @@ export default function Contact() {
                 <label className="consent-wrapper">
                   <input type="checkbox" name="consent" required />
                   <span className="consent-label">
-                    أوافق على <Link href="/privacy-policy">سياسة الخصوصية</Link> و<Link href="/terms">شروط الاستخدام</Link>، وأقر بأن إرسال الطلب لا يعني قبول القضية أو قيام علاقة محاماة إلا بعد التعاقد الرسمي.
+                    أوافق على <Link href="/privacy-policy">سياسة الخصوصية</Link>{' ' }و{} <Link href="/terms">شروط الاستخدام</Link>، وأقر بأن إرسال الطلب لا يعني قبول القضية أو قيام علاقة محاماة إلا بعد التعاقد الرسمي.
                   </span>
                 </label>
               </fieldset>

@@ -323,6 +323,47 @@ export default function Home({ articles, news, googleReviews }) {
         </div>
       </section>
 
+      {/* 3.5) نماذج من مسائل توليناها */}
+      <section className="section section-light case-examples-section" aria-label="نماذج من مسائل توليناها">
+        <div className="section-inner">
+          <div className="section-head reveal">
+            <span className="eyebrow">● من واقع الممارسة</span>
+            <h2>نماذج من مسائل توليناها</h2>
+            <p>بسرية تامة ودون ذكر أي بيانات تعريفية — هكذا نحول القلق القانوني إلى مسار عملي واضح.</p>
+          </div>
+          <div className="case-examples-grid">
+            <article className="case-example-card reveal">
+              <span className="case-example-tag">منازعات عقارية ونقض</span>
+              <h3>استرداد عقار بمساحة 1200 م² في قلب أسوان</h3>
+              <p><strong>الموقف:</strong> عقار مؤجّر لإحدى الشركات منذ سبعينيات القرن العشرين بقيمة سوقية بلغت 7 ملايين جنيه، وأراد الورثة إنهاء الإيجار واسترداده.</p>
+              <p><strong>ما فعلناه:</strong> تولينا النزاع عبر كافة درجات التقاضي حتى تأيّد الحكم لصالح موكلينا أمام محكمة النقض، وارتفعت قيمة العقار السوقية إلى 45 مليون جنيه.</p>
+            </article>
+
+            <article className="case-example-card reveal">
+              <span className="case-example-tag">أحوال شخصية وجنائي</span>
+              <h3>حماية حق في الميراث وملاحقة شهادة الزور</h3>
+              <p><strong>الموقف:</strong> استصدر عميل إعلام وراثة شرعيًا للمطالبة بحقه في تركة جدته، فطعن أقاربه عليه واستعانوا بشاهدي زور.</p>
+              <p><strong>ما فعلناه:</strong> أثبتنا صحة موقف موكلنا، ثم تتبّعنا شاهدي الزور جنائيًا حتى صدر حكم بحبسهما سنة لكل منهما.</p>
+            </article>
+
+            <article className="case-example-card reveal">
+              <span className="case-example-tag">قضاء إداري وعمالي</span>
+              <h3>إلغاء قرارات نقل تعسفي وتعويض موكل</h3>
+              <p><strong>الموقف:</strong> واجه عميل سلسلة قرارات تعسفية من جهة عمله شملت النقل التعسفي والخصم من الراتب.</p>
+              <p><strong>ما فعلناه:</strong> باشرنا الدعوى وألغينا القرارات التعسفية، وحصلنا لموكلنا على التعويض المستحق عن الأضرار التي لحقت به.</p>
+            </article>
+
+            <article className="case-example-card reveal">
+              <span className="case-example-tag">معاملات تجارية وشركات</span>
+              <h3>استرداد مستحقات شركة وتعويضها عن إخلال تعاقدي</h3>
+              <p><strong>الموقف:</strong> تعاقدت شركة على استئجار معدات من مقاول، وبعد سداد المقابل المالي امتنع عن تسليم المعدات.</p>
+              <p><strong>ما فعلناه:</strong> تولينا الدعوى التجارية وأثبتنا الإخلال التعاقدي حتى صدر حكم باسترداد المبالغ المدفوعة وتعويض الشركة.</p>
+            </article>
+          </div>
+          <p className="case-examples-note">النماذج أعلاه مسائل حقيقية باشرها المكتب دون ذكر أي بيانات شخصية حفظًا للسرية، ولكل قضية وقائعها وظروفها المستقلة.</p>
+        </div>
+      </section>
+
       {/* 4) الخطوات الثلاث */}
       <section className="section section-light" aria-label="كيف تبدأ معنا">
         <div className="section-inner">
@@ -645,6 +686,58 @@ export default function Home({ articles, news, googleReviews }) {
           color: var(--matte-gold);
           margin-top: 0.2rem;
           flex-shrink: 0;
+        }
+        .case-examples-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 1.5rem;
+          margin-top: 1.5rem;
+        }
+        .case-example-card {
+          background: var(--pure-white);
+          border: 1px solid rgba(176, 141, 87, 0.22);
+          border-right: 4px solid var(--matte-gold);
+          border-radius: 14px;
+          padding: 1.6rem 1.5rem;
+          box-shadow: 0 6px 22px rgba(8, 20, 38, 0.05);
+        }
+        .case-example-tag {
+          display: inline-block;
+          background: rgba(176, 141, 87, 0.14);
+          color: #8A6A3A;
+          padding: 0.2rem 0.75rem;
+          border-radius: 999px;
+          font-size: 0.74rem;
+          font-weight: 800;
+          margin-bottom: 0.7rem;
+        }
+        .case-example-card h3 {
+          margin: 0 0 0.75rem;
+          font-size: 1.1rem;
+          font-weight: 800;
+          color: var(--very-dark-navy);
+        }
+        .case-example-card p {
+          margin: 0 0 0.55rem;
+          color: var(--charcoal);
+          font-size: 0.9rem;
+          line-height: 1.8;
+        }
+        .case-example-card p:last-child {
+          margin-bottom: 0;
+        }
+        .case-examples-note {
+          text-align: center;
+          margin: 1.5rem auto 0;
+          max-width: 720px;
+          font-size: 0.8rem;
+          color: var(--text-secondary);
+          font-weight: 600;
+        }
+        @media (max-width: 820px) {
+          .case-examples-grid {
+            grid-template-columns: 1fr;
+          }
         }
         .reviews-grid {
           display: grid;

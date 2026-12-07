@@ -107,8 +107,9 @@ export default function About() {
               <Image
                 src="/aswan-courts-complex.webp"
                 alt="مجمع محاكم أسوان المقابل لمقر مكتب جاد الرب للمحاماة بشارع كسر الحجر"
-                width={800}
-                height={735}
+                width={1200}
+                height={1103}
+                priority
                 className="def-image-inner"
               />
             </div>
@@ -276,8 +277,8 @@ export default function About() {
         .about-definition .def-card { background: var(--pure-white); padding: 1.2rem 1rem; border-radius: 10px; border: 1px solid rgba(0,0,0,0.04); text-align: center; transition: all 0.4s var(--ease-out); position: relative; }
         .about-definition .def-card .icon { font-size: 1.4rem; color: var(--matte-gold); margin-bottom: 0.35rem; display: block; }
         .about-definition .def-card h4 { font-size: 0.85rem; font-weight: 700; color: var(--charcoal); }
-        .about-definition .def-image { border-radius: 12px; overflow: hidden; border: 1px solid rgba(176,141,87,0.2); box-shadow: 0 8px 40px rgba(0,0,0,0.08); }
-        .about-definition .def-image :global(img) { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; display: block; }
+        .about-definition .def-image { border-radius: 12px; overflow: hidden; border: 1px solid rgba(176,141,87,0.2); box-shadow: 0 8px 40px rgba(0,0,0,0.08); aspect-ratio: 4 / 3; }
+        .about-definition .def-image :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: center 42%; display: block; }
         .qayd-showcase-card { background: linear-gradient(145deg, #0b111b 0%, #16243a 100%); border: 1px solid rgba(176,141,87,0.35); border-radius: 16px; padding: 2.2rem 1.8rem; text-align: center; box-shadow: 0 16px 45px rgba(8,20,38,0.18); color: #fff; }
         .qayd-logo-wrap { width: 150px; height: 150px; margin: 0 auto 1.2rem; border-radius: 24px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.35); border: 1px solid rgba(176,141,87,0.3); }
         .qayd-logo-wrap :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }

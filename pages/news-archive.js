@@ -175,9 +175,14 @@ export default function NewsArchive({ newsItems, articles }) {
             ) : (
               filteredItems.map((item) => (
                 <article key={`${item.contentType}-${item.slug}`} className="unified-card reveal">
-                  {item.image && (
+                  {item.image ? (
                     <Link href={item.href} className="unified-thumb" aria-label={item.title}>
                       <img src={item.image} alt={item.title} loading="lazy" />
+                    </Link>
+                  ) : (
+                    <Link href={item.href} className="unified-thumb unified-thumb-fallback" aria-label={item.title}>
+                      <Icon name={item.contentType === 'خبر' ? 'newspaper' : 'book-open'} />
+                      <span>{item.contentType}</span>
                     </Link>
                   )}
                   <div className="unified-card-body">
@@ -241,6 +246,8 @@ export default function NewsArchive({ newsItems, articles }) {
         .unified-card:hover { transform: translateY(-4px); border-color: var(--matte-gold); }
         .unified-thumb { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #0B111B; }
         .unified-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+        .unified-thumb-fallback { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.45rem; background: linear-gradient(135deg, #0b111b 0%, #16243a 100%); color: var(--matte-gold); font-size: 0.85rem; font-weight: 800; text-decoration: none; }
+        .unified-thumb-fallback :global(.icon-svg) { font-size: 2rem; opacity: 0.85; }
         .unified-card:hover .unified-thumb img { transform: scale(1.03); }
         .unified-card-body { padding: 1.4rem; display: flex; flex-direction: column; flex: 1; }
         .unified-card-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }

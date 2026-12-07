@@ -14,9 +14,14 @@ export default function ArticleCard({ article }) {
 
   return (
     <div className="blog-card">
-      {article.image && (
+      {article.image ? (
         <Link href={`/article/${article.slug}`} className="card-thumb" aria-label={article.title}>
           <img src={article.image} alt={article.title} loading="lazy" />
+        </Link>
+      ) : (
+        <Link href={`/article/${article.slug}`} className="card-thumb card-thumb-fallback" aria-label={article.title}>
+          <Icon name="book-open" />
+          <span>{typeLabel}</span>
         </Link>
       )}
       <div className="card-body">
