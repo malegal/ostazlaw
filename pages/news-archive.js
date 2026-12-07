@@ -14,9 +14,8 @@ import {
 
 const CONTENT_TYPES = [
   { value: '', label: 'الكل' },
-  { value: 'خبر', label: 'خبر' },
-  { value: 'دراسة قانونية', label: 'دراسة قانونية' },
-  { value: 'مقال', label: 'مقال' },
+  { value: 'article', label: 'مقالات قانونية' },
+  { value: 'news', label: 'أخبار وتحديثات' },
 ];
 
 const ARTICLE_CATEGORIES = [
@@ -48,12 +47,14 @@ export default function NewsArchive({ newsItems, articles }) {
     const mappedArticles = (articles || []).map((a) => ({
       ...a,
       href: `/article/${a.slug}`,
-      contentType: a.contentType || 'دراسة قانونية',
+      kind: 'article',
+      contentType: a.contentType || 'مقال قانوني',
     }));
     const mappedNews = (newsItems || []).map((n) => ({
       ...n,
       href: `/news/${n.slug}`,
-      contentType: n.contentType || 'خبر',
+      kind: 'news',
+      contentType: n.contentType || 'خبر وتحديث',
     }));
 
     return [...mappedArticles, ...mappedNews].sort((a, b) => {
@@ -70,7 +71,7 @@ export default function NewsArchive({ newsItems, articles }) {
         !q ||
         (item.title || '').toLowerCase().includes(q) ||
         (item.description || '').toLowerCase().includes(q);
-      const matchType = !selectedType || item.contentType === selectedType;
+      const matchType = !selectedType || item.kind === selectedType;
       const matchCat = !selectedCategory || (item.category || 'general') === selectedCategory;
       return matchSearch && matchType && matchCat;
     });
@@ -181,13 +182,13 @@ export default function NewsArchive({ newsItems, articles }) {
                     </Link>
                   ) : (
                     <Link href={item.href} className="unified-thumb unified-thumb-fallback" aria-label={item.title}>
-                      <Icon name={item.contentType === 'خبر' ? 'newspaper' : 'book-open'} />
+                      <Icon name={item.kind === 'news' ? 'newspaper' : 'book-open'} />
                       <span>{item.contentType}</span>
                     </Link>
                   )}
                   <div className="unified-card-body">
                     <div className="unified-card-top">
-                      <span className={`type-badge ${item.contentType === 'خبر' ? 'is-news' : 'is-article'}`}>
+                      <span className={`type-badge ${item.kind === 'news' ? 'is-news' : 'is-article'}`}>
                         {item.contentType}
                       </span>
                       {item.date && (

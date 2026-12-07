@@ -10,7 +10,7 @@ function formatReadingTime(minutes) {
 
 export default function ArticleCard({ article }) {
   const minutes = article.readingMinutes || Math.ceil((article.title || '').length / 40) || 1;
-  const typeLabel = article.contentType || 'دراسة قانونية';
+  const typeLabel = article.contentType || 'مقال قانوني';
 
   return (
     <div className="blog-card">
