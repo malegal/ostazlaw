@@ -166,6 +166,10 @@ export default function ClientInquiry() {
           <div className="cp-panel-inner">
             <h2>أدخل بيانات ملفك</h2>
             <p className="cp-sub">الخدمة متاحة للعملاء المسجلين لدى المكتب فقط.</p>
+            <div className="qayd-powered-badge">
+              <img src="/qayd-logo.webp" alt="نظام قيد" width="34" height="34" />
+              <span>مدعوم بنظام <strong>«قيد» (Qayd)</strong> الرقمي لمتابعة وحفظ القضايا</span>
+            </div>
 
             <form onSubmit={handleSubmit} noValidate aria-busy={loading}>
               <div className="cp-field">
@@ -315,6 +319,9 @@ export default function ClientInquiry() {
         .cp-back:hover { text-decoration: underline; }
         .cp-panel-inner { width: 100%; max-width: 400px; margin: auto; padding: 2rem 0; }
         .cp-panel h2 { margin: 0 0 0.35rem; font-size: 1.7rem; font-weight: 800; color: var(--charcoal, #1F2933); }
+        .qayd-powered-badge { display: flex; align-items: center; gap: 0.65rem; padding: 0.65rem 0.85rem; margin-bottom: 1.25rem; border-radius: 10px; background: #0B1B2B; color: #fff; font-size: 0.8rem; border: 1px solid rgba(176,141,87,0.35); }
+        .qayd-powered-badge img { border-radius: 8px; flex-shrink: 0; }
+        .qayd-powered-badge strong { color: #D8B678; }
         .cp-sub { margin: 0 0 1.75rem; font-size: 0.95rem; color: #4B5560; }
 
         .cp-field { margin-bottom: 1.15rem; }

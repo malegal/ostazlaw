@@ -140,9 +140,12 @@ function Frame({ title, extra, children }) {
       <div className="cr-root" dir="rtl">
         <header className="cr-bar">
           <div className="cr-bar-inner">
-            <div className="cr-brand">
-              <strong>مكتب جاد الرب</strong>
-              <span>للمحاماة والاستشارات القانونية</span>
+            <div className="cr-brand-wrap">
+              <img src="/qayd-logo.webp" alt="نظام قيد" className="cr-qayd-logo" width="38" height="38" />
+              <div className="cr-brand">
+                <strong>مكتب جاد الرب</strong>
+                <span>متابعة الملف عبر نظام «قيد» (Qayd) الرقمي</span>
+              </div>
             </div>
             {extra}
           </div>
@@ -171,6 +174,8 @@ function Frame({ title, extra, children }) {
           justify-content: space-between;
           gap: 1rem;
         }
+        .cr-brand-wrap { display: flex; align-items: center; gap: 0.7rem; }
+        .cr-qayd-logo { border-radius: 9px; border: 1px solid rgba(216,182,120,0.4); flex-shrink: 0; }
         .cr-brand { display: flex; flex-direction: column; gap: 0.1rem; }
         .cr-brand strong { font-size: 1.1rem; font-weight: 800; }
         .cr-brand span { font-size: 0.8rem; color: #D8B678; }

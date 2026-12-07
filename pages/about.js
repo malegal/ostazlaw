@@ -25,11 +25,11 @@ export default function About() {
         <title>مكتبنا القانوني في أسوان | مكتب جاد الرب للمحاماة والاستشارات القانونية</title>
         <meta
           name="description"
-          content={`أكثر من ${yearsExp} عاماً بجانب الأفراد والشركات والمستثمرين في أسوان ومختلف محافظات مصر، نصغي إليك أولاً ثم نشرح لك موقفك بوضوح.`}
+          content={`أكثر من ${yearsExp} عاماً بجانب الأفراد والشركات والمستثمرين في أسوان ومختلف محافظات مصر، نصغي إليك أولاً ثم نشرح لك موقفك القانوني بوضوح.`}
         />
         <link rel="canonical" href={`${SITE_URL}/about`} />
         <meta property="og:title" content="مكتبنا القانوني في أسوان | مكتب جاد الرب للمحاماة والاستشارات القانونية" />
-        <meta property="og:description" content="نصغي إليك أولاً ثم نشرح لك موقفك القانوني بوضوح، بخبرة تمتد منذ 2005." />
+        <meta property="og:description" content="نصغي إليك أولاً ثم نشرح لك موقفك بوضوح، بخبرة تمتد منذ 2005." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${SITE_URL}/about`} />
         <meta property="og:image" content={OG_IMAGE} />
@@ -74,7 +74,7 @@ export default function About() {
             <span className="en-tag">YOUR LEGAL PARTNER IN ASWAN</span>
             <h1><span className="gold-text">مكتبنا القانوني في أسوان</span></h1>
             <p className="hero-lead">
-              أكثر من {yearsExp} عاماً بجانب الأفراد والشركات والمستثمرين، نصغي إليك أولاً ثم نشرح لك موقفك بوضوح.
+              أكثر من {yearsExp} عاماً بجانب الأفراد والشركات والمستثمرين، نصغي إليك أولاً ثم نشرح لك موقفك القانوني بوضوح.
             </p>
             <div className="cta-wrap">
               <Link href="/contact?tab=consult#service-form" className="btn-gold">احكِ لنا ما حدث — استشارة قانونية أولية</Link>
@@ -91,7 +91,7 @@ export default function About() {
             <div className="def-text reveal">
               <h2>مكتبنا على بُعد خطوات <span className="gold-text">من المحكمة</span></h2>
               <p>
-                نحن في أسوان، شارع كسر الحجر المتفرع من كورنيش النيل، أمام مجمع المحاكم. .
+                نحن في أسوان، شارع كسر الحجر المتفرع من كورنيش النيل، أمام مجمع المحاكم.
               </p>
               <p>
                 تستند خبرة المكتب منذ عام <strong>2005</strong> إلى ممارسة عملية في الاستشارات القانونية والتمثيل القضائي للأفراد والشركات والمستثمرين في أسوان ومختلف محافظات مصر.
@@ -149,7 +149,7 @@ export default function About() {
                 <li><Icon name="check-circle" /> نوضح لك موقفك القانوني قبل أن نقترح أي إجراء.</li>
                 <li><Icon name="check-circle" /> نعرفك بالخيارات ونطاق العمل بوضوح منذ البداية.</li>
                 <li><Icon name="check-circle" /> أسرارك محفوظة في كل ما تقوله لنا ونتسلّمه منك.</li>
-                <li><Icon name="check-circle" /> نطلعك علي مستجدات ملفك دون أن تضطر إلى السؤال كل مرة.</li>
+                <li><Icon name="check-circle" /> نطلعك على مستجدات ملفك دون أن تضطر إلى السؤال كل مرة.</li>
               </ul>
             </div>
           </div>
@@ -159,8 +159,18 @@ export default function About() {
       {/* بياناتك في أيدٍ أمينة (نظام قيد) */}
       <section className="section section-gray" aria-label="بياناتك في أيدٍ أمينة">
         <div className="section-inner philosophy-layout">
-          <div className="philosophy-image reveal">
-            <Image src="/image/legal-library.jpg" alt="مكتبة قانونية ورفوف كتب متخصصة" width={800} height={533} className="philosophy-image-inner" />
+          <div className="qayd-showcase-card reveal">
+            <div className="qayd-logo-wrap">
+              <Image src="/qayd-logo.webp" alt="شعار نظام قيد الرقمي لإدارة وأرشفة القضايا" width={220} height={220} className="qayd-logo-img" />
+            </div>
+            <p className="qayd-showcase-caption">
+              طورنا نظاماً رقمياً خاصاً بنا لمتابعة وحفظ وأرشفة القضايا والملفات بسرية تامة.
+            </p>
+            <div className="qayd-showcase-pills">
+              <span>متابعة لحظية</span>
+              <span>أرشفة رقمية</span>
+              <span>سرية مشفرة</span>
+            </div>
           </div>
           <div className="philosophy-copy">
             <div className="qayd-inline reveal" style={{ marginTop: 0, paddingTop: 0, borderTop: 0 }}>
@@ -225,9 +235,9 @@ export default function About() {
             <p>التزام مهني واضح يحمي وقتك وحقوقك وخصوصيتك.</p>
           </div>
           <div className="trust-grid">
-            <div className="trust-card gold-underline-card reveal reveal-d1"><span className="icon"><Icon name="check-circle" /></span><h4>تفهم موقفك قبل أي إجراء</h4></div>
-            <div className="trust-card gold-underline-card reveal reveal-d2"><span className="icon"><Icon name="check-circle" /></span><h4>تعرف الخيارات ونطاق العمل بوضوح</h4></div>
-            <div className="trust-card gold-underline-card reveal reveal-d3"><span className="icon"><Icon name="check-circle" /></span><h4>أسرارك محفوظة بالكامل</h4></div>
+            <div className="trust-card gold-underline-card reveal reveal-d1"><span className="icon"><Icon name="check-circle" /></span><h4>نوضح لك موقفك قبل أي إجراء</h4></div>
+            <div className="trust-card gold-underline-card reveal reveal-d2"><span className="icon"><Icon name="check-circle" /></span><h4>نعرفك بالخيارات ونطاق العمل بوضوح</h4></div>
+            <div className="trust-card gold-underline-card reveal reveal-d3"><span className="icon"><Icon name="check-circle" /></span><h4>نحفظ أسرارك بالكامل</h4></div>
           </div>
         </div>
       </section>
@@ -268,6 +278,12 @@ export default function About() {
         .about-definition .def-card h4 { font-size: 0.85rem; font-weight: 700; color: var(--charcoal); }
         .about-definition .def-image { border-radius: 12px; overflow: hidden; border: 1px solid rgba(176,141,87,0.2); box-shadow: 0 8px 40px rgba(0,0,0,0.08); }
         .about-definition .def-image :global(img) { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; display: block; }
+        .qayd-showcase-card { background: linear-gradient(145deg, #0b111b 0%, #16243a 100%); border: 1px solid rgba(176,141,87,0.35); border-radius: 16px; padding: 2.2rem 1.8rem; text-align: center; box-shadow: 0 16px 45px rgba(8,20,38,0.18); color: #fff; }
+        .qayd-logo-wrap { width: 150px; height: 150px; margin: 0 auto 1.2rem; border-radius: 24px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.35); border: 1px solid rgba(176,141,87,0.3); }
+        .qayd-logo-wrap :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .qayd-showcase-caption { color: rgba(255,255,255,0.9); font-size: 0.95rem; font-weight: 700; line-height: 1.8; margin: 0 0 1.1rem; }
+        .qayd-showcase-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+        .qayd-showcase-pills span { background: rgba(176,141,87,0.16); border: 1px solid rgba(176,141,87,0.35); color: #f3dfb9; font-size: 0.75rem; font-weight: 800; padding: 0.3rem 0.75rem; border-radius: 999px; }
         .philosophy-layout { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 3rem; align-items: center; }
         .philosophy-image { border-radius: 12px; overflow: hidden; border: 1px solid rgba(176,141,87,0.15); box-shadow: 0 8px 40px rgba(0,0,0,0.06); }
         .philosophy-image-inner { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; }

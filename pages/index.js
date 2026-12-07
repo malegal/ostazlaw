@@ -53,7 +53,7 @@ export default function Home({ articles, news, googleReviews }) {
         <meta property="og:title" content="مكتب جاد الرب للمحاماة في أسوان | مسألتك القانونية لا تواجهها وحدك" />
         <meta
           property="og:description"
-          content="نصغي إليك أولاً، ونفحص مستنداتك، ونشرح لك الموقف القانوني ونشرح لك الخيارات بلغة واضحة قبل أي خطوة."
+          content="نصغي إليك أولاً، ونفحص مستنداتك، ونشرح لك الموقف القانوني والخيارات بلغة واضحة قبل أي خطوة."
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${SITE_URL}/`} />
@@ -142,7 +142,7 @@ export default function Home({ articles, news, googleReviews }) {
               </h1>
               <p className="welcome-hero-lead">مرحباً بكم. نعرف أنك لم تصل إلى هنا بلا سبب.</p>
               <p className="welcome-hero-body">
-                ربما لديك عقد لا تطمئن لبنوده، أو عقار تريد حماية ملكيته، أو خلاف بدأ يستنزف وقتك وأعصابك. أياً كان السبب، لست مضطراً أن تحمل القلق وحدك أو تفهم القانون وحدك، .
+                ربما لديك عقد لا تطمئن لبنوده، أو عقار تريد حماية ملكيته، أو خلاف بدأ يستنزف وقتك وأعصابك. أياً كان السبب، لست مضطراً أن تحمل القلق وحدك أو تفهم القانون وحدك.
               </p>
               <p className="welcome-hero-body">
                 نبدأ بأن نسمعك. ثم نفحص ما لديك من مستندات، ونشرح لك موقفك والخيارات المطروحة أمامك بلغة واضحة، ونحدد معاً الخطوة التالية. لا تحتاج إلى صياغة قانونية ولا إلى ملف مكتمل؛ يكفي أن تحكي لنا ما حدث.
@@ -203,7 +203,7 @@ export default function Home({ articles, news, googleReviews }) {
               <Icon name="comments" /> لغة واضحة بلا تعقيد ولا مصطلحات غامضة
             </li>
             <li>
-              <Icon name="scale-balanced" /> إعرف الخيارات والمخاطر قبل أن تقرر
+              <Icon name="scale-balanced" /> تعرف الخيارات والمخاطر قبل أن تقرر
             </li>
           </ul>
         </div>
