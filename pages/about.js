@@ -22,7 +22,7 @@ export default function About() {
   return (
     <Layout>
       <Head>
-        <title>مكتبك القانوني في أسوان | مكتب جاد الرب للمحاماة والاستشارات القانونية</title>
+        <title>مكتبنا القانوني في أسوان | مكتب جاد الرب للمحاماة والاستشارات القانونية</title>
         <meta
           name="description"
           content={`أكثر من ${yearsExp} عاماً بجانب الأفراد والشركات والمستثمرين في أسوان ومختلف محافظات مصر، نصغي إليك أولاً ثم نشرح لك موقفك بوضوح.`}
@@ -66,7 +66,7 @@ export default function About() {
       </Head>
 
       {/* أعلى الصفحة */}
-      <section className="hero-about" aria-label="مكتبك القانوني في أسوان">
+      <section className="hero-about" aria-label="مكتبنا القانوني في أسوان">
         <div className="hero-glow"></div>
         <div className="hero-glow-2"></div>
         <div className="hero-inner">
@@ -217,7 +217,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* لماذا يثق بنا العملاء؟ */}
+      {/* لماذا وثق بنا العملاء؟ */}
       <section className="section section-gray" aria-label="لماذا وثق بنا العملاء؟">
         <div className="section-inner">
           <div className="section-head reveal">
