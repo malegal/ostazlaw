@@ -144,12 +144,12 @@ export default function About() {
               <div className="leadership-quote">«نؤمن بأن القرار القانوني الصحيح يبدأ بفهم صحيح للوقائع، وأن أفضل المرافعات هي التي يسبقها أفضل إعداد.»</div>
             </div>
             <div className="leadership-side reveal" style={{ transitionDelay: '0.3s' }}>
-              <div className="side-label">لماذا يثق بنا العملاء؟</div>
+              <div className="side-label">لماذا تثق بنا؟</div>
               <ul className="leadership-trust-list">
-                <li><Icon name="check-circle" /> تفهم موقفك قبل أن نقترح أي إجراء.</li>
-                <li><Icon name="check-circle" /> تعرف الخيارات ونطاق العمل بوضوح من البداية.</li>
-                <li><Icon name="check-circle" /> أسرارك محفوظة في كل ما تقوله لنا وتسلّمه إلينا.</li>
-                <li><Icon name="check-circle" /> تتابع مستجدات ملفك دون أن تضطر إلى السؤال كل مرة.</li>
+                <li><Icon name="check-circle" /> نوضح لك موقفك القانوني قبل أن نقترح أي إجراء.</li>
+                <li><Icon name="check-circle" /> نعرفك بالخيارات ونطاق العمل بوضوح منذ البداية.</li>
+                <li><Icon name="check-circle" /> أسرارك محفوظة في كل ما تقوله لنا ونتسلّمه منك.</li>
+                <li><Icon name="check-circle" /> نطلعك علي مستجدات ملفك دون أن تضطر إلى السؤال كل مرة.</li>
               </ul>
             </div>
           </div>
