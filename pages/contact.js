@@ -46,7 +46,13 @@ const structuredData = {
       alternateName: 'JAD ELRAB',
       description: 'مكتب محاماة مصري مقره أسوان ويقدم خدمات المحاماة والاستشارات القانونية للأفراد والشركات في مختلف محافظات مصر.',
       url: `${SITE}/`,
-      email: 'ma.law.firm@outlook.com',
+      contactPoint: {
+        '@type': 'ContactPoint',
+        telephone: '+201101076000',
+        contactType: 'customer service',
+        url: `${SITE}/contact`,
+        availableLanguage: ['Arabic', 'English'],
+      },
       telephone: '+201101076000',
       foundingDate: '2005',
       areaServed: [
@@ -127,8 +133,30 @@ function Field({ id, label, type = 'text', placeholder, required = true }) {
   );
 }
 
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || ''));
+    reader.onerror = () => reject(new Error('تعذر قراءة الملف المرفق'));
+    reader.readAsDataURL(file);
+  });
+}
+
+function openProtectedEmail(e) {
+  e.preventDefault();
+  const user = ['ma', 'law', 'firm'].join('.');
+  const domain = ['outlook', 'com'].join('.');
+  window.location.href = `mailto:${user}@${domain}`;
+}
+
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const [referenceCode, setReferenceCode] = useState('');
+  const [uploadWarning, setUploadWarning] = useState('');
+  const [selectedFileName, setSelectedFileName] = useState('');
+  const [lastPayloadText, setLastPayloadText] = useState('');
   const [deliveryChannel, setDeliveryChannel] = useState('email');
   const [sentChannel, setSentChannel] = useState('email');
 
@@ -142,36 +170,78 @@ export default function Contact() {
     }
   }, []);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setSubmitError('');
+    setSubmitting(true);
     const form = e.currentTarget;
     const data = new FormData(form);
     const get = (key) => String(data.get(key) || '').trim();
-    const attachment = data.get('attachment');
-    const attachmentName = attachment && attachment.name ? attachment.name : 'لا يوجد مرفق';
-    const lines = [
-      'طلب استشارة قانونية - مكتب جاد الرب',
-      `الاسم / اسم الشركة: ${get('name')}`,
-      `رقم الهاتف: ${get('phone')}`,
-      `رقم الواتساب: ${get('whatsapp') || 'نفس رقم الهاتف'}`,
-      `المحافظة / المدينة: ${get('location')}`,
-      `طريقة التواصل المفضلة: ${get('preferredChannel')}`,
-      `درجة الاستعجال: ${get('urgency')}`,
-      `البريد الإلكتروني: ${get('email') || 'غير مذكور'}`,
-      `المرفق: ${attachmentName}${attachmentName !== 'لا يوجد مرفق' ? ' (يرجى إرساله لاحقًا عبر واتساب)' : ''}`,
-      '',
-      `المشكلة القانونية:
-${get('details')}`,
-    ];
-    const body = lines.join('\n');
-    const subject = `طلب استشارة قانونية - ${get('name') || 'طلب جديد'}`;
-    setSubmitted(true);
-    setSentChannel(get('preferredChannel') === 'واتساب' ? 'whatsapp' : 'email');
-    if (get('preferredChannel') === 'واتساب') {
-      window.open(`${WHATSAPP_URL}?text=${encodeURIComponent(body)}`, '_blank', 'noopener,noreferrer');
-    } else {
-      // فتح البريد في نفس النافذة يتجنب ترك تبويب فارغ بعد تشغيل تطبيق البريد
-      window.location.href = `mailto:ma.law.firm@outlook.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const fileInput = data.get('attachment');
+
+    try {
+      let attachmentPayload = null;
+      if (fileInput && fileInput.name && fileInput.size > 0) {
+        if (fileInput.size > 5 * 1024 * 1024) {
+          setSubmitError('حجم الملف المرفق يتجاوز الحد الأقصى (5 ميجابايت).');
+          setSubmitting(false);
+          return;
+        }
+        const dataBase64 = await fileToBase64(fileInput);
+        attachmentPayload = {
+          name: fileInput.name,
+          type: fileInput.type || 'application/octet-stream',
+          dataBase64,
+        };
+      }
+
+      const payload = {
+        name: get('name'),
+        phone: get('phone'),
+        whatsapp: get('whatsapp') || get('phone'),
+        email: get('email'),
+        preferredChannel: get('preferredChannel'),
+        location: get('location'),
+        urgency: get('urgency'),
+        details: get('details'),
+        attachment: attachmentPayload,
+        consent: Boolean(data.get('consent')),
+        website_hp: get('website_hp'),
+      };
+
+      const whatsappSummary = [
+        'طلب استشارة قانونية - مكتب جاد الرب',
+        `الاسم / الشركة: ${payload.name}`,
+        `رقم الهاتف: ${payload.phone}`,
+        `المحافظة: ${payload.location}`,
+        `درجة الاستعجال: ${payload.urgency}`,
+        `التفاصيل: ${payload.details}`,
+      ].join('\n');
+      setLastPayloadText(whatsappSummary);
+
+      const response = await fetch('/api/consultation', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const result = await response.json();
+
+      if (!response.ok || !result.ok) {
+        setSubmitError(result.error || 'تعذر إرسال الطلب حاليًا. يمكنك التواصل مباشرة عبر واتساب.');
+        setSubmitting(false);
+        return;
+      }
+
+      setReferenceCode(result.referenceCode || '');
+      setUploadWarning(result.warning || '');
+      setSentChannel(payload.preferredChannel === 'واتساب' ? 'whatsapp' : 'email');
+      setSubmitted(true);
+      form.reset();
+      setSelectedFileName('');
+    } catch (err) {
+      setSubmitError('حدث خطأ في الاتصال. يرجى المحاولة مرة أخرى أو التواصل عبر واتساب.');
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -286,18 +356,66 @@ ${get('details')}`,
               <fieldset className="form-step reference-form-step">
                 <legend><span className="step-number">03</span><span><strong>المستندات والموافقة</strong><small>المستندات اختيارية ولا يلزم إرفاق شيء</small></span></legend>
                 <div className="form-field attachment-field">
-                  <label htmlFor="attachment">مستندات تساعدنا على فهم الحالة <span className="optional-badge">اختياري — يمكنك الإرسال بدونها</span></label>
-                  <input id="attachment" name="attachment" type="file" />
-                  <small className="field-hint">لا يلزم إرفاق أي شيء لإرسال طلبك. إن اخترت ملفًا فسيُذكر اسمه في الرسالة، ويمكنك إرساله مع الرسالة أو لاحقًا عبر واتساب المكتب.</small>
+                  <label htmlFor="attachment">مستندات تساعدنا على فهم الحالة <span className="optional-badge">اختياري — حتى 5 ميجابايت</span></label>
+                  <div className="custom-file-upload">
+                    <input
+                      id="attachment"
+                      name="attachment"
+                      type="file"
+                      accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx"
+                      onChange={(e) => {
+                        const f = e.target.files && e.target.files[0];
+                        setSelectedFileName(f ? `${f.name} (${Math.max(1, Math.round(f.size / 1024))} كيلوبايت)` : '');
+                      }}
+                    />
+                    <span className="custom-file-status">
+                      <Icon name="paperclip" /> {selectedFileName || 'اختر ملفًا من جهازك (PDF، صورة، أو Word) — اختياري'}
+                    </span>
+                  </div>
+                  <small className="field-hint">تُرفع المستندات مباشرة وبشكل مشفّر داخل منظومة «قيد» السرية الخاصة بالمكتب. <strong>يفضّل عدم إرفاق أسرار شديدة الحساسية قبل التواصل الأولي.</strong></small>
+                  <input type="text" name="website_hp" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', opacity: 0, height: 0, width: 0 }} />
                 </div>
-                <label className="consent-wrapper"><input type="checkbox" name="consent" required /><span className="consent-label">أوافق أن إرسال الطلب لا يعني قبول القضية أو قيام علاقة محاماة، وأن المكتب سيحدد الخطوة التالية ونطاق الخدمة بعد المراجعة.</span></label>
+                <label className="consent-wrapper">
+                  <input type="checkbox" name="consent" required />
+                  <span className="consent-label">
+                    أوافق على <Link href="/privacy-policy">سياسة الخصوصية</Link> و<Link href="/terms">شروط الاستخدام</Link>، وأقر بأن إرسال الطلب لا يعني قبول القضية أو قيام علاقة محاماة إلا بعد التعاقد الرسمي.
+                  </span>
+                </label>
               </fieldset>
 
-              <button type="submit" className="premium-submit"><span>{deliveryChannel === 'email' ? 'إرسال الطلب عبر البريد الإلكتروني' : 'إرسال الطلب عبر واتساب'}</span><Icon name={deliveryChannel === 'email' ? 'envelope' : 'whatsapp'} /></button>
-              <p className="form-privacy"><Icon name="shield-alt" /> نحافظ على سرية بياناتك، وسيتم استخدام المعلومات للتواصل بشأن طلبك فقط.</p>
+              {submitError && (
+                <div className="form-error-banner" role="alert">
+                  <div>
+                    <Icon name="exclamation-triangle" /> <span>{submitError}</span>
+                  </div>
+                  {lastPayloadText && (
+                    <a
+                      href={`${WHATSAPP_URL}?text=${encodeURIComponent(lastPayloadText)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="error-wa-fallback"
+                    >
+                      <Icon name="whatsapp" /> إرسال نفس البيانات عبر واتساب فورًا
+                    </a>
+                  )}
+                </div>
+              )}
+
+              <button type="submit" className="premium-submit" disabled={submitting}>
+                <span>{submitting ? 'جارٍ إرسال الطلب وحفظه بأمان...' : 'إرسال طلب الاستشارة مباشرة'}</span>
+                <Icon name="check-circle" />
+              </button>
+              <p className="form-privacy"><Icon name="shield-alt" /> نحافظ على سرية بياناتك داخل منظومة «قيد»، وتُستخدم للتواصل بشأن طلبك فقط.</p>
               {submitted && <div className="after-submit-path" role="status">
-                <div className="after-submit-icon"><Icon name={sentChannel === 'email' ? 'envelope' : 'whatsapp'} /></div>
-                <div><strong>{sentChannel === 'email' ? 'تم تجهيز طلبك للإرسال عبر البريد الإلكتروني' : 'تم تجهيز طلبك للإرسال عبر واتساب'}</strong><p>{sentChannel === 'email' ? 'افتح تطبيق البريد وأرسل الرسالة الجاهزة إلى المكتب. يمكنك إرفاق المستندات من داخل رسالة البريد.' : 'أرسل الرسالة الجاهزة إلى المكتب، ويمكنك إرفاق المستندات مباشرة داخل محادثة واتساب.'}</p><div className="quick-contact-actions"><a href={sentChannel === 'email' ? WHATSAPP_URL : 'mailto:ma.law.firm@outlook.com'} target="_blank" rel="noopener noreferrer"><Icon name={sentChannel === 'email' ? 'whatsapp' : 'envelope'} /> {sentChannel === 'email' ? 'تواصل سريع عبر واتساب' : 'إرسال المستندات عبر البريد'}</a><a href="tel:+201101076000"><Icon name="phone-alt" /> اتصال سريع بالمكتب</a></div></div>
+                <div className="after-submit-icon"><Icon name="check-circle" /></div>
+                <div>
+                  <strong>تم استلام طلب الاستشارة بنجاح {referenceCode ? `(رقم المرجع: ${referenceCode})` : ''}</strong>
+                  <p>{uploadWarning || `تم حفظ بياناتك${referenceCode ? '' : ''} بأمان داخل منظومة المكتب. سيراجع الأستاذ محمود جاد الرب الطلب ويتواصل معك عبر ${sentChannel === 'whatsapp' ? 'واتساب' : 'الوسيلة المختارة'}.`}</p>
+                  <div className="quick-contact-actions">
+                    <a href={`${WHATSAPP_URL}?text=${encodeURIComponent(lastPayloadText)}`} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /> متابعة فورية عبر واتساب</a>
+                    <a href="tel:+201101076000"><Icon name="phone-alt" /> اتصال سريع بالمكتب</a>
+                  </div>
+                </div>
               </div>}
             </form>
           </div>
@@ -329,12 +447,12 @@ ${get('details')}`,
               <div className="lg:col-span-5 space-y-3">
                 <div className="contact-card reveal"><div className="icon-wrap"><Icon name="map-marker-alt" /></div><div className="info"><h4>المقر الرئيسي – أسوان</h4><p>شارع كسر الحجر، المتفرع من شارع كورنيش النيل، أمام مجمع المحاكم، أسوان</p></div></div>
                 <a className="contact-card reveal contact-card-link" href="tel:+201101076000"><div className="icon-wrap"><Icon name="phone-alt" /></div><div className="info"><h4>الهاتف والواتساب</h4><p dir="ltr">+20 110 107 6000</p></div></a>
-                <a className="contact-card reveal contact-card-link" href="mailto:ma.law.firm@outlook.com"><div className="icon-wrap"><Icon name="envelope" /></div><div className="info"><h4>البريد الإلكتروني</h4><p dir="ltr">ma.law.firm@outlook.com</p></div></a>
+                <a className="contact-card reveal contact-card-link" href="#contact-email" onClick={openProtectedEmail}><div className="icon-wrap"><Icon name="envelope" /></div><div className="info"><h4>البريد الإلكتروني الرسمي</h4><p>اضغط هنا لمراسلتنا عبر البريد</p></div></a>
                 <div className="contact-card reveal"><div className="icon-wrap"><Icon name="clock" /></div><div className="info"><h4>ساعات العمل</h4><p>السبت - الخميس: ٩:٠٠ ص - ١٠:٠٠ م</p><p className="contact-note">الجمعة: مغلق</p></div></div>
               </div>
               <div className="lg:col-span-7">
                 <div className="reveal text-center pt-1 pb-5"><p className="text-sm font-bold" style={{ color: 'var(--charcoal)', marginBottom: '0.75rem' }}>تابع أخبار المكتب ومحتواه القانوني</p><div className="flex gap-3 justify-center flex-wrap"><a href="https://www.facebook.com/malegal" target="_blank" rel="noopener noreferrer" className="social-icon-circle" aria-label="صفحة المكتب على فيسبوك"><Icon name="facebook-f" /></a><a href="https://x.com/mahmoud_a_hamyd" target="_blank" rel="noopener noreferrer" className="social-icon-circle" aria-label="صفحة المكتب على إكس"><Icon name="x" /></a><a href="https://www.linkedin.com/in/mahmoud-abdel-hamid-0a4664374" target="_blank" rel="noopener noreferrer" className="social-icon-circle" aria-label="صفحة الأستاذ محمود عبد الحميد جاد الرب على لينكدإن"><Icon name="linkedin-in" /></a></div></div>
-                <div className="map-container reveal"><iframe title="خريطة مقر مكتب جاد الرب في أسوان" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3642.4!2d32.9!3d24.09!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDA1JzMxLjIiTiAzMsKwNTMnNDkuMiJF!5e0!3m2!1sen!2seg!4v1600000000000!5m2!1sen!2seg" allowFullScreen="" loading="lazy"></iframe><div className="map-overlay"><span><Icon name="map-pin" style={{ marginRight: '0.5rem' }} /> المقر الرئيسي في أسوان</span></div></div>
+                <div className="map-container reveal"><iframe title="خريطة مقر مكتب جاد الرب في أسوان" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3642.4!2d32.9!3d24.09!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDA1JzMxLjIiTiAzMsKwNTMnNDkuMiJF!5e0!3m2!1sen!2seg!4v1600000000000!5m2!1sen!2seg" allowFullScreen="" loading="lazy"></iframe></div>
                 <a className="map-link" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('مجمع محاكم أسوان شارع كسر الحجر')}`} target="_blank" rel="noopener noreferrer"><Icon name="map-marker-alt" /> افتح الموقع في خرائط جوجل</a>
               </div>
             </div>
@@ -468,12 +586,16 @@ ${get('details')}`,
         .contact-card .icon-wrap :global(.icon-svg) { font-size: 1.2rem; color: var(--matte-gold); transition: color 0.3s ease; }
         .contact-card .info h4 { font-size: 0.75rem; font-weight: 800; color: var(--matte-gold); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.1rem; }
         .contact-card .info p { font-size: 0.85rem; color: var(--charcoal); font-weight: 700; line-height: 1.5; }
+        .court-reference-card { margin: 0; border-radius: 12px; overflow: hidden; border: 1px solid rgba(176,141,87,0.22); background: var(--pure-white); box-shadow: 0 4px 16px rgba(8,20,38,0.06); }
+        .court-reference-card img { width: 100%; height: 220px; object-fit: cover; object-position: center 45%; display: block; }
+        .court-reference-card figcaption { display: flex; align-items: center; gap: 0.45rem; padding: 0.65rem 0.9rem; font-size: 0.78rem; font-weight: 800; color: var(--very-dark-navy); }
+        .court-reference-card figcaption :global(.icon-svg) { color: var(--matte-gold); }
         .contact-note { font-size: 0.7rem !important; color: var(--charcoal); font-weight: 700; }
         .social-icon-circle { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(0,0,0,0.04); transition: all 0.4s var(--ease-out); color: var(--charcoal); font-size: 1.2rem; background: var(--pure-white); box-shadow: 0 2px 10px rgba(0,0,0,0.02); }
         .social-icon-circle:hover { border-color: var(--matte-gold); background: var(--matte-gold); color: #000; transform: translateY(-4px); box-shadow: 0 8px 30px rgba(176,141,87,0.15); }
         .map-container { border-radius: 12px; overflow: hidden; border: 1px solid rgba(0,0,0,0.04); box-shadow: 0 2px 10px rgba(0,0,0,0.02); transition: all 0.4s var(--ease-out); position: relative; height: 260px; width: 100%; }
         .map-container:hover { border-color: var(--matte-gold); box-shadow: 0 8px 30px rgba(0,0,0,0.04); }
-        .map-container iframe { width: 100%; height: 100%; border: 0; filter: grayscale(100%) invert(90%) contrast(85%); transition: filter 0.4s ease; }
+        .map-container iframe { width: 100%; height: 100%; border: 0; filter: contrast(1.03); transition: filter 0.4s ease; }
         .map-container:hover iframe { filter: grayscale(0%) invert(0%) contrast(100%); }
         .map-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; opacity: 1; transition: opacity 0.4s ease; pointer-events: none; }
         .map-container:hover .map-overlay { opacity: 0; }
@@ -504,6 +626,15 @@ ${get('details')}`,
           .closing-cta { grid-template-columns: 1fr; }
           .trust-row { flex-direction: column; align-items: center; }
         }
+        .contact-form-shell .custom-file-upload { position: relative; border: 1.5px dashed #c3ccd8; border-radius: 12px; background: #fff; padding: 0.95rem 1rem; transition: border-color 0.2s ease; cursor: pointer; }
+        .contact-form-shell .custom-file-upload:hover { border-color: var(--matte-gold); }
+        .contact-form-shell .custom-file-upload input[type="file"] { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; z-index: 2; padding: 0; border: 0; }
+        .contact-form-shell .custom-file-status { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; font-weight: 700; color: var(--charcoal); }
+        .contact-form-shell .custom-file-status :global(.icon-svg) { color: var(--matte-gold); flex-shrink: 0; }
+        .contact-form-shell .consent-label :global(a) { color: var(--matte-gold); text-decoration: underline; font-weight: 800; }
+        .contact-form-shell .form-error-banner { display: flex; flex-direction: column; align-items: flex-start; gap: 0.65rem; margin-bottom: 1rem; padding: 0.85rem 1rem; border-radius: 10px; background: rgba(185, 28, 28, 0.08); border: 1px solid rgba(185, 28, 28, 0.25); color: #991b1b; font-size: 0.82rem; font-weight: 700; }
+        .contact-form-shell .error-wa-fallback { display: inline-flex; align-items: center; gap: 0.4rem; background: #1ebe5c; color: #fff; padding: 0.45rem 0.9rem; border-radius: 8px; font-size: 0.78rem; font-weight: 800; text-decoration: none; }
+        .contact-form-shell .premium-submit:disabled { opacity: 0.7; cursor: wait; }
         @media (max-width: 640px) {
           .hero-actions .action-btn { width: 100%; }
         }

@@ -191,9 +191,15 @@ export default function Home({ articles, news }) {
 
       <section className="section section-light" aria-label="عن المكتب">
         <div className="section-inner">
+          <div className="welcome-greeting-banner reveal" role="region" aria-label="رسالة ترحيب">
+            <div className="welcome-greeting-badge"><Icon name="scale-balanced" /> كلمة ترحيب من المكتب</div>
+            <p className="welcome-greeting-text">
+              مرحبًا بك في مكتب جاد الرب للمحاماة والاستشارات القانونية. ندرك أن كل مسألة قانونية تحمل معها قدرًا من القلق والتساؤل، ودورنا الأول أن نمنحك الوضوح والطمأنينة قبل أي خطوة—بسرية تامة وقراءة دقيقة للوقائع والمستندات.
+            </p>
+          </div>
           <div className="about-why-grid">
             <div className="about-image reveal">
-              <div className="frame"><Image src="/mahmoud-abdel-hamid-lawyer-portrait.webp" alt="الأستاذ محمود عبد الحميد جاد الرب" width={400} height={533} priority className="about-image-inner" /></div>
+              <div className="frame"><Image src="/mahmoud-abdel-hamid-lawyer-portrait.webp" alt="الأستاذ محمود عبد الحميد جاد الرب" width={480} height={480} priority className="about-image-inner" /></div>
               <div className="badge">خبرة مهنية منذ 2005</div>
             </div>
             <div className="about-content reveal">
@@ -239,7 +245,7 @@ export default function Home({ articles, news }) {
           <div className="process-timeline">
             <div className="process-step reveal"><span className="num">01</span><div className="step-content"><h4>تشرح ما حدث</h4><p>ترسل ملخصًا بسيطًا للمسألة، دون الحاجة إلى معرفة اسم الدعوى أو الإجراء القانوني.</p></div></div>
             <div className="process-step reveal"><span className="num">02</span><div className="step-content"><h4>نفهم الصورة الأولية</h4><p>نراجع المعلومات الأساسية ونوضح ما يلزم من مستندات أو بيانات لفهم موقفك بدقة أكبر.</p></div></div>
-            <div className="process-step reveal"><span className="num">03</span><div className="step-content"><h4>نوضح لك الرأي القانوني والخطوة المناسبة</h4><p>نراجع المعلومات الأساسية ونوضح لك الموقف القانوني الأولي، وما إذا كنت تحتاج إلى مكالمة أو واتساب أو موعد أو مراجعة مستندات.</p></div></div>
+            <div className="process-step reveal"><span className="num">03</span><div className="step-content"><h4>نوضح لك الرأي القانوني والخطوة المناسبة</h4><p>نرسم لك الرأي القانوني الأولي ونحدد الخيار الأنسب لحالتك، سواء بمكالمة سريعة أو مراجعة مستندات أو تحديد موعد بالمكتب.</p></div></div>
           </div>
           <p className="process-note"><Icon name="paperclip" /> لا تحتاج إلى رفع مستند في البداية. وإذا كان لديك عقد أو إنذار أو مستند ذو صلة، يمكنك ذكره أو إرفاقه لاحقًا بحسب طبيعة المسألة.</p>
           <div className="section-cta"><Link href="/contact?tab=consult#service-form" className="btn-outline-gold">اعرض مسألتك في استشارة أولية مجانية</Link></div>
@@ -253,11 +259,11 @@ export default function Home({ articles, news }) {
         </div>
       </section>
 
-      <section className="section section-light" aria-label="المكتبة القانونية">
+      <section className="section section-light" aria-label="المقالات القانونية">
         <div className="section-inner">
-          <div className="section-head reveal"><span className="eyebrow">● المكتبة القانونية</span><h2>المكتبة القانونية</h2><p>اطلع على أحدث المقالات القانونية.</p></div>
+          <div className="section-head reveal"><span className="eyebrow">● المقالات القانونية</span><h2>المقالات القانونية والرأي المهني</h2><p>دراسات قانونية مبسّطة وأخبار تشريعية برؤية المكتب.</p></div>
           <div className="blog-grid">{latestArticles.length > 0 ? latestArticles.map((article) => <ArticleCard key={article.slug} article={article} />) : <div className="col-span-full text-center text-charcoal/50 py-10">لا توجد مقالات حالياً.</div>}</div>
-          <div className="section-cta"><Link href="/news-archive" className="btn-outline-gold">تصفح المكتبة القانونية</Link></div>
+          <div className="section-cta"><Link href="/news-archive" className="btn-outline-gold">تصفح المقالات القانونية</Link></div>
         </div>
       </section>
 
@@ -265,7 +271,7 @@ export default function Home({ articles, news }) {
         <div className="section-inner">
           <div className="section-head reveal"><span className="eyebrow">● من أخبار المكتب</span><h2>مستجدات من الممارسة القانونية</h2><p>أخبار ومشاركات وتطورات من عمل المكتب ومجاله القانوني.</p></div>
           <div className="experience-grid">{latestNews.length > 0 ? latestNews.map((item) => <NewsCard key={item.slug} news={item} />) : <div className="col-span-full text-center text-charcoal/50 py-10">لا توجد أخبار حالياً.</div>}</div>
-          <div className="section-cta"><Link href="/news-archive" className="btn-outline-gold">المزيد من الأخبار والمقالات</Link></div>
+          <div className="section-cta"><Link href="/news-archive" className="btn-outline-gold">جميع المقالات والأخبار القانونية</Link></div>
         </div>
       </section>
 

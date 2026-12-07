@@ -1,0 +1,233 @@
+import crypto from 'crypto';
+import { createClient } from '@supabase/supabase-js';
+
+export const config = {
+  api: {
+    bodyParser: {
+      sizeLimit: '8mb',
+    },
+  },
+};
+
+const ALLOWED_EXTENSIONS = ['.pdf', '.jpg', '.jpeg', '.png', '.webp', '.doc', '.docx'];
+const MAX_FILE_BYTES = 5 * 1024 * 1024;
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const RATE_LIMIT_MAX = 5;
+const rateLimitStore = new Map();
+
+function sanitizeFileName(name) {
+  return String(name || 'document')
+    .replace(/[^a-zA-Z0-9._-\u0600-\u06FF]/g, '_')
+    .slice(0, 100);
+}
+
+function generateReferenceCode() {
+  return `CON-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
+}
+
+function isRateLimited(ip) {
+  const now = Date.now();
+  const entry = rateLimitStore.get(ip);
+  if (!entry || now - entry.windowStart > RATE_LIMIT_WINDOW_MS) {
+    rateLimitStore.set(ip, { windowStart: now, count: 1 });
+    return false;
+  }
+  if (entry.count >= RATE_LIMIT_MAX) {
+    return true;
+  }
+  entry.count += 1;
+  return false;
+}
+
+export default async function handler(req, res) {
+  if (req.method !== 'POST') {
+    res.setHeader('Allow', ['POST']);
+    return res.status(405).json({ ok: false, error: 'الطريقة غير مسموح بها' });
+  }
+
+  const clientIp =
+    String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown')
+      .split(',')[0]
+      .trim();
+
+  if (isRateLimited(clientIp)) {
+    return res.status(429).json({
+      ok: false,
+      error: 'تم إرسال عدة طلبات متتالية. يرجى الانتظار قليلًا أو التواصل عبر واتساب.',
+    });
+  }
+
+  try {
+    const {
+      name,
+      phone,
+      whatsapp,
+      email,
+      preferredChannel,
+      location,
+      urgency,
+      details,
+      attachment,
+      consent,
+      website_hp,
+    } = req.body || {};
+
+    // Honeypot check: bots filling the hidden field get a silent 200 without touching DB
+    if (website_hp && String(website_hp).trim().length > 0) {
+      return res.status(200).json({ ok: true, referenceCode: 'CON-VERIFIED' });
+    }
+
+    if (!name || !phone || !location || !details || !consent) {
+      return res.status(400).json({
+        ok: false,
+        error: 'يرجى استيفاء الحقول الأساسية والموافقة على شروط الإرسال.',
+      });
+    }
+
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const supabaseKey =
+      process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+    if (!supabaseUrl || !supabaseKey) {
+      return res.status(503).json({
+        ok: false,
+        fallbackRequired: true,
+        error: 'إعدادات قاعدة البيانات غير مكتملة على الخادم؛ يرجى الإرسال عبر واتساب.',
+      });
+    }
+
+    const referenceCode = generateReferenceCode();
+    const supabase = createClient(supabaseUrl, supabaseKey, {
+      auth: { persistSession: false },
+    });
+
+    let attachmentPath = null;
+    let attachmentName = null;
+    let attachmentFailed = false;
+
+    if (attachment && attachment.name && attachment.dataBase64) {
+      const lowerName = String(attachment.name).toLowerCase();
+      const hasAllowedExt = ALLOWED_EXTENSIONS.some((ext) => lowerName.endsWith(ext));
+      if (!hasAllowedExt) {
+        return res.status(400).json({
+          ok: false,
+          error: 'صيغة الملف غير مدعومة. الصيغ المتاحة: PDF، صور، أو ملفات Word.',
+        });
+      }
+
+      const cleanBase64 = String(attachment.dataBase64).replace(/^data:[^;]+;base64,/, '');
+      const buffer = Buffer.from(cleanBase64, 'base64');
+      if (buffer.byteLength > MAX_FILE_BYTES) {
+        return res.status(400).json({
+          ok: false,
+          error: 'حجم الملف يتجاوز الحد الأقصى المسموح به (5 ميجابايت).',
+        });
+      }
+
+      attachmentName = sanitizeFileName(attachment.name);
+      const storagePath = `${referenceCode}/${Date.now()}-${attachmentName}`;
+      const { error: uploadError } = await supabase.storage
+        .from('consultation-attachments')
+        .upload(storagePath, buffer, {
+          contentType: attachment.type || 'application/octet-stream',
+          upsert: false,
+        });
+
+      if (!uploadError) {
+        attachmentPath = storagePath;
+      } else {
+        attachmentFailed = true;
+        console.warn('Supabase storage upload warning:', uploadError.message);
+      }
+    }
+
+    const record = {
+      reference_code: referenceCode,
+      client_name: String(name).trim(),
+      phone: String(phone).trim(),
+      whatsapp: String(whatsapp || phone).trim(),
+      email: email ? String(email).trim() : null,
+      preferred_channel: String(preferredChannel || 'واتساب').trim(),
+      location: String(location).trim(),
+      urgency: String(urgency || 'عادية').trim(),
+      details: String(details).trim(),
+      attachment_name: attachmentName,
+      attachment_path: attachmentPath,
+      status: 'new',
+      source: 'website',
+    };
+
+    let savedToDatabase = false;
+    const { error: dbError } = await supabase.from('website_consultations').insert([record]);
+    if (!dbError) {
+      savedToDatabase = true;
+    } else {
+      console.warn('Supabase insert warning:', dbError.message);
+    }
+
+    let emailSent = false;
+    const resendKey = process.env.RESEND_API_KEY;
+    const notifyEmail = process.env.CONSULTATION_NOTIFY_EMAIL;
+
+    if (resendKey && notifyEmail) {
+      try {
+        const emailRes = await fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${resendKey}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            from: process.env.RESEND_FROM_EMAIL || 'Jad Elrab Law <onboarding@resend.dev>',
+            to: [notifyEmail],
+            subject: `استشارة جديدة (${referenceCode}) - ${record.client_name}`,
+            text: [
+              `رقم المرجع: ${referenceCode}`,
+              `الاسم / الشركة: ${record.client_name}`,
+              `الهاتف: ${record.phone}`,
+              `واتساب: ${record.whatsapp}`,
+              `البريد: ${record.email || 'غير مذكور'}`,
+              `المحافظة: ${record.location}`,
+              `الوسيلة المفضلة: ${record.preferred_channel}`,
+              `درجة الاستعجال: ${record.urgency}`,
+              `المرفق: ${attachmentName || 'لا يوجد'}${attachmentPath ? ` (محفوظ في قيد: ${attachmentPath})` : attachmentFailed ? ' (فشل الرفع الآلي)' : ''}`,
+              '',
+              'تفاصيل المسألة:',
+              record.details,
+            ].join('\n'),
+          }),
+        });
+        emailSent = emailRes.ok;
+      } catch (mailErr) {
+        console.warn('Resend notification error:', mailErr.message);
+      }
+    }
+
+    if (!savedToDatabase && !emailSent) {
+      return res.status(503).json({
+        ok: false,
+        fallbackRequired: true,
+        referenceCode,
+        error: 'تعذر الحفظ الآلي مؤقتًا؛ يمكنك استكمال الإرسال عبر واتساب المكتب مباشرة.',
+      });
+    }
+
+    return res.status(200).json({
+      ok: true,
+      referenceCode,
+      savedToDatabase,
+      emailSent,
+      hasAttachment: Boolean(attachmentPath),
+      attachmentFailed,
+      warning: attachmentFailed
+        ? 'تم حفظ طلبك بنجاح، لكن تعذر رفع الملف المرفق آليًا؛ يمكنك إرساله عبر واتساب المكتب.'
+        : null,
+    });
+  } catch (err) {
+    console.error('Consultation API error:', err);
+    return res.status(500).json({
+      ok: false,
+      error: 'حدث خطأ غير متوقع أثناء إرسال الطلب. يرجى المحاولة مرة أخرى أو التواصل عبر واتساب.',
+    });
+  }
+}

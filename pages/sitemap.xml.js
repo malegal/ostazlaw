@@ -31,6 +31,8 @@ export async function getServerSideProps({ res }) {
     { path: '/news-archive', changefreq: 'daily', priority: '0.7', lastmod: nowIso },
     { path: '/faq', changefreq: 'weekly', priority: '0.7', lastmod: nowIso },
     { path: '/contact', changefreq: 'monthly', priority: '0.7', lastmod: nowIso },
+    { path: '/privacy-policy', changefreq: 'yearly', priority: '0.4', lastmod: nowIso },
+    { path: '/terms', changefreq: 'yearly', priority: '0.4', lastmod: nowIso },
   ];
 
   const articlePages = (articles || []).map((a) => ({

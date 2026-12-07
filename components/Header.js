@@ -45,7 +45,6 @@ export default function Header() {
       <header className="site-header" id="siteHeader">
         <div className="header-brand">
           <Link href="/" className="brand-wordmark">
-            {/* العلامة الإنجليزية تبقى كعنصر بصري، بينما يظهر اسم المحامي كاملًا بالعربية في السطرين التاليين. */}
             <span className="brand-primary">JAD ELRAB</span>
             <span className="brand-secondary">LAW FIRM</span>
           </Link>
@@ -59,16 +58,13 @@ export default function Header() {
           <Link href="/about">عن المكتب</Link>
           <Link href="/specialties">التخصصات</Link>
           <Link href="/sectors">خدماتنا</Link>
-          {/* تم دمج الأخبار والمكتبة في صفحة واحدة لتقليل تشتت المحتوى مع الحفاظ على مساري المحتوى التفصيليين. */}
-          <Link href="/news-archive"><span className="desktop-nav-label-full">الأخبار والمكتبة</span><span className="desktop-nav-label-short">المكتبة</span></Link>
-          {/* رابط واضح لصفحة الأسئلة الشائعة الجديدة ضمن التنقل الرئيسي. */}
+          <Link href="/news-archive"><span className="desktop-nav-label-full">المقالات القانونية</span><span className="desktop-nav-label-short">المقالات</span></Link>
           <Link href="/faq">الأسئلة الشائعة</Link>
           <Link href="/contact"><span className="desktop-nav-label-full">تواصل معنا</span><span className="desktop-nav-label-short">تواصل</span></Link>
         </nav>
         <div className="header-actions">
           <Link href="/contact?tab=consult#service-form" className="header-consult-link">استشارة مجانية</Link>
           <Link href="/client-inquiry" className="header-track-link"><Icon name="user" /> تابع ملفك</Link>
-          {/* الهاتف يصبح أيقونة مساعدة بجوار الاستشارة على سطح المكتب، وتظهر نسخة مختصرة منه على الهاتف. */}
           <a href="tel:+201101076000" className="header-phone" aria-label="اتصال هاتفي" title="اتصال هاتفي">
             <Icon name="phone" />
             <span dir="ltr">+20 110 107 6000</span>
@@ -80,7 +76,6 @@ export default function Header() {
         </div>
       </header>
 
-      {/* إجراءان ثابتان للهاتف فقط؛ يحافظان على الوصول إلى الاستشارة والملف أثناء التصفح. */}
       <nav className="mobile-action-bar" aria-label="إجراءات سريعة">
         <Link href="/contact?tab=consult#service-form" className="mobile-action-primary">استشارة مجانية</Link>
         <Link href="/client-inquiry" className="mobile-action-secondary"><Icon name="user" /> تابع ملفك</Link>
@@ -95,9 +90,7 @@ export default function Header() {
           <Link href="/about" onClick={closeMenu}>عن المكتب</Link>
           <Link href="/specialties" onClick={closeMenu}>التخصصات</Link>
           <Link href="/sectors" onClick={closeMenu}>خدماتنا</Link>
-          {/* توحيد قائمة الهاتف مع الترويسة الرئيسية بعد دمج الأخبار والمكتبة. */}
-          <Link href="/news-archive" onClick={closeMenu}>الأخبار والمكتبة</Link>
-          {/* توحيد قائمة الهاتف مع قائمة سطح المكتب وإتاحة صفحة FAQ. */}
+          <Link href="/news-archive" onClick={closeMenu}>المقالات القانونية</Link>
           <Link href="/faq" onClick={closeMenu}>الأسئلة الشائعة</Link>
           <Link href="/contact" onClick={closeMenu}>تواصل معنا</Link>
           <Link href="/contact?tab=consult#service-form" className="mobile-consult-link" onClick={closeMenu}>ابدأ استشارتك المجانية</Link>

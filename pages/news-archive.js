@@ -54,10 +54,10 @@ export default function NewsArchive({ newsItems, articles }) {
   return (
     <Layout>
       <Head>
-        <title>الأخبار والمكتبة | جاد الرب للمحاماة والاستشارات القانونية</title>
+        <title>المقالات القانونية | جاد الرب للمحاماة والاستشارات القانونية</title>
         <meta name="description" content="الأخبار والمقالات والدراسات القانونية التي تنشرها جاد الرب للمحاماة والاستشارات القانونية." />
         <link rel="canonical" href={`${SITE_URL}/news-archive`} />
-        <meta property="og:title" content="الأخبار والمكتبة | جاد الرب للمحاماة والاستشارات القانونية" />
+        <meta property="og:title" content="المقالات القانونية | جاد الرب للمحاماة والاستشارات القانونية" />
         <meta property="og:description" content="الأخبار والمقالات والدراسات القانونية التي تنشرها جاد الرب للمحاماة والاستشارات القانونية." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${SITE_URL}/news-archive`} />
@@ -76,7 +76,7 @@ export default function NewsArchive({ newsItems, articles }) {
                 "@type": "CollectionPage",
                 "@id": `${SITE_URL}/news-archive#webpage`,
                 "url": `${SITE_URL}/news-archive`,
-                "name": "الأخبار والمكتبة",
+                "name": "المقالات القانونية",
                 "description": "الأخبار والمقالات والدراسات القانونية التي تنشرها جاد الرب.",
                 "isPartOf": { "@id": `${SITE_URL}/#website` },
                 "about": { "@id": `${SITE_URL}/#organization` }
@@ -87,15 +87,15 @@ export default function NewsArchive({ newsItems, articles }) {
         }} />
       </Head>
 
-      <section className="hero-blog" aria-label="الأخبار والمكتبة">
+      <section className="hero-blog" aria-label="المقالات القانونية">
         <div className="hero-pattern"></div>
         <div className="hero-glow"></div>
         <div className="hero-glow-2"></div>
         <div className="hero-inner">
           <div className="hero-title-wrap reveal">
-            <span className="en-tag">News &amp; Library</span>
-            <h1>الأخبار <span className="gold-text">والمكتبة</span></h1>
-            <p className="sub">الأخبار والمقالات</p>
+            <span className="en-tag">LEGAL ARTICLES &amp; INSIGHTS</span>
+            <h1>المقالات <span className="gold-text">القانونية</span></h1>
+            <p className="sub">دراسات قانونية وأخبار تشريعية بتحليل ورأي المكتب</p>
             <div className="archive-filter-bar">
               <div className="archive-search-wrap">
                 <input

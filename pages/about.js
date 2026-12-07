@@ -43,7 +43,12 @@ export default function About() {
                 "alternateName": "JAD ELRAB",
                 "description": "مكتب محاماة مصري يقدم خدمات المحاماة والاستشارات القانونية للأفراد والشركات.",
                 "url": "https://jadelrablaw.vercel.app/",
-                "email": "ma.law.firm@outlook.com",
+                "contactPoint": {
+                  "@type": "ContactPoint",
+                  "telephone": "+201101076000",
+                  "contactType": "customer service",
+                  "url": "https://jadelrablaw.vercel.app/contact"
+                },
                 "telephone": "+201101076000",
                 "areaServed": { "@type": "Country", "name": "مصر" },
                 "availableLanguage": ["Arabic", "English"],
@@ -121,7 +126,7 @@ export default function About() {
           <div className="def-grid">
             <div className="def-text reveal">
               <span className="eyebrow">● عن المكتب</span>
-              <h2>مكتب جاد الرب للمحاماة و الاستشارات القانونية<br /><span className="gold-text">في أسوان ومختلف محافظات مصر</span></h2>
+              <h2>مكتب جاد الرب للمحاماة والاستشارات القانونية<br /><span className="gold-text">في أسوان ومختلف محافظات مصر</span></h2>
               <p>مكتب جاد الرب للمحاماة والاستشارات القانونية مقره أسوان، ويقدم خدماته للأفراد والشركات والمستثمرين في مختلف محافظات مصر بحسب طبيعة المسألة والجهة المختصة.</p>
               <p>تستند خبرة المكتب منذ عام <strong>2005</strong> إلى ممارسة عملية في الاستشارات والتمثيل القضائي، مع اهتمام خاص بالقانون المدني والمنازعات العقارية والعقود والملكية، إلى جانب الخدمات القانونية للشركات والمستثمرين.</p>
               <p>ويعمل المكتب على تقديم خدمة قانونية واضحة ومنظمة تبدأ بفهم المسألة قبل تحديد الإجراء المناسب.</p>
@@ -158,8 +163,8 @@ export default function About() {
               <Image
                 src="/mahmoud-abdel-hamid-lawyer-portrait.webp"
                 alt="الأستاذ محمود عبد الحميد جاد الرب"
-                width={400}
-                height={533}
+                width={480}
+                height={480}
                 className="leadership-image-inner"
                 priority
               />
