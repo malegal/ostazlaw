@@ -1,4 +1,5 @@
 import '../styles/globals.css';
+import Script from 'next/script';
 import { Amiri, Playfair_Display, Montserrat, IBM_Plex_Sans_Arabic } from 'next/font/google';
 
 // خط النصوص العربية الثانوية والوصفية + القائمة
@@ -37,12 +38,33 @@ const montserrat = Montserrat({
   preload: false,
 });
 
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+
 function MyApp({ Component, pageProps }) {
   return (
     <main
       className={`app-shell ${ibmPlexSansArabic.variable} ${amiri.variable} ${playfair.variable} ${montserrat.variable}`}
       style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}
     >
+      {process.env.NODE_ENV === 'production' && (
+        <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />
+      )}
+      {GA_ID && (
+        <>
+          <Script
+            src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+            strategy="afterInteractive"
+          />
+          <Script id="google-analytics-init" strategy="afterInteractive">
+            {`
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', '${GA_ID}');
+            `}
+          </Script>
+        </>
+      )}
       <Component {...pageProps} />
     </main>
   );
