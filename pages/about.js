@@ -130,7 +130,7 @@ export default function About() {
                 src="/mahmoud-abdel-hamid-lawyer-portrait.webp"
                 alt="الأستاذ محمود عبد الحميد جاد الرب"
                 width={480}
-                height={480}
+                height={640}
                 className="leadership-image-inner"
                 priority
               />
@@ -298,7 +298,7 @@ export default function About() {
         .qayd-inline .text-link { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.5rem; font-weight: 800; color: #8A6A3A; }
         .leadership-grid { display: grid; grid-template-columns: 1fr 1.2fr 0.8fr; gap: 2.5rem; align-items: start; }
         .leadership-image { border-radius: 12px; overflow: hidden; border: 1px solid rgba(176,141,87,0.2); box-shadow: 0 8px 40px rgba(0,0,0,0.06); }
-        .leadership-image :global(img) { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 15%; display: block; filter: grayscale(100%); transition: filter 1.5s ease; }
+        .leadership-image :global(img) { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 15%; display: block; filter: grayscale(100%); transition: filter 1.5s ease; }
         .leadership-image.colorized :global(img) { filter: grayscale(0%); }
         .leadership-content h3 { font-size: 1.7rem; font-weight: 900; color: var(--charcoal); margin-bottom: 0.2rem; }
         .leadership-content .title { font-size: 1rem; font-weight: 700; color: #8A6A3A; margin-bottom: 0.2rem; }

@@ -190,7 +190,7 @@ export default function Home({ articles, news, googleReviews }) {
                   src="/mahmoud-abdel-hamid-lawyer-portrait.webp"
                   alt="الأستاذ محمود عبد الحميد جاد الرب – المحامي بالنقض والدستورية والإدارية العليا"
                   width={480}
-                  height={480}
+                  height={640}
                   priority
                   loading="eager" fetchPriority="high" className={`portrait-img ${portraitColorized ? 'is-colorized' : ''}`}
                 />
@@ -647,7 +647,7 @@ export default function Home({ articles, news, googleReviews }) {
           margin-inline: auto;
         }
         .portrait-frame {
-          aspect-ratio: 1 / 1;
+          aspect-ratio: 3 / 4;
           border-radius: 16px;
           overflow: hidden;
           border: 1px solid rgba(176, 141, 87, 0.35);
