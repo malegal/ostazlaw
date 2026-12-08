@@ -809,5 +809,5 @@ export async function getStaticProps() {
   ]);
   const processedArticles = articles.map((a) => ({ ...a, date: a.date ? new Date(a.date).toISOString() : null }));
   const processedNews = news.map((n) => ({ ...n, date: n.date ? new Date(n.date).toISOString() : null }));
-  return { props: { articles: processedArticles, news: processedNews, googleReviews }, revalidate: 60 };
+  return { props: { articles: processedArticles, news: processedNews, googleReviews }, revalidate: 14400 };
 }
