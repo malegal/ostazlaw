@@ -435,7 +435,7 @@ export default function Home({ articles, news, googleReviews }) {
                     <div className="review-stars" aria-label={`${rev.rating} من 5 نجوم`}>
                       {'★'.repeat(Math.round(rev.rating))}
                     </div>
-                    <p className="review-text">«{rev.text}»</p>
+                    {rev.text ? <p className="review-text">«{rev.text}»</p> : <p className="review-text" style={{ opacity: 0.78 }}>تقييم 5 نجوم عبر خرائط جوجل</p>}
                     <div className="review-meta">
                       <strong>{rev.author}</strong>
                       {rev.relativeTime && <span>{rev.relativeTime}</span>}
