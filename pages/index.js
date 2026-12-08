@@ -1,6 +1,7 @@
 import Layout from '../components/Layout';
 import Link from 'next/link';
 import Head from 'next/head';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { getAllArticles, getAllNews } from '../lib/github';
 import { getGoogleReviews } from '../lib/google-reviews';
@@ -16,6 +17,12 @@ import {
 } from '../lib/seo';
 
 export default function Home({ articles, news, googleReviews }) {
+  const [portraitColorized, setPortraitColorized] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setPortraitColorized(true), 250);
+    return () => clearTimeout(timer);
+  }, []);
   const latestArticles = articles && articles.length > 0 ? articles.slice(0, 3) : [];
   const latestNews = news && news.length > 0 ? news.slice(0, 3) : [];
   const yearsExp = Math.max(20, new Date().getFullYear() - 2005);
@@ -185,7 +192,7 @@ export default function Home({ articles, news, googleReviews }) {
                   width={480}
                   height={480}
                   priority
-                  className="portrait-img"
+                  loading="eager" fetchPriority="high" className={`portrait-img ${portraitColorized ? 'is-colorized' : ''}`}
                 />
               </div>
               <div className="portrait-badge">خبرة مهنية منذ 2005</div>
@@ -411,12 +418,14 @@ export default function Home({ articles, news, googleReviews }) {
         <section className="section section-gray google-reviews-section" aria-label="تقييمات العملاء">
           <div className="section-inner">
             <div className="section-head reveal">
-              <span className="eyebrow">● تقييمات موثقة</span>
-              <h2>لماذا يثق بنا العملاء؟</h2>
+              <span className="eyebrow">● تقييمات خرائط جوجل</span>
+              <h2>تقييم العملاء على خرائط جوجل</h2>
               <p>
-                متوسط التقييم على خرائط جوجل:{' '}
-                <strong>{googleReviews.rating} / 5</strong> بناءً على{' '}
-                <strong>{googleReviews.userRatingCount}</strong> تقييمًا حقيقيًا.
+                <span style={{ color: '#d49b27', fontSize: '1.15rem', marginInlineEnd: '0.4rem' }} aria-hidden="true">★★★★★</span>
+                <strong>{googleReviews.rating}.0 / 5</strong>{' '}
+                ({googleReviews.userRatingCount === 1
+                  ? 'تقييم موثق على خرائط جوجل'
+                  : `${googleReviews.userRatingCount} تقييمات موثقة على خرائط جوجل`})
               </p>
             </div>
             {googleReviews.reviews.length > 0 && (
@@ -442,7 +451,7 @@ export default function Home({ articles, news, googleReviews }) {
                 rel="noopener noreferrer"
                 className="btn-outline-gold"
               >
-                عرض التقييمات على خرائط جوجل
+                شاهد التقييم أو أضف تقييمك على خرائط جوجل
               </a>
             </div>
           </div>
@@ -651,6 +660,11 @@ export default function Home({ articles, news, googleReviews }) {
           object-fit: cover;
           object-position: center 15%;
           display: block;
+          filter: grayscale(100%) contrast(1.04);
+          transition: filter 1.6s ease-out;
+        }
+        .portrait-frame :global(img.is-colorized) {
+          filter: grayscale(0%) contrast(1.02);
         }
         .portrait-badge {
           position: absolute;
