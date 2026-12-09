@@ -103,6 +103,7 @@ export default async function handler(req, res) {
 
     let attachmentPath = null;
     let attachmentName = null;
+    let attachmentBase64 = null;
     let attachmentFailed = false;
 
     if (attachment && attachment.name && attachment.dataBase64) {
@@ -125,6 +126,7 @@ export default async function handler(req, res) {
       }
 
       attachmentName = sanitizeFileName(attachment.name);
+      attachmentBase64 = cleanBase64;
       const storagePath = `${referenceCode}/${Date.now()}-${attachmentName}`;
       const { error: uploadError } = await supabase.storage
         .from('consultation-attachments')
@@ -171,32 +173,55 @@ export default async function handler(req, res) {
 
     if (resendKey && notifyEmail) {
       try {
-        const emailRes = await fetch('https://api.resend.com/emails', {
+        const emailPayload = {
+          from: process.env.RESEND_FROM_EMAIL || 'Jad Elrab Law <onboarding@resend.dev>',
+          to: [notifyEmail],
+          subject: `استشارة جديدة (${referenceCode}) - ${record.client_name}`,
+          text: [
+            `رقم المرجع: ${referenceCode}`,
+            `الاسم / الشركة: ${record.client_name}`,
+            `الهاتف: ${record.phone}`,
+            `واتساب: ${record.whatsapp}`,
+            `البريد: ${record.email || 'غير مذكور'}`,
+            `المحافظة: ${record.location}`,
+            `الوسيلة المفضلة: ${record.preferred_channel}`,
+            `درجة الاستعجال: ${record.urgency}`,
+            `المرفق: ${attachmentName || 'لا يوجد'}${attachmentPath ? ` (محفوظ في قيد: ${attachmentPath})` : attachmentFailed ? ' (فشل الرفع الآلي)' : ''}`,
+            '',
+            'تفاصيل المسألة:',
+            record.details,
+          ].join('\n'),
+        };
+
+        if (attachmentBase64 && attachmentName) {
+          emailPayload.attachments = [
+            {
+              filename: attachmentName,
+              content: attachmentBase64,
+            },
+          ];
+        }
+
+        let emailRes = await fetch('https://api.resend.com/emails', {
           method: 'POST',
           headers: {
             Authorization: `Bearer ${resendKey}`,
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify({
-            from: process.env.RESEND_FROM_EMAIL || 'Jad Elrab Law <onboarding@resend.dev>',
-            to: [notifyEmail],
-            subject: `استشارة جديدة (${referenceCode}) - ${record.client_name}`,
-            text: [
-              `رقم المرجع: ${referenceCode}`,
-              `الاسم / الشركة: ${record.client_name}`,
-              `الهاتف: ${record.phone}`,
-              `واتساب: ${record.whatsapp}`,
-              `البريد: ${record.email || 'غير مذكور'}`,
-              `المحافظة: ${record.location}`,
-              `الوسيلة المفضلة: ${record.preferred_channel}`,
-              `درجة الاستعجال: ${record.urgency}`,
-              `المرفق: ${attachmentName || 'لا يوجد'}${attachmentPath ? ` (محفوظ في قيد: ${attachmentPath})` : attachmentFailed ? ' (فشل الرفع الآلي)' : ''}`,
-              '',
-              'تفاصيل المسألة:',
-              record.details,
-            ].join('\n'),
-          }),
+          body: JSON.stringify(emailPayload),
         });
+
+        if (!emailRes.ok && emailPayload.attachments) {
+          delete emailPayload.attachments;
+          emailRes = await fetch('https://api.resend.com/emails', {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${resendKey}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(emailPayload),
+          });
+        }
         emailSent = emailRes.ok;
       } catch (mailErr) {
         console.warn('Resend notification error:', mailErr.message);
