@@ -18,6 +18,6 @@ module.exports = {
     else if (path.startsWith('/article/')) { priority = 0.8; changefreq = 'weekly'; }
     else if (path.startsWith('/news/')) { priority = 0.8; changefreq = 'weekly'; }
     else if (['/about', '/specialties', '/contact', '/sectors'].includes(path)) { priority = 0.7; changefreq = 'monthly'; }
-    return { loc: path, changefreq, priority, lastmod: new Date().toISOString() };
+    return { loc: path, changefreq, priority };
   },
 };

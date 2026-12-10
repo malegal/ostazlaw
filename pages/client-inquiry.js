@@ -1,7 +1,6 @@
 import Head from 'next/head';
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/router';
-import { getPortalFileData } from '../lib/supabase-config';
 
 const HERO_IMAGE = '/hero-legal-aswan.jpg';
 const WHATSAPP_NUMBER = '201101076000';
@@ -93,8 +92,17 @@ export default function ClientInquiry() {
     setErrors({});
     setLoading(true);
     try {
-      const { data, error } = await getPortalFileData('20' + national, normalizeCode(code));
-      if (error || !data || !data.file) throw new Error('not-found');
+      const resp = await fetch('/api/client-inquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone: '20' + national, code: normalizeCode(code) }),
+      });
+      const payload = await resp.json().catch(() => ({}));
+      if (resp.status === 429) {
+        throw new Error('rate-limit');
+      }
+      const data = payload?.data;
+      if (!resp.ok || !data || !data.file) throw new Error('not-found');
 
       try {
         // تُخزَّن الجلسة مع وقتها لتنتهي تلقائيًا بعد مدة قصيرة في صفحة النتيجة.
@@ -108,6 +116,8 @@ export default function ClientInquiry() {
     } catch (err) {
       if (err && err.message === 'storage') {
         setErrors({ form: 'المتصفح يمنع حفظ بيانات الجلسة. فعّل التخزين أو جرّب متصفحًا آخر.' });
+      } else if (err && err.message === 'rate-limit') {
+        setErrors({ form: 'تكررت المحاولات خلال وقت قصير. يرجى الانتظار بضع دقائق ثم المحاولة مجددًا.' });
       } else {
         attempts.current += 1;
         if (attempts.current >= MAX_ATTEMPTS) {

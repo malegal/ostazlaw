@@ -10,6 +10,54 @@ export const config = {
 };
 
 const ALLOWED_EXTENSIONS = ['.pdf', '.jpg', '.jpeg', '.png', '.webp', '.doc', '.docx'];
+
+function hasValidMagicBytes(buffer, fileName) {
+  if (!Buffer.isBuffer(buffer) || buffer.length < 4) return false;
+  const lower = String(fileName || '').toLowerCase();
+  if (lower.endsWith('.pdf')) {
+    return buffer.subarray(0, 5).toString('ascii') === '%PDF-';
+  }
+  if (lower.endsWith('.jpg') || lower.endsWith('.jpeg')) {
+    return buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff;
+  }
+  if (lower.endsWith('.png')) {
+    return (
+      buffer.length >= 8 &&
+      buffer[0] === 0x89 &&
+      buffer[1] === 0x50 &&
+      buffer[2] === 0x4e &&
+      buffer[3] === 0x47 &&
+      buffer[4] === 0x0d &&
+      buffer[5] === 0x0a &&
+      buffer[6] === 0x1a &&
+      buffer[7] === 0x0a
+    );
+  }
+  if (lower.endsWith('.webp')) {
+    return (
+      buffer.length >= 12 &&
+      buffer.subarray(0, 4).toString('ascii') === 'RIFF' &&
+      buffer.subarray(8, 12).toString('ascii') === 'WEBP'
+    );
+  }
+  if (lower.endsWith('.doc')) {
+    return (
+      buffer.length >= 8 &&
+      buffer[0] === 0xd0 &&
+      buffer[1] === 0xcf &&
+      buffer[2] === 0x11 &&
+      buffer[3] === 0xe0 &&
+      buffer[4] === 0xa1 &&
+      buffer[5] === 0xb1 &&
+      buffer[6] === 0x1a &&
+      buffer[7] === 0xe1
+    );
+  }
+  if (lower.endsWith('.docx')) {
+    return buffer[0] === 0x50 && buffer[1] === 0x4b && buffer[2] === 0x03 && buffer[3] === 0x04;
+  }
+  return false;
+}
 const MAX_FILE_BYTES = 5 * 1024 * 1024;
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX = 5;
@@ -122,6 +170,12 @@ export default async function handler(req, res) {
         return res.status(400).json({
           ok: false,
           error: 'حجم الملف يتجاوز الحد الأقصى المسموح به (5 ميجابايت).',
+        });
+      }
+      if (!hasValidMagicBytes(buffer, attachment.name)) {
+        return res.status(400).json({
+          ok: false,
+          error: 'محتوى الملف لا يطابق الصيغة المعلنة. يرجى رفع ملف PDF أو صورة أو Word سليم.',
         });
       }
 

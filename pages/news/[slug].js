@@ -118,7 +118,7 @@ export async function getStaticProps({ params }) {
   try {
     const news = await getNewsBySlug(params.slug);
     if (!news) { return { notFound: true }; }
-    const processed = await remark().use(html).process(news.content || '');
+    const processed = await remark().use(html, { sanitize: true }).process(news.content || '');
     const contentHtml = processed.toString();
     return { props: { news, contentHtml }, revalidate: 60 };
   } catch (error) {
