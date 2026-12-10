@@ -12,6 +12,7 @@ export default function Header() {
   const isActive = (href) => {
     if (href === '/') return router.pathname === '/';
     if (href === '/specialties') return router.pathname === '/specialties' || router.pathname.startsWith('/specialties/');
+    if (href === '/sectors') return router.pathname === '/sectors' || router.pathname.startsWith('/sectors/');
     if (href === '/news-archive') {
       return ['/news-archive', '/article/[slug]', '/news/[slug]', '/blog'].includes(router.pathname);
     }

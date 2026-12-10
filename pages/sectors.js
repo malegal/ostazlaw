@@ -6,6 +6,7 @@ import Icon from '../components/Icon';
 const paths = [
   {
     id: 'business',
+    detailHref: '/sectors/business',
     image: '/sector-business.webp',
     alt: 'مكتب مؤسسي وملفات عقود بإطلالة على النيل في أسوان',
     icon: 'building',
@@ -23,6 +24,7 @@ const paths = [
   },
   {
     id: 'investor',
+    detailHref: '/sectors/investors',
     image: '/sector-investors.webp',
     alt: 'اجتماع تخطيط استثماري ومخطط مشروع على طاولة عمل',
     icon: 'chart-line',
@@ -40,6 +42,7 @@ const paths = [
   },
   {
     id: 'individual',
+    detailHref: '/sectors/individuals',
     image: '/sector-individuals.webp',
     alt: 'مكتب هادئ يحتوي على ملف قانوني ومفتاح عقار ومستندات',
     icon: 'user',
@@ -152,6 +155,7 @@ export default function Sectors() {
                   <ul className="topic-links">
                     {path.topics.map(([label, specialty]) => <li key={specialty}><Link href={contactHref(path.id, specialty)}><Icon name="check-circle" /> <span>{label}</span></Link></li>)}
                   </ul>
+                  <Link href={path.detailHref} className="path-cta" style={{ marginBottom: '0.55rem', background: 'transparent', color: 'var(--deep-navy)', border: '1px solid var(--matte-gold)' }}>تفاصيل خدمات هذا القطاع <Icon name="arrow-left" /></Link>
                   <Link href={contactHref(path.id, path.label)} className="path-cta">تواصل معنا بشأن هذه المسألة <Icon name="arrow-left" /></Link>
                 </div>
               </article>
