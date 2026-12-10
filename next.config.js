@@ -13,6 +13,15 @@ const nextConfig = {
   compiler: {
     removeConsole: process.env.NODE_ENV === 'production',
   },
+  async redirects() {
+    return [
+      {
+        source: '/articles',
+        destination: '/news-archive',
+        permanent: true,
+      },
+    ];
+  },
 };
 
 module.exports = nextConfig;

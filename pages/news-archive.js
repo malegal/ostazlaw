@@ -80,10 +80,10 @@ export default function NewsArchive({ newsItems, articles }) {
   return (
     <Layout>
       <Head>
-        <title>المقالات القانونية | جاد الرب للمحاماة والاستشارات القانونية</title>
+        <title>المقالات والرأي القانوني | جاد الرب للمحاماة والاستشارات القانونية</title>
         <meta name="description" content="الأخبار والمقالات والدراسات القانونية التي ينشرها مكتب جاد الرب للمحاماة والاستشارات القانونية." />
         <link rel="canonical" href={`${SITE_URL}/news-archive`} />
-        <meta property="og:title" content="المقالات القانونية | جاد الرب للمحاماة والاستشارات القانونية" />
+        <meta property="og:title" content="المقالات والرأي القانوني | جاد الرب للمحاماة والاستشارات القانونية" />
         <meta property="og:description" content="الأخبار والمقالات والدراسات القانونية التي ينشرها مكتب جاد الرب للمحاماة والاستشارات القانونية." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${SITE_URL}/news-archive`} />
@@ -104,7 +104,7 @@ export default function NewsArchive({ newsItems, articles }) {
                   '@type': 'CollectionPage',
                   '@id': `${SITE_URL}/news-archive#webpage`,
                   url: `${SITE_URL}/news-archive`,
-                  name: 'المقالات القانونية',
+                  name: 'المقالات والرأي القانوني',
                   description: 'الأخبار والمقالات والدراسات القانونية التي ينشرها مكتب جاد الرب.',
                   isPartOf: { '@id': `${SITE_URL}/#website` },
                   about: { '@id': `${SITE_URL}/#organization` },
@@ -116,14 +116,14 @@ export default function NewsArchive({ newsItems, articles }) {
         />
       </Head>
 
-      <section className="hero-blog" aria-label="المقالات القانونية">
+      <section className="hero-blog" aria-label="المقالات والرأي القانوني">
         <div className="hero-pattern"></div>
         <div className="hero-glow"></div>
         <div className="hero-glow-2"></div>
         <div className="hero-inner">
           <div className="hero-title-wrap reveal">
             <span className="en-tag">LEGAL ARTICLES &amp; INSIGHTS</span>
-            <h1>المقالات <span className="gold-text">القانونية</span></h1>
+            <h1>المقالات <span className="gold-text">والرأي القانوني</span></h1>
             <p className="sub">دراسات قانونية، ومقالات رأي، وأخبار تشريعية في مكان واحد</p>
 
             <div className="type-tabs" role="tablist" aria-label="تصنيف نوع المحتوى">

@@ -11,6 +11,7 @@ export default function Header() {
 
   const isActive = (href) => {
     if (href === '/') return router.pathname === '/';
+    if (href === '/specialties') return router.pathname === '/specialties' || router.pathname.startsWith('/specialties/');
     if (href === '/news-archive') {
       return ['/news-archive', '/article/[slug]', '/news/[slug]', '/blog'].includes(router.pathname);
     }
@@ -69,7 +70,7 @@ export default function Header() {
           <Link href="/specialties" className={isActive('/specialties') ? 'active' : ''}>التخصصات</Link>
           <Link href="/sectors" className={isActive('/sectors') ? 'active' : ''}>خدماتنا</Link>
           <Link href="/news-archive" className={isActive('/news-archive') ? 'active' : ''}>
-            <span className="desktop-nav-label-full">المقالات القانونية</span>
+            <span className="desktop-nav-label-full">المقالات والرأي القانوني</span>
             <span className="desktop-nav-label-short">المقالات</span>
           </Link>
           <Link href="/faq" className={isActive('/faq') ? 'active' : ''}>الأسئلة الشائعة</Link>
