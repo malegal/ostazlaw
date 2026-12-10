@@ -15,7 +15,10 @@
     "react-dom": "18.3.1",
     "remark": "^15.0.1",
     "remark-html": "^16.0.1",
-    "sweetalert2": "^11.26.25"
+    "sweetalert2": "^11.26.25",
+    "@fontsource/amiri": "^5.0.0",
+    "@fontsource/playfair-display": "^5.0.0",
+    "@fontsource/montserrat": "^5.0.0"
   },
   "devDependencies": {
     "@next/bundle-analyzer": "^16.2.12",
