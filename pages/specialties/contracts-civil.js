@@ -52,7 +52,7 @@ export default function ContractsCivilSpecialty() {
       relatedLinks={[
         { href: '/specialties/real-estate', label: 'العقارات والملكية والتسجيل' },
         { href: '/specialties/business-commercial', label: 'الشركات والمعاملات التجارية' },
-        { href: '/news-archive', label: 'مقالات العقود والالتزامات' },
+        { href: '/articles', label: 'مقالات العقود والالتزامات' },
         { href: '/about', label: 'عن مكتب جاد الرب' },
       ]}
       audience="individual"

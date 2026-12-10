@@ -37,7 +37,7 @@ export default function IndividualsSector() {
           desc: 'صياغة ومراجعة العقود والمطالبات المالية والتعويضات.',
         },
         {
-          href: '/news-archive',
+          href: '/articles',
           title: 'المقالات والرأي القانوني',
           desc: 'أدلة عملية حول التسجيل العقاري والعقود وحقوق الأفراد.',
         },

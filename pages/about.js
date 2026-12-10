@@ -22,13 +22,13 @@ export default function About() {
   return (
     <Layout>
       <Head>
-        <title>مكتبنا القانوني في أسوان | مكتب جاد الرب للمحاماة والاستشارات القانونية</title>
+        <title>مكتب جاد الرب للمحاماة والاستشارات القانونية في أسوان | خبرة منذ 2005</title>
         <meta
           name="description"
-          content={`أكثر من ${yearsExp} عاماً بجانب الأفراد والشركات والمستثمرين في أسوان ومختلف محافظات مصر، نصغي إليك أولاً ثم نشرح لك موقفك القانوني بوضوح.`}
+          content="تعرّف على مكتب جاد الرب للمحاماة في أسوان، الذي يديره الأستاذ محمود عبد الحميد جاد الرب، ومنهجه في دراسة الملفات والاستشارات والتمثيل القضائي منذ 2005."
         />
         <link rel="canonical" href={`${SITE_URL}/about`} />
-        <meta property="og:title" content="مكتبنا القانوني في أسوان | مكتب جاد الرب للمحاماة والاستشارات القانونية" />
+        <meta property="og:title" content="مكتب جاد الرب للمحاماة والاستشارات القانونية في أسوان | خبرة منذ 2005" />
         <meta property="og:description" content="نصغي إليك أولاً ثم نشرح لك موقفك بوضوح، بخبرة تمتد منذ 2005." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${SITE_URL}/about`} />

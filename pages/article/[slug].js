@@ -24,7 +24,7 @@ export default function ArticlePage({ article, contentHtml }) {
           <h1 style={{ fontSize: '3rem', color: '#dc2626' }}>404</h1>
           <p style={{ fontSize: '1.2rem' }}>⚠️ المقال غير موجود أو تم حذفه.</p>
           {/* العودة إلى الصفحة الموحّدة تضمن استمرار التصفح حتى عند عرض حالة المقال غير الموجود. */}
-          <Link href="/news-archive" className="btn-gold" style={{ display: 'inline-block', marginTop: '1.5rem' }}>العودة إلى المكتبة</Link>
+          <Link href="/articles" className="btn-gold" style={{ display: 'inline-block', marginTop: '1.5rem' }}>العودة إلى المكتبة</Link>
         </div>
       </Layout>
     );
@@ -92,7 +92,7 @@ export default function ArticlePage({ article, contentHtml }) {
         
         <div style={{ textAlign: 'center', marginTop: '3rem' }}>
           {/* رابط الرجوع الموحد يحافظ على رحلة المستخدم بعد دمج الأخبار والمكتبة. */}
-          <Link href="/news-archive" className="btn-outline-gold">العودة للمكتبة</Link>
+          <Link href="/articles" className="btn-outline-gold">العودة للمكتبة</Link>
         </div>
       </div>
 

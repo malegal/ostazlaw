@@ -16,8 +16,8 @@ const nextConfig = {
   async redirects() {
     return [
       {
-        source: '/articles',
-        destination: '/news-archive',
+        source: '/news-archive',
+        destination: '/articles',
         permanent: true,
       },
     ];

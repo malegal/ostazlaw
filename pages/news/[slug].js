@@ -23,7 +23,7 @@ export default function NewsPage({ news, contentHtml }) {
         <div style={{ textAlign: 'center', padding: '4rem 1rem' }}>
           <h1 style={{ fontSize: '3rem', color: '#dc2626' }}>404</h1>
           <p style={{ fontSize: '1.2rem' }}>⚠️ الخبر غير موجود أو تم حذفه.</p>
-          <Link href="/news-archive" className="btn-gold" style={{ display: 'inline-block', marginTop: '1.5rem' }}>العودة إلى أرشيف الأخبار</Link>
+          <Link href="/articles" className="btn-gold" style={{ display: 'inline-block', marginTop: '1.5rem' }}>العودة إلى أرشيف الأخبار</Link>
         </div>
       </Layout>
     );
@@ -88,7 +88,7 @@ export default function NewsPage({ news, contentHtml }) {
         <div className="article-body" dangerouslySetInnerHTML={{ __html: contentHtml }} />
         
         <div style={{ textAlign: 'center', marginTop: '3rem' }}>
-          <Link href="/news-archive" className="btn-outline-gold">العودة للأخبار</Link>
+          <Link href="/articles" className="btn-outline-gold">العودة للأخبار</Link>
         </div>
       </div>
 

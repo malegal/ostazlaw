@@ -82,11 +82,11 @@ export default function NewsArchive({ newsItems, articles }) {
       <Head>
         <title>المقالات والرأي القانوني | جاد الرب للمحاماة والاستشارات القانونية</title>
         <meta name="description" content="الأخبار والمقالات والدراسات القانونية التي ينشرها مكتب جاد الرب للمحاماة والاستشارات القانونية." />
-        <link rel="canonical" href={`${SITE_URL}/news-archive`} />
+        <link rel="canonical" href={`${SITE_URL}/articles`} />
         <meta property="og:title" content="المقالات والرأي القانوني | جاد الرب للمحاماة والاستشارات القانونية" />
         <meta property="og:description" content="الأخبار والمقالات والدراسات القانونية التي ينشرها مكتب جاد الرب للمحاماة والاستشارات القانونية." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content={`${SITE_URL}/news-archive`} />
+        <meta property="og:url" content={`${SITE_URL}/articles`} />
         <meta property="og:image" content={OG_IMAGE} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
@@ -102,8 +102,8 @@ export default function NewsArchive({ newsItems, articles }) {
                 FOUNDER_SCHEMA,
                 {
                   '@type': 'CollectionPage',
-                  '@id': `${SITE_URL}/news-archive#webpage`,
-                  url: `${SITE_URL}/news-archive`,
+                  '@id': `${SITE_URL}/articles#webpage`,
+                  url: `${SITE_URL}/articles`,
                   name: 'المقالات والرأي القانوني',
                   description: 'الأخبار والمقالات والدراسات القانونية التي ينشرها مكتب جاد الرب.',
                   isPartOf: { '@id': `${SITE_URL}/#website` },

@@ -51,11 +51,8 @@ export default function Home({ articles, news, googleReviews }) {
   return (
     <Layout>
       <Head>
-        <title>مكتب جاد الرب للمحاماة في أسوان | استشارات قانونية أولية وعقود وعقارات</title>
-        <meta
-          name="description"
-          content="مكتب جاد الرب للمحاماة في أسوان: استشارة قانونية أولية وتمثيل قضائي للأفراد والشركات والمستثمرين في العقود والعقارات والمنازعات بمصر."
-        />
+        <title>مكتب جاد الرب للمحاماة في أسوان | استشارات قانونية وعقود وعقارات</title>
+        <meta name="description" content="مكتب جاد الرب للمحاماة في أسوان، يديره الأستاذ محمود عبد الحميد جاد الرب، المحامي بالنقض والدستورية والإدارية العليا، بخبرة مهنية منذ 2005." />
         <link rel="canonical" href={`${SITE_URL}/`} />
         <meta property="og:title" content="مكتب جاد الرب للمحاماة في أسوان | مسألتك القانونية لا تواجهها وحدك" />
         <meta
@@ -486,7 +483,7 @@ export default function Home({ articles, news, googleReviews }) {
             )}
           </div>
           <div className="section-cta">
-            <Link href="/news-archive" className="btn-outline-gold">تصفح المقالات القانونية</Link>
+            <Link href="/articles" className="btn-outline-gold">تصفح المقالات القانونية</Link>
           </div>
         </div>
       </section>
@@ -507,7 +504,7 @@ export default function Home({ articles, news, googleReviews }) {
             )}
           </div>
           <div className="section-cta">
-            <Link href="/news-archive" className="btn-outline-gold">جميع المقالات والأخبار القانونية</Link>
+            <Link href="/articles" className="btn-outline-gold">جميع المقالات والأخبار القانونية</Link>
           </div>
         </div>
       </section>

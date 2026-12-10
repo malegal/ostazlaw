@@ -13,8 +13,8 @@ export default function Header() {
     if (href === '/') return router.pathname === '/';
     if (href === '/specialties') return router.pathname === '/specialties' || router.pathname.startsWith('/specialties/');
     if (href === '/sectors') return router.pathname === '/sectors' || router.pathname.startsWith('/sectors/');
-    if (href === '/news-archive') {
-      return ['/news-archive', '/article/[slug]', '/news/[slug]', '/blog'].includes(router.pathname);
+    if (href === '/articles') {
+      return ['/articles', '/news-archive', '/article/[slug]', '/news/[slug]', '/blog'].includes(router.pathname);
     }
     return router.pathname === href;
   };
@@ -57,11 +57,11 @@ export default function Header() {
       <header className="site-header" id="siteHeader">
         <div className="header-brand">
           <Link href="/" className="brand-wordmark">
-            <span className="brand-primary">JAD ELRAB</span>
-            <span className="brand-secondary">LAW FIRM</span>
+            <span className="brand-primary">مكتب جاد الرب</span>
+            <span className="brand-secondary">للمحاماة والاستشارات القانونية</span>
           </Link>
           <div className="header-brand-text">
-            <span className="name">محمود عبد الحميد جاد الرب</span>
+            <span className="name">الأستاذ محمود عبد الحميد جاد الرب</span>
             <span className="sub">المحامي بالنقض والدستورية والإدارية العليا</span>
           </div>
         </div>
@@ -70,14 +70,14 @@ export default function Header() {
           <Link href="/about" className={isActive('/about') ? 'active' : ''}>عن المكتب</Link>
           <Link href="/specialties" className={isActive('/specialties') ? 'active' : ''}>التخصصات</Link>
           <Link href="/sectors" className={isActive('/sectors') ? 'active' : ''}>خدماتنا</Link>
-          <Link href="/news-archive" className={isActive('/news-archive') ? 'active' : ''}>
+          <Link href="/articles" className={isActive('/articles') ? 'active' : ''}>
             <span className="desktop-nav-label-full">المقالات والرأي القانوني</span>
-            <span className="desktop-nav-label-short">المقالات</span>
+            <span className="desktop-nav-label-short" aria-hidden="true">المقالات</span>
           </Link>
           <Link href="/faq" className={isActive('/faq') ? 'active' : ''}>الأسئلة الشائعة</Link>
           <Link href="/contact" className={isActive('/contact') ? 'active' : ''}>
             <span className="desktop-nav-label-full">تواصل معنا</span>
-            <span className="desktop-nav-label-short">تواصل</span>
+            <span className="desktop-nav-label-short" aria-hidden="true">تواصل</span>
           </Link>
         </nav>
         <div className="header-actions">
@@ -108,7 +108,7 @@ export default function Header() {
           <Link href="/about" className={isActive('/about') ? 'active' : ''} onClick={closeMenu}>عن المكتب</Link>
           <Link href="/specialties" className={isActive('/specialties') ? 'active' : ''} onClick={closeMenu}>التخصصات</Link>
           <Link href="/sectors" className={isActive('/sectors') ? 'active' : ''} onClick={closeMenu}>خدماتنا</Link>
-          <Link href="/news-archive" className={isActive('/news-archive') ? 'active' : ''} onClick={closeMenu}>المقالات القانونية</Link>
+          <Link href="/articles" className={isActive('/articles') ? 'active' : ''} onClick={closeMenu}>المقالات والرأي القانوني</Link>
           <Link href="/faq" className={isActive('/faq') ? 'active' : ''} onClick={closeMenu}>الأسئلة الشائعة</Link>
           <Link href="/contact" className={isActive('/contact') ? 'active' : ''} onClick={closeMenu}>تواصل معنا</Link>
           <Link href="/contact?tab=consult#service-form" className="mobile-consult-link" onClick={closeMenu}>ابدأ استشارتك المجانية</Link>

@@ -54,7 +54,7 @@ export default function RealEstateSpecialty() {
       relatedLinks={[
         { href: '/specialties/contracts-civil', label: 'العقود والمنازعات المدنية' },
         { href: '/sectors', label: 'خدماتنا للأفراد والمستثمرين' },
-        { href: '/news-archive', label: 'مقالات الشهر العقاري والعقود' },
+        { href: '/articles', label: 'مقالات الشهر العقاري والعقود' },
         { href: '/about', label: 'عن مكتب جاد الرب' },
       ]}
       audience="individual"

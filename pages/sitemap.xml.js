@@ -1,6 +1,8 @@
 import { getAllArticles, getAllNews } from '../lib/github';
 import { SITE_URL } from '../lib/seo';
 
+const STATIC_LASTMOD = '2026-12-10T00:00:00.000Z';
+
 function escapeXml(str) {
   return String(str ?? '')
     .replace(/&/g, '&amp;')
@@ -11,28 +13,33 @@ function escapeXml(str) {
 }
 
 function formatDate(dateVal) {
-  if (!dateVal) return new Date().toISOString();
+  if (!dateVal) return STATIC_LASTMOD;
   try {
     const d = new Date(dateVal);
     if (!isNaN(d.getTime())) return d.toISOString();
   } catch {}
-  return new Date().toISOString();
+  return STATIC_LASTMOD;
 }
 
 export async function getServerSideProps({ res }) {
   const [articles, newsItems] = await Promise.all([getAllArticles(), getAllNews()]);
-  const nowIso = new Date().toISOString();
 
   const staticPages = [
-    { path: '/', changefreq: 'daily', priority: '1.0', lastmod: nowIso },
-    { path: '/about', changefreq: 'monthly', priority: '0.8', lastmod: nowIso },
-    { path: '/specialties', changefreq: 'monthly', priority: '0.8', lastmod: nowIso },
-    { path: '/sectors', changefreq: 'monthly', priority: '0.8', lastmod: nowIso },
-    { path: '/news-archive', changefreq: 'daily', priority: '0.7', lastmod: nowIso },
-    { path: '/faq', changefreq: 'weekly', priority: '0.7', lastmod: nowIso },
-    { path: '/contact', changefreq: 'monthly', priority: '0.7', lastmod: nowIso },
-    { path: '/privacy-policy', changefreq: 'yearly', priority: '0.4', lastmod: nowIso },
-    { path: '/terms', changefreq: 'yearly', priority: '0.4', lastmod: nowIso },
+    { path: '/', changefreq: 'daily', priority: '1.0', lastmod: STATIC_LASTMOD },
+    { path: '/about', changefreq: 'monthly', priority: '0.8', lastmod: STATIC_LASTMOD },
+    { path: '/specialties', changefreq: 'monthly', priority: '0.8', lastmod: STATIC_LASTMOD },
+    { path: '/specialties/real-estate', changefreq: 'monthly', priority: '0.85', lastmod: STATIC_LASTMOD },
+    { path: '/specialties/contracts-civil', changefreq: 'monthly', priority: '0.85', lastmod: STATIC_LASTMOD },
+    { path: '/specialties/business-commercial', changefreq: 'monthly', priority: '0.85', lastmod: STATIC_LASTMOD },
+    { path: '/sectors', changefreq: 'monthly', priority: '0.8', lastmod: STATIC_LASTMOD },
+    { path: '/sectors/individuals', changefreq: 'monthly', priority: '0.85', lastmod: STATIC_LASTMOD },
+    { path: '/sectors/business', changefreq: 'monthly', priority: '0.85', lastmod: STATIC_LASTMOD },
+    { path: '/sectors/investors', changefreq: 'monthly', priority: '0.85', lastmod: STATIC_LASTMOD },
+    { path: '/articles', changefreq: 'daily', priority: '0.8', lastmod: STATIC_LASTMOD },
+    { path: '/faq', changefreq: 'weekly', priority: '0.7', lastmod: STATIC_LASTMOD },
+    { path: '/contact', changefreq: 'monthly', priority: '0.7', lastmod: STATIC_LASTMOD },
+    { path: '/privacy-policy', changefreq: 'yearly', priority: '0.4', lastmod: STATIC_LASTMOD },
+    { path: '/terms', changefreq: 'yearly', priority: '0.4', lastmod: STATIC_LASTMOD },
   ];
 
   const articlePages = (articles || []).map((a) => ({
