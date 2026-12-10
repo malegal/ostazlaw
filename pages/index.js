@@ -225,7 +225,7 @@ export default function Home({ articles, news, googleReviews }) {
             <p>اختر ما يشبه موقفك، وستعرف كيف نقف معك.</p>
           </div>
           <div className="client-segments-grid">
-            <Link href="/sectors#individual" className="client-segment-card client-segment-individuals reveal">
+            <Link href="/sectors/individuals" className="client-segment-card client-segment-individuals reveal">
               <div className="client-segment-image" role="img" aria-label="الاستشارات القانونية للأفراد والأسر"></div>
               <div className="client-segment-body">
                 <span className="client-segment-kicker">للأفراد والأسر</span>
@@ -242,7 +242,7 @@ export default function Home({ articles, news, googleReviews }) {
               </div>
             </Link>
 
-            <Link href="/sectors#business" className="client-segment-card client-segment-business reveal">
+            <Link href="/sectors/business" className="client-segment-card client-segment-business reveal">
               <div className="client-segment-image" role="img" aria-label="الخدمات القانونية للشركات والمنشآت"></div>
               <div className="client-segment-body">
                 <span className="client-segment-kicker">للشركات والمنشآت</span>
@@ -259,11 +259,11 @@ export default function Home({ articles, news, googleReviews }) {
               </div>
             </Link>
 
-            <Link href="/sectors#investor" className="client-segment-card client-segment-entrepreneurs reveal">
+            <Link href="/sectors/investors" className="client-segment-card client-segment-entrepreneurs reveal">
               <div className="client-segment-image" role="img" aria-label="الاستشارات القانونية للمستثمرين ورجال الأعمال"></div>
               <div className="client-segment-body">
                 <span className="client-segment-kicker">للمستثمرين ورجال الأعمال</span>
-                <h3>اعرف المخاطر قبل أن تضع مالك</h3>
+                <h3>اعرف المخاطر قبل أن تضع أموالك</h3>
                 <p>قبل الاتفاق أو الشراكة أو شراء مشروع، نفحص الوضع القانوني ونُريك أين تقف وأين تحذر، لتقرر وأنت مطمئن.</p>
                 <ul>
                   <li>اتفاقياتك وعقود الشراكة تُراجع قبل التوقيع</li>

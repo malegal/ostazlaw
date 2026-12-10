@@ -118,6 +118,12 @@ export default function SpecialtyDetailLayout({
             >
               حجز مقابلة في المكتب
             </Link>
+            <Link href="/specialties" className="btn-outline-gold">
+              العودة إلى التخصصات
+            </Link>
+            <Link href="/" className="btn-outline-gold">
+              الرئيسية
+            </Link>
           </div>
         </div>
       </section>
@@ -246,7 +252,10 @@ export default function SpecialtyDetailLayout({
               ابدأ استشارتك الآن
             </Link>
             <Link href="/specialties" className="btn-outline-gold">
-              جميع التخصصات القانونية
+              العودة إلى التخصصات
+            </Link>
+            <Link href="/" className="btn-outline-gold">
+              العودة إلى الرئيسية
             </Link>
           </div>
         </div>
