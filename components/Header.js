@@ -57,13 +57,9 @@ export default function Header() {
       <header className="site-header" id="siteHeader">
         <div className="header-brand">
           <Link href="/" className="brand-wordmark">
-            <span className="brand-primary">مكتب جاد الرب</span>
-            <span className="brand-secondary">للمحاماة والاستشارات القانونية</span>
+            <span className="brand-primary">مكتب جاد الرب للمحاماة</span>
+            <span className="brand-secondary">محمود عبد الحميد جاد الرب المحامي بالنقض</span>
           </Link>
-          <div className="header-brand-text">
-            <span className="name">الأستاذ محمود عبد الحميد جاد الرب</span>
-            <span className="sub">المحامي بالنقض والدستورية والإدارية العليا</span>
-          </div>
         </div>
         <nav className="header-nav">
           <Link href="/" className={isActive('/') ? 'active' : ''}>الرئيسية</Link>

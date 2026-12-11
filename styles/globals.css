@@ -479,19 +479,22 @@ button {
 .header-brand {
     display: flex;
     align-items: center;
-    gap: 1.2rem;
+    gap: 1rem;
     flex-wrap: nowrap;
+    min-width: 0;
+    flex: 1 1 auto;
 }
 
 .brand-wordmark {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    line-height: 1.2;
+    line-height: 1.25;
     text-decoration: none;
     font-family: var(--font-serif), serif;
     transition: opacity 0.3s ease;
-    flex-shrink: 0;
+    min-width: 0;
+    max-width: 100%;
 }
 
 .brand-wordmark:hover {
@@ -499,7 +502,7 @@ button {
 }
 
 .brand-primary {
-    font-size: 1.25rem;
+    font-size: 1.22rem;
     font-weight: 700;
     color: #D4AF37;
     letter-spacing: 0;
@@ -507,7 +510,7 @@ button {
 }
 
 .brand-secondary {
-    font-size: 0.72rem;
+    font-size: 0.74rem;
     font-weight: 500;
     color: #F0F0F0;
     letter-spacing: 0;
@@ -2344,11 +2347,11 @@ button {
         font-size: 0.6rem;
     }
     .brand-primary {
-        font-size: 17px;
+        font-size: 1.08rem;
     }
     .brand-secondary {
-        font-size: 12px;
-        letter-spacing: 4px;
+        font-size: 0.7rem;
+        letter-spacing: 0;
     }
     .about-why-grid {
         grid-template-columns: 1fr;
@@ -2463,11 +2466,11 @@ button {
         width: 100%;
     }
     .brand-primary {
-        font-size: 16px;
+        font-size: clamp(0.95rem, 4.1vw, 1.08rem);
     }
     .brand-secondary {
-        font-size: 10px;
-        letter-spacing: 3px;
+        font-size: clamp(0.6rem, 2.55vw, 0.72rem);
+        letter-spacing: 0;
     }
     .practice-grid {
         grid-template-columns: 1fr;
@@ -2593,11 +2596,11 @@ button {
         font-size: 0.45rem;
     }
     .brand-primary {
-        font-size: 15px;
+        font-size: clamp(0.9rem, 4.1vw, 1rem);
     }
     .brand-secondary {
-        font-size: 9px;
-        letter-spacing: 2px;
+        font-size: clamp(0.57rem, 2.5vw, 0.66rem);
+        letter-spacing: 0;
     }
     .trust-item {
         font-size: 0.75rem;
