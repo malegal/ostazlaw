@@ -455,7 +455,7 @@ export default function ClientInquiryResult() {
 
   if (error) {
     return (
-      <Frame title="تعذر عرض الملف | جاد الرب">
+      <Frame title="تعذر عرض الملف | مكتب جاد الرب">
         <main className="cr-state">
           <h1>{error.title}</h1>
           <p>{error.text}</p>
@@ -467,7 +467,7 @@ export default function ClientInquiryResult() {
 
   if (!data) {
     return (
-      <Frame title="جاري التحميل | جاد الرب">
+      <Frame title="جاري التحميل | مكتب جاد الرب">
         <main className="cr-state" role="status">
           <div className="cr-spinner" aria-hidden="true" />
           <p>جاري عرض بيانات الملف…</p>
@@ -500,7 +500,7 @@ export default function ClientInquiryResult() {
     const caseNo = [file.case_number, file.case_year].filter(Boolean).join(' / ');
 
     view = {
-      pageTitle: 'نتيجة الاستعلام | جاد الرب',
+      pageTitle: 'نتيجة الاستعلام | مكتب جاد الرب',
       kind: KIND_LABELS.judicial,
       badge: val(file.client_role, 'عميل'),
       code: displayCode,
@@ -562,7 +562,7 @@ export default function ClientInquiryResult() {
     const latest = events[0];
 
     view = {
-      pageTitle: 'متابعة الخدمة المهنية | جاد الرب',
+      pageTitle: 'متابعة الخدمة المهنية | مكتب جاد الرب',
       kind: KIND_LABELS[fileType] || 'ملف مهني',
       badge: 'خدمة مهنية',
       code: displayCode,

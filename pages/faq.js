@@ -38,10 +38,10 @@ export default function FAQ() {
   return (
     <Layout>
       <Head>
-        <title>الأسئلة الشائعة | جاد الرب للمحاماة والاستشارات القانونية</title>
+        <title>الأسئلة الشائعة | مكتب جاد الرب للمحاماة والاستشارات القانونية</title>
         <meta name="description" content="إجابات عملية عن الاستشارات القانونية، متابعة الملفات، العقود والعقارات، وخدمات الشركات لدى مكتب جاد الرب للمحاماة في أسوان ومصر." />
         <link rel="canonical" href="https://jadelrablaw.vercel.app/faq" />
-        <meta property="og:title" content="الأسئلة الشائعة | جاد الرب للمحاماة والاستشارات القانونية" />
+        <meta property="og:title" content="الأسئلة الشائعة | مكتب جاد الرب للمحاماة والاستشارات القانونية" />
         <meta property="og:description" content="إجابات عملية عن الاستشارات القانونية وخدمات الأفراد والشركات والمستثمرين وطرق التواصل والمتابعة." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://jadelrablaw.vercel.app/faq" />
@@ -49,7 +49,7 @@ export default function FAQ() {
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="الأسئلة الشائعة | جاد الرب للمحاماة والاستشارات القانونية" />
+        <meta name="twitter:title" content="الأسئلة الشائعة | مكتب جاد الرب للمحاماة والاستشارات القانونية" />
         <meta name="twitter:description" content="إجابات عملية عن الاستشارات القانونية وخدمات الأفراد والشركات والمستثمرين وطرق التواصل والمتابعة." />
         <meta name="twitter:image" content="https://jadelrablaw.vercel.app/og-image.jpg" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{

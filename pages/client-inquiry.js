@@ -140,7 +140,7 @@ export default function ClientInquiry() {
   return (
     <>
       <Head>
-        <title>متابعة الملف | جاد الرب للمحاماة والاستشارات القانونية</title>
+        <title>متابعة الملف | مكتب جاد الرب للمحاماة والاستشارات القانونية</title>
         <meta name="description" content="متابعة الملف القانوني أو الخدمة المهنية لعملاء مكتب جاد الرب المسجلين." />
         <meta name="robots" content="noindex, nofollow, noarchive" />
         <meta name="theme-color" content="#0B1B2B" />
