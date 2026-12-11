@@ -12,7 +12,6 @@ export default function Header() {
   const isActive = (href) => {
     if (href === '/') return router.pathname === '/';
     if (href === '/specialties') return router.pathname === '/specialties' || router.pathname.startsWith('/specialties/');
-    if (href === '/sectors') return router.pathname === '/sectors' || router.pathname.startsWith('/sectors/');
     if (href === '/articles') {
       return ['/articles', '/news-archive', '/article/[slug]', '/news/[slug]', '/blog'].includes(router.pathname);
     }
@@ -58,14 +57,13 @@ export default function Header() {
         <div className="header-brand">
           <Link href="/" className="brand-wordmark">
             <span className="brand-primary">مكتب جاد الرب للمحاماة</span>
-            <span className="brand-secondary">محمود عبد الحميد جاد الرب المحامي بالنقض</span>
+            <span className="brand-secondary">محمود عبد الحميد — المحامي بالنقض</span>
           </Link>
         </div>
         <nav className="header-nav">
           <Link href="/" className={isActive('/') ? 'active' : ''}>الرئيسية</Link>
           <Link href="/about" className={isActive('/about') ? 'active' : ''}>عن المكتب</Link>
           <Link href="/specialties" className={isActive('/specialties') ? 'active' : ''}>التخصصات</Link>
-          <Link href="/sectors" className={isActive('/sectors') ? 'active' : ''}>خدماتنا</Link>
           <Link href="/articles" className={isActive('/articles') ? 'active' : ''}>
             <span className="desktop-nav-label-full">المقالات والرأي القانوني</span>
             <span className="desktop-nav-label-short" aria-hidden="true">المقالات</span>
@@ -103,7 +101,6 @@ export default function Header() {
           <Link href="/" className={isActive('/') ? 'active' : ''} onClick={closeMenu}>الرئيسية</Link>
           <Link href="/about" className={isActive('/about') ? 'active' : ''} onClick={closeMenu}>عن المكتب</Link>
           <Link href="/specialties" className={isActive('/specialties') ? 'active' : ''} onClick={closeMenu}>التخصصات</Link>
-          <Link href="/sectors" className={isActive('/sectors') ? 'active' : ''} onClick={closeMenu}>خدماتنا</Link>
           <Link href="/articles" className={isActive('/articles') ? 'active' : ''} onClick={closeMenu}>المقالات والرأي القانوني</Link>
           <Link href="/faq" className={isActive('/faq') ? 'active' : ''} onClick={closeMenu}>الأسئلة الشائعة</Link>
           <Link href="/contact" className={isActive('/contact') ? 'active' : ''} onClick={closeMenu}>تواصل معنا</Link>

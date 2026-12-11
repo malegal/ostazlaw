@@ -26,7 +26,6 @@ export default function Footer() {
           <Link href="/">الرئيسية</Link>
           <Link href="/about">عن المكتب</Link>
           <Link href="/specialties">التخصصات</Link>
-          <Link href="/sectors">خدماتنا</Link>
           <Link href="/articles">المقالات والرأي القانوني</Link>
           <Link href="/faq">الأسئلة الشائعة</Link>
           <Link href="/contact">تواصل معنا</Link>

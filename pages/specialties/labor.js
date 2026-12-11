@@ -53,7 +53,7 @@ export default function LaborSpecialty() {
       relatedLinks={[
         { href: '/specialties/administrative', label: 'القضاء الإداري ومنازعات الموظفين' },
         { href: '/specialties/contracts-civil', label: 'العقود والمنازعات المدنية' },
-        { href: '/sectors/individuals', label: 'خدماتنا للأفراد' },
+        { href: '/specialties/appeals', label: 'الطعون ودرجات التقاضي العليا' },
         { href: '/about', label: 'عن مكتب جاد الرب' },
       ]}
       audience="individual"

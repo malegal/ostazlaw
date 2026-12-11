@@ -21,6 +21,26 @@ const nextConfig = {
         destination: '/articles',
         permanent: true,
       },
+      {
+        source: '/sectors',
+        destination: '/specialties',
+        permanent: true,
+      },
+      {
+        source: '/sectors/individuals',
+        destination: '/specialties',
+        permanent: true,
+      },
+      {
+        source: '/sectors/business',
+        destination: '/specialties/business-commercial',
+        permanent: true,
+      },
+      {
+        source: '/sectors/investors',
+        destination: '/specialties/business-commercial',
+        permanent: true,
+      },
     ];
   },
 };

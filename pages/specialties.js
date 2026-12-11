@@ -3,117 +3,12 @@ import Layout from '../components/Layout';
 import Link from 'next/link';
 import Head from 'next/head';
 import Icon from '../components/Icon';
-import { SITE_URL, OG_IMAGE, ORGANIZATION_SCHEMA, FOUNDER_SCHEMA, WEBSITE_SCHEMA } from '../lib/seo';
-
-const CORE_SPECIALTIES = [
-  {
-    id: 'real-estate',
-    icon: 'gavel',
-    title: 'العقارات والملكية والتسجيل',
-    desc: 'فحص عقود البيع والشراء، التسجيل بالشهر العقاري، وقسمة المال الشائع واسترداد العقار الموروث المغتصب أمام القضاء المدني.',
-    highlights: [
-      'فحص سندات الملكية والتوكيلات قبل الشراء',
-      'قسمة المال الشائع واسترداد العقار الموروث المغتصب',
-      'إجراءات الشهر العقاري وصحة ونفاذ العقود والحيازة',
-    ],
-    href: '/specialties/real-estate',
-    audience: 'individual',
-  },
-  {
-    id: 'contracts-civil',
-    icon: 'file-contract',
-    title: 'العقود والمنازعات المدنية',
-    desc: 'صياغة ومراجعة العقود قبل التوقيع، ومباشرة دعاوى الإخلال بالتعاقد والفسخ والتعويض والمطالبات المالية وقسمة المال الشائع.',
-    highlights: [
-      'صياغة ومراجعة عقود البيع والمقاولات والإيجار',
-      'توجيه الإنذارات الرسمية وإثبات الإخلال التعاقدي',
-      'دعاوى الفسخ والتنفيذ والتعويض وتحصيل المديونيات',
-    ],
-    href: '/specialties/contracts-civil',
-    audience: 'individual',
-  },
-  {
-    id: 'business-commercial',
-    icon: 'balance-scale',
-    title: 'الشركات والمعاملات التجارية',
-    desc: 'متخصصون في كل ما تحتاجه الشركات: التأسيس، عقود الشراكة والتوريد والمقاولات، اللوائح الداخلية، والتحكيم والوساطة.',
-    highlights: [
-      'كل ما تحتاجه الشركات من تأسيس وحوكمة ولوائح عمل',
-      'التحكيم والوساطة وفض المنازعات التجارية',
-      'الفحص القانوني قبل الاستثمار وتحصيل المديونيات',
-    ],
-    href: '/specialties/business-commercial',
-    audience: 'business',
-  },
-  {
-    id: 'appeals',
-    icon: 'university',
-    title: 'الطعون ودرجات التقاضي العليا',
-    desc: 'قراءة الأحكام ودراسة أسباب الطعن بالنقض (المدني والجنائي) والطعون أمام المحكمة الإدارية العليا والدستورية العليا.',
-    highlights: [
-      'إعداد صحف ومذكرات الطعن بالنقض المدني والجنائي',
-      'الطعون أمام المحكمة الإدارية العليا وطلبات وقف التنفيذ',
-      'الدعاوى والمذكرات أمام المحكمة الدستورية العليا',
-    ],
-    href: '/specialties/appeals',
-    audience: 'individual',
-  },
-  {
-    id: 'administrative',
-    icon: 'building',
-    title: 'القضاء الإداري ومجلس الدولة',
-    desc: 'الطعن على القرارات الإدارية، منازعات الموظفين العموميين، العقود الإدارية، التراخيص، ودعاوى التعويض أمام مجلس الدولة.',
-    highlights: [
-      'التظلمات الإدارية ودعاوى الإلغاء ووقف التنفيذ',
-      'منازعات الموظفين العموميين والقرارات التأديبية',
-      'منازعات العقود الإدارية والتوريد والمقاولات الحكومية',
-    ],
-    href: '/specialties/administrative',
-    audience: 'individual',
-  },
-  {
-    id: 'labor',
-    icon: 'briefcase',
-    title: 'القضايا العمالية ومستحقات العمال',
-    desc: 'كل ما يخص مستحقات العمال ومطالباتهم: الفصل التعسفي، الأجور المتأخرة، رصيد الإجازات، مكافأة نهاية الخدمة، وإصابات العمل.',
-    highlights: [
-      'حساب والمطالبة بكافة مستحقات العامل وتعويض الفصل',
-      'إثبات علاقة العمل والأجر الفعلي أمام المحاكم العمالية',
-      'شكاوى مكتب العمل ومطالبات رصيد الإجازات والمكافأة',
-    ],
-    href: '/specialties/labor',
-    audience: 'individual',
-  },
-];
-
-const ACCORDION_SPECIALTIES = [
-  {
-    id: 'criminal',
-    icon: 'shield-alt',
-    title: 'القضايا الجنائية',
-    summary: 'نتولى الدفاع عن المجني عليه في استرداد حقه، أو الدفاع عن المتهم في جميع مراحل التحقيق والمحاكمة.',
-    points: [
-      'الدفاع عن المجني عليه: متابعة البلاغات والمحاضر، تحريك الجنح المباشرة، والادعاء بالحق المدني.',
-      'الدفاع عن المتهم: حضور تحقيقات النيابة العامة، دراسة الأدلة والإجراءات، والمرافعة في الجنح والجنايات.',
-      'إعداد مذكرات النقض الجنائي والطعون على الأحكام الصادرة بالإدانة.',
-    ],
-    note: 'تُدرس كل قضية بسرية تامة بناءً على محاضر التحقيق وأدلة الثبوت والنفي.',
-    audience: 'individual',
-  },
-  {
-    id: 'family',
-    icon: 'users',
-    title: 'الأحوال الشخصية',
-    summary: 'مباشرة دعاوى النفقات، الحضانة، استرداد مسكن الحضانة، والطلاق والخلع بخصوصية تامة واحترام.',
-    points: [
-      'دعاوى النفقات بأنواعها (نفقة الزوجية، الصغار، المصاريف الدراسية والعلاجية، والمتعة والعدة).',
-      'دعاوى الحضانة والرؤية واسترداد مسكن الحضانة أو أجر المسكن.',
-      'دعاوى الطلاق للضرر، الخلع، وإثبات الحقوق المترتبة على إنهاء العلاقة الزوجية.',
-    ],
-    note: 'ملاحظة قانونية: منازعات المواريث الخاصة بقسمة المال الشائع أو استرداد عقار موروث مغتصب هي من صميم القضاء المدني وتُباشَر في قسم العقارات والمنازعات المدنية.',
-    audience: 'individual',
-  },
-];
+import { SITE_URL, SITE_NAME, OG_IMAGE, ORGANIZATION_SCHEMA, FOUNDER_SCHEMA, WEBSITE_SCHEMA } from '../lib/seo';
+import {
+  WHAT_HAPPENED_OPTIONS,
+  CORE_SPECIALTIES,
+  ACCORDION_SPECIALTIES,
+} from '../lib/specialties-data';
 
 export default function Specialties() {
   const [openIds, setOpenIds] = useState(['criminal', 'family']);
@@ -125,16 +20,16 @@ export default function Specialties() {
   return (
     <Layout>
       <Head>
-        <title>تخصصات قانونية في أسوان | عقارات وعقود وشركات وطعون – مكتب جاد الرب</title>
+        <title>{`التخصصات القانونية | ${SITE_NAME}`}</title>
         <meta
           name="description"
-          content="تخصصات مكتب جاد الرب للمحاماة في أسوان: العقارات وقسمة المال الشائع، العقود، الشركات والتحكيم، الطعون، القضاء الإداري، القضايا العمالية، الجنائي والأحوال الشخصية."
+          content="تخصصات مكتب جاد الرب للمحاماة في أسوان: الطعون بالنقض والإدارية العليا، العقارات وقسمة المال الشائع، العقود، الشركات والتحكيم، القضاء الإداري، والقضايا العمالية."
         />
         <link rel="canonical" href={`${SITE_URL}/specialties`} />
-        <meta property="og:title" content="تخصصات قانونية في أسوان | مكتب جاد الرب" />
+        <meta property="og:title" content={`التخصصات القانونية | ${SITE_NAME}`} />
         <meta
           property="og:description"
-          content="استعرض التخصصات القانونية لمكتب جاد الرب في أسوان ومصر: العقارات، العقود، الشركات والتحكيم، الطعون، القضاء الإداري، والعمال."
+          content="ماذا حدث معك؟ اختر موقفك أو استعرض التخصصات القانونية لمكتب جاد الرب في أسوان ومصر."
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${SITE_URL}/specialties`} />
@@ -155,7 +50,7 @@ export default function Specialties() {
                   '@type': 'CollectionPage',
                   '@id': `${SITE_URL}/specialties#webpage`,
                   url: `${SITE_URL}/specialties`,
-                  name: 'التخصصات القانونية لمكتب جاد الرب في أسوان',
+                  name: `التخصصات القانونية — ${SITE_NAME}`,
                   description:
                     'فهرس التخصصات القانونية لمكتب جاد الرب للمحاماة والاستشارات القانونية في أسوان ومختلف محافظات مصر.',
                   isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -179,13 +74,34 @@ export default function Specialties() {
               التخصصات <span className="gold-text">القانونية</span>
             </h1>
             <p className="sub">
-              لا يلزم أن تعرف التصنيف القانوني لمسألتك؛ اختر المجال الأقرب أو اعرض علينا الوقائع لنرشدك إلى المسار الصحيح.
+              لا يلزم أن تعرف التصنيف القانوني لمسألتك؛ اختر الموقف الأقرب لما حدث معك أو استعرض التخصصات مباشرة.
             </p>
           </div>
           <div className="hero-cta">
             <Link href="/contact?tab=consult#service-form" className="btn-gold">
               ابدأ بطلب استشارة <Icon name="arrow-left" style={{ marginRight: '8px' }} />
             </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-light what-happened-section" aria-label="ماذا حدث">
+        <div className="section-inner">
+          <div className="section-head reveal">
+            <span className="eyebrow">مدخل سريع بحسب موقفك</span>
+            <h2>ماذا حدث معك؟</h2>
+            <p>اختر الموقف الذي يصف حالتك لنوجّهك مباشرة إلى الدليل القانوني المناسب وطلب الاستشارة.</p>
+          </div>
+          <div className="what-happened-grid">
+            {WHAT_HAPPENED_OPTIONS.map((opt) => (
+              <Link key={opt.id} href={opt.href} className="what-happened-pill">
+                <span className="wh-icon">
+                  <Icon name={opt.icon} />
+                </span>
+                <span className="wh-label">{opt.label}</span>
+                <Icon name="arrow-left" className="wh-arrow" />
+              </Link>
+            ))}
           </div>
         </div>
       </section>
@@ -202,7 +118,8 @@ export default function Specialties() {
 
           <div className="core-spec-grid">
             {CORE_SPECIALTIES.map((spec) => (
-              <article key={spec.id} className="core-spec-card">
+              <article key={spec.id} className={`core-spec-card ${spec.featured ? 'is-featured' : ''}`}>
+                {spec.featured && <span className="featured-badge">درجات التقاضي العليا</span>}
                 <div className="core-spec-top">
                   <div className="core-spec-icon">
                     <Icon name={spec.icon} />
@@ -231,13 +148,6 @@ export default function Specialties() {
                 </div>
               </article>
             ))}
-          </div>
-
-          <div className="arb-banner">
-            <div className="arb-banner-text">
-              <strong>التحكيم والوساطة:</strong> نُدرج خدمات التحكيم والوساطة وصياغة شروط التحكيم مباشرة ضمن خدمات{' '}
-              <Link href="/sectors/business">الشركات والمنشآت</Link> و<Link href="/sectors/investors">المستثمرين ورجال الأعمال</Link> لمخاطبة كل فئة حسب احتياجها.
-            </div>
           </div>
         </div>
       </section>
@@ -313,20 +223,71 @@ export default function Specialties() {
             <Link href="/contact?tab=consult#service-form" className="btn-gold">
               اطلب استشارة مجانية
             </Link>
-            <Link href="/sectors" className="btn-outline-gold">
-              تصفح خدماتنا حسب العميل
+            <Link href="/about" className="btn-outline-gold">
+              تعرّف على المكتب والمحامي بالنقض
             </Link>
           </div>
         </div>
       </section>
 
       <style jsx>{`
+        .what-happened-section {
+          padding-top: 2.5rem;
+          padding-bottom: 2.5rem;
+          border-bottom: 1px solid rgba(13, 27, 42, 0.08);
+        }
+        .what-happened-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+          gap: 0.85rem;
+        }
+        .what-happened-pill {
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+          background: #fafaf8;
+          border: 1px solid rgba(13, 27, 42, 0.12);
+          border-radius: 12px;
+          padding: 0.9rem 1.05rem;
+          color: var(--deep-navy);
+          text-decoration: none;
+          font-weight: 700;
+          font-size: 0.92rem;
+          line-height: 1.45;
+          transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+        }
+        .what-happened-pill:hover {
+          border-color: var(--matte-gold);
+          background: #ffffff;
+          transform: translateY(-2px);
+        }
+        .wh-icon {
+          width: 34px;
+          height: 34px;
+          border-radius: 9px;
+          background: rgba(176, 141, 87, 0.16);
+          color: var(--deep-navy);
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          font-size: 0.92rem;
+        }
+        .wh-label {
+          flex: 1;
+        }
+        .what-happened-pill :global(.wh-arrow) {
+          color: var(--matte-gold);
+          flex-shrink: 0;
+        }
+
         .core-spec-grid {
           display: grid;
           grid-template-columns: repeat(3, minmax(0, 1fr));
           gap: 1.5rem;
         }
         .core-spec-card {
+          position: relative;
           background: #ffffff;
           border-radius: 16px;
           padding: 1.8rem;
@@ -335,6 +296,22 @@ export default function Specialties() {
           box-shadow: 0 10px 28px rgba(13, 27, 42, 0.05);
           display: flex;
           flex-direction: column;
+        }
+        .core-spec-card.is-featured {
+          border-color: rgba(176, 141, 87, 0.55);
+          border-top-width: 4px;
+          box-shadow: 0 14px 34px rgba(13, 27, 42, 0.09);
+        }
+        .featured-badge {
+          align-self: flex-start;
+          background: rgba(176, 141, 87, 0.16);
+          color: var(--deep-navy);
+          border: 1px solid rgba(176, 141, 87, 0.45);
+          font-size: 0.76rem;
+          font-weight: 800;
+          padding: 0.25rem 0.7rem;
+          border-radius: 999px;
+          margin-bottom: 0.85rem;
         }
         .core-spec-top {
           display: flex;
@@ -396,27 +373,6 @@ export default function Specialties() {
         .core-spec-actions :global(a) {
           text-align: center;
           justify-content: center;
-        }
-
-        .arb-banner {
-          margin-top: 1.75rem;
-          background: #ffffff;
-          border: 1px solid rgba(176, 141, 87, 0.4);
-          border-right: 4px solid var(--matte-gold);
-          border-radius: 12px;
-          padding: 1rem 1.35rem;
-          color: var(--text-secondary);
-          font-size: 0.95rem;
-          line-height: 1.75;
-        }
-        .arb-banner strong {
-          color: var(--deep-navy);
-        }
-        .arb-banner :global(a) {
-          color: var(--deep-navy);
-          font-weight: 700;
-          text-decoration: underline;
-          text-underline-offset: 4px;
         }
 
         .acc-spec-grid {

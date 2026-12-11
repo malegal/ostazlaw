@@ -52,7 +52,7 @@ export default function AdministrativeSpecialty() {
       relatedLinks={[
         { href: '/specialties/appeals', label: 'الطعون ودرجات التقاضي العليا' },
         { href: '/specialties/business-commercial', label: 'الشركات والمعاملات التجارية' },
-        { href: '/sectors/business', label: 'خدماتنا للشركات والمنشآت' },
+        { href: '/specialties/labor', label: 'القضايا العمالية ومستحقات العمال' },
         { href: '/about', label: 'عن مكتب جاد الرب' },
       ]}
       audience="individual"

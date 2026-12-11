@@ -519,35 +519,6 @@ button {
     font-family: var(--font-body-ar), sans-serif;
 }
 
-.header-brand-text {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.15;
-    width: clamp(160px, 42vw, 248px);
-    flex-shrink: 1;
-}
-
-.header-brand-text .name {
-    font-size: 1.38rem;
-    font-weight: 900;
-    color: #fff;
-    font-family: var(--font-serif);
-    letter-spacing: 0.02em;
-    white-space: nowrap;
-    text-align: center;
-}
-
-.header-brand-text .sub {
-    font-size: 0.64rem;
-    font-weight: 400;
-    color: #F0F0F0;
-    letter-spacing: 0;
-    white-space: nowrap;
-    font-family: var(--font-body-ar), Arial, sans-serif;
-    text-align: center;
-    width: 100%;
-}
-
 .header-nav {
     display: flex;
     align-items: center;
@@ -2340,12 +2311,6 @@ button {
     .header-brand {
         gap: 0.8rem;
     }
-    .header-brand-text .name {
-        font-size: 1.3rem;
-    }
-    .header-brand-text .sub {
-        font-size: 0.6rem;
-    }
     .brand-primary {
         font-size: 1.08rem;
     }
@@ -2455,15 +2420,6 @@ button {
     .header-brand {
         gap: 0.5rem;
         flex-wrap: nowrap;
-    }
-    .header-brand-text .name {
-        font-size: 1.2rem;
-        width: 100%;
-    }
-    .header-brand-text .sub {
-        font-size: 0.55rem;
-        letter-spacing: 0.02em;
-        width: 100%;
     }
     .brand-primary {
         font-size: clamp(0.95rem, 4.1vw, 1.08rem);
@@ -2588,12 +2544,6 @@ button {
     }
     .header-brand {
         gap: 0.3rem;
-    }
-    .header-brand-text .name {
-        font-size: 1.05rem;
-    }
-    .header-brand-text .sub {
-        font-size: 0.45rem;
     }
     .brand-primary {
         font-size: clamp(0.9rem, 4.1vw, 1rem);

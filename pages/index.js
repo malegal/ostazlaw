@@ -202,7 +202,7 @@ export default function Home({ articles, news, googleReviews }) {
             <p>اختر ما يشبه موقفك، وستعرف كيف نقف معك.</p>
           </div>
           <div className="client-segments-grid">
-            <Link href="/sectors/individuals" className="client-segment-card client-segment-individuals reveal">
+            <Link href="/specialties" className="client-segment-card client-segment-individuals reveal">
               <div className="client-segment-image" role="img" aria-label="الاستشارات القانونية للأفراد والأسر"></div>
               <div className="client-segment-body">
                 <span className="client-segment-kicker">للأفراد والأسر</span>
@@ -219,7 +219,7 @@ export default function Home({ articles, news, googleReviews }) {
               </div>
             </Link>
 
-            <Link href="/sectors/business" className="client-segment-card client-segment-business reveal">
+            <Link href="/specialties/business-commercial" className="client-segment-card client-segment-business reveal">
               <div className="client-segment-image" role="img" aria-label="الخدمات القانونية للشركات والمنشآت"></div>
               <div className="client-segment-body">
                 <span className="client-segment-kicker">للشركات والمنشآت</span>
@@ -236,7 +236,7 @@ export default function Home({ articles, news, googleReviews }) {
               </div>
             </Link>
 
-            <Link href="/sectors/investors" className="client-segment-card client-segment-entrepreneurs reveal">
+            <Link href="/specialties/business-commercial" className="client-segment-card client-segment-entrepreneurs reveal">
               <div className="client-segment-image" role="img" aria-label="الاستشارات القانونية للمستثمرين ورجال الأعمال"></div>
               <div className="client-segment-body">
                 <span className="client-segment-kicker">للمستثمرين ورجال الأعمال</span>
@@ -399,7 +399,7 @@ export default function Home({ articles, news, googleReviews }) {
               <h2>تقييم العملاء على خرائط جوجل</h2>
               <p>
                 <span style={{ color: '#d49b27', fontSize: '1.15rem', marginInlineEnd: '0.4rem' }} aria-hidden="true">★★★★★</span>
-                <strong>{googleReviews.rating}.0 / 5</strong>{' '}
+                <strong>{Number(googleReviews.rating).toFixed(1)} / 5</strong>{' '}
                 ({googleReviews.userRatingCount === 1
                   ? 'تقييم موثق على خرائط جوجل'
                   : `${googleReviews.userRatingCount} تقييمات موثقة على خرائط جوجل`})
@@ -412,7 +412,7 @@ export default function Home({ articles, news, googleReviews }) {
                     <div className="review-stars" aria-label={`${rev.rating} من 5 نجوم`}>
                       {'★'.repeat(Math.round(rev.rating))}
                     </div>
-                    {rev.text ? <p className="review-text">«{rev.text}»</p> : <p className="review-text" style={{ opacity: 0.78 }}>تقييم 5 نجوم عبر خرائط جوجل</p>}
+                    <p className="review-text">«{rev.text}»</p>
                     <div className="review-meta">
                       <strong>{rev.author}</strong>
                       {rev.relativeTime && <span>{rev.relativeTime}</span>}

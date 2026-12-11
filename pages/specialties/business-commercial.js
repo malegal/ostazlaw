@@ -51,8 +51,8 @@ export default function BusinessCommercialSpecialty() {
         },
       ]}
       relatedLinks={[
-        { href: '/sectors/business', label: 'خدماتنا للشركات والمنشآت' },
-        { href: '/sectors/investors', label: 'خدماتنا للمستثمرين والتحكيم' },
+        { href: '/specialties/appeals', label: 'الطعون ودرجات التقاضي العليا' },
+        { href: '/contact?audience=business&tab=consult#service-form', label: 'اطلب استشارة للشركات والمستثمرين' },
         { href: '/specialties/contracts-civil', label: 'العقود والمنازعات المدنية' },
         { href: '/specialties/administrative', label: 'القضاء الإداري والعقود الحكومية' },
       ]}
