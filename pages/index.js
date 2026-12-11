@@ -11,10 +11,12 @@ import Icon from '../components/Icon';
 import {
   SITE_URL,
   OG_IMAGE,
-  ORGANIZATION_SCHEMA,
   FOUNDER_SCHEMA,
   WEBSITE_SCHEMA,
 } from '../lib/seo';
+
+// لا يُعرض قسم التقييمات إلا بعد وصول عدد التقييمات الموثقة إلى هذا الحد (غيّره عند الحاجة).
+const MIN_REVIEWS_TO_SHOW = 2;
 
 export default function Home({ articles, news, googleReviews }) {
   const [portraitColorized, setPortraitColorized] = useState(false);
@@ -26,27 +28,6 @@ export default function Home({ articles, news, googleReviews }) {
   const latestArticles = articles && articles.length > 0 ? articles.slice(0, 3) : [];
   const latestNews = news && news.length > 0 ? news.slice(0, 3) : [];
   const yearsExp = Math.max(20, new Date().getFullYear() - 2005);
-
-  const orgSchema = googleReviews
-    ? {
-        ...ORGANIZATION_SCHEMA,
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: googleReviews.rating,
-          reviewCount: googleReviews.userRatingCount,
-        },
-        ...(googleReviews.reviews.length > 0
-          ? {
-              review: googleReviews.reviews.map((rev) => ({
-                '@type': 'Review',
-                author: { '@type': 'Person', name: rev.author },
-                reviewRating: { '@type': 'Rating', ratingValue: rev.rating, bestRating: 5 },
-                reviewBody: rev.text,
-              })),
-            }
-          : {}),
-      }
-    : ORGANIZATION_SCHEMA;
 
   return (
     <Layout>
@@ -74,7 +55,6 @@ export default function Home({ articles, news, googleReviews }) {
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@graph': [
-                orgSchema,
                 FOUNDER_SCHEMA,
                 {
                   '@type': 'WebPage',
@@ -144,7 +124,7 @@ export default function Home({ articles, news, googleReviews }) {
               <h1 className="welcome-hero-title">
                 مسألتك القانونية <span className="gold-text">لا تحتاج أن تواجهها وحدك</span>
               </h1>
-              <p className="welcome-hero-lead">مرحباً بكم. نعرف أنك لم تصل إلى هنا بلا سبب.</p>
+              <p className="welcome-hero-lead">أهلاً بك. نعرف أنك لم تصل إلى هنا بلا سبب.</p>
               <p className="welcome-hero-body">
                 ربما لديك عقد لا تطمئن لبنوده، أو عقار تريد حماية ملكيته، أو خلاف بدأ يستنزف وقتك وأعصابك. أياً كان السبب، لست مضطراً أن تحمل القلق وحدك أو تفهم القانون وحدك.
               </p>
@@ -196,7 +176,7 @@ export default function Home({ articles, news, googleReviews }) {
             </div>
           </div>
 
-          <ul className="welcome-trust-bar" aria-label="ضمانات العمل معك">
+          <ul className="welcome-trust-bar" aria-label="ما نلتزم به معك">
             <li>
               <Icon name="check-circle" /> أكثر من {yearsExp} عاماً من العمل بجانب الأفراد والشركات في أسوان وبقية المحافظات
             </li>
@@ -340,7 +320,7 @@ export default function Home({ articles, news, googleReviews }) {
               <span className="case-example-tag">منازعات عقارية ونقض</span>
               <h3>استرداد عقار بمساحة 1200 م² في قلب أسوان</h3>
               <p><strong>الموقف:</strong> عقار مؤجّر لإحدى الشركات منذ سبعينيات القرن العشرين بقيمة سوقية بلغت 7 ملايين جنيه، وأراد الورثة إنهاء الإيجار واسترداده.</p>
-              <p><strong>ما فعلناه:</strong> تولينا النزاع عبر كافة درجات التقاضي حتى تأيّد الحكم لصالح موكلينا أمام محكمة النقض، وتضاعفت قيمته السوقية ثلاثة أضعاف.</p>
+              <p><strong>ما فعلناه:</strong> تولينا النزاع عبر كافة درجات التقاضي حتى تأيّد الحكم لصالح موكلينا أمام محكمة النقض.</p>
             </article>
 
             <article className="case-example-card reveal">
@@ -411,7 +391,7 @@ export default function Home({ articles, news, googleReviews }) {
       </section>
 
       {/* 5) تقييمات العملاء من Google Maps (تظهر تلقائيًا فقط عند توفر تقييمات حقيقية) */}
-      {googleReviews && (
+      {googleReviews && googleReviews.userRatingCount >= MIN_REVIEWS_TO_SHOW && googleReviews.reviews.length > 0 && (
         <section className="section section-gray google-reviews-section" aria-label="تقييمات العملاء">
           <div className="section-inner">
             <div className="section-head reveal">
