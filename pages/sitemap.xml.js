@@ -1,7 +1,7 @@
 import { getAllArticles, getAllNews } from '../lib/github';
 import { SITE_URL } from '../lib/seo';
 
-const STATIC_LASTMOD = '2026-12-10T00:00:00.000Z';
+const STATIC_LASTMOD = '2026-12-11T00:00:00.000Z';
 
 function escapeXml(str) {
   return String(str ?? '')
@@ -31,6 +31,9 @@ export async function getServerSideProps({ res }) {
     { path: '/specialties/real-estate', changefreq: 'monthly', priority: '0.85', lastmod: STATIC_LASTMOD },
     { path: '/specialties/contracts-civil', changefreq: 'monthly', priority: '0.85', lastmod: STATIC_LASTMOD },
     { path: '/specialties/business-commercial', changefreq: 'monthly', priority: '0.85', lastmod: STATIC_LASTMOD },
+    { path: '/specialties/appeals', changefreq: 'monthly', priority: '0.85', lastmod: STATIC_LASTMOD },
+    { path: '/specialties/administrative', changefreq: 'monthly', priority: '0.85', lastmod: STATIC_LASTMOD },
+    { path: '/specialties/labor', changefreq: 'monthly', priority: '0.85', lastmod: STATIC_LASTMOD },
     { path: '/sectors', changefreq: 'monthly', priority: '0.8', lastmod: STATIC_LASTMOD },
     { path: '/sectors/individuals', changefreq: 'monthly', priority: '0.85', lastmod: STATIC_LASTMOD },
     { path: '/sectors/business', changefreq: 'monthly', priority: '0.85', lastmod: STATIC_LASTMOD },

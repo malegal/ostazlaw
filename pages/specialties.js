@@ -1,91 +1,171 @@
+import { useState } from 'react';
 import Layout from '../components/Layout';
 import Link from 'next/link';
 import Head from 'next/head';
-import { useState } from 'react';
 import Icon from '../components/Icon';
+import { SITE_URL, OG_IMAGE, ORGANIZATION_SCHEMA, FOUNDER_SCHEMA, WEBSITE_SCHEMA } from '../lib/seo';
+
+const CORE_SPECIALTIES = [
+  {
+    id: 'real-estate',
+    icon: 'gavel',
+    title: 'العقارات والملكية والتسجيل',
+    desc: 'فحص عقود البيع والشراء، التسجيل بالشهر العقاري، وقسمة المال الشائع واسترداد العقار الموروث المغتصب أمام القضاء المدني.',
+    highlights: [
+      'فحص سندات الملكية والتوكيلات قبل الشراء',
+      'قسمة المال الشائع واسترداد العقار الموروث المغتصب',
+      'إجراءات الشهر العقاري وصحة ونفاذ العقود والحيازة',
+    ],
+    href: '/specialties/real-estate',
+    audience: 'individual',
+  },
+  {
+    id: 'contracts-civil',
+    icon: 'file-contract',
+    title: 'العقود والمنازعات المدنية',
+    desc: 'صياغة ومراجعة العقود قبل التوقيع، ومباشرة دعاوى الإخلال بالتعاقد والفسخ والتعويض والمطالبات المالية وقسمة المال الشائع.',
+    highlights: [
+      'صياغة ومراجعة عقود البيع والمقاولات والإيجار',
+      'توجيه الإنذارات الرسمية وإثبات الإخلال التعاقدي',
+      'دعاوى الفسخ والتنفيذ والتعويض وتحصيل المديونيات',
+    ],
+    href: '/specialties/contracts-civil',
+    audience: 'individual',
+  },
+  {
+    id: 'business-commercial',
+    icon: 'balance-scale',
+    title: 'الشركات والمعاملات التجارية',
+    desc: 'متخصصون في كل ما تحتاجه الشركات: التأسيس، عقود الشراكة والتوريد والمقاولات، اللوائح الداخلية، والتحكيم والوساطة.',
+    highlights: [
+      'كل ما تحتاجه الشركات من تأسيس وحوكمة ولوائح عمل',
+      'التحكيم والوساطة وفض المنازعات التجارية',
+      'الفحص القانوني قبل الاستثمار وتحصيل المديونيات',
+    ],
+    href: '/specialties/business-commercial',
+    audience: 'business',
+  },
+  {
+    id: 'appeals',
+    icon: 'university',
+    title: 'الطعون ودرجات التقاضي العليا',
+    desc: 'قراءة الأحكام ودراسة أسباب الطعن بالنقض (المدني والجنائي) والطعون أمام المحكمة الإدارية العليا والدستورية العليا.',
+    highlights: [
+      'إعداد صحف ومذكرات الطعن بالنقض المدني والجنائي',
+      'الطعون أمام المحكمة الإدارية العليا وطلبات وقف التنفيذ',
+      'الدعاوى والمذكرات أمام المحكمة الدستورية العليا',
+    ],
+    href: '/specialties/appeals',
+    audience: 'individual',
+  },
+  {
+    id: 'administrative',
+    icon: 'building',
+    title: 'القضاء الإداري ومجلس الدولة',
+    desc: 'الطعن على القرارات الإدارية، منازعات الموظفين العموميين، العقود الإدارية، التراخيص، ودعاوى التعويض أمام مجلس الدولة.',
+    highlights: [
+      'التظلمات الإدارية ودعاوى الإلغاء ووقف التنفيذ',
+      'منازعات الموظفين العموميين والقرارات التأديبية',
+      'منازعات العقود الإدارية والتوريد والمقاولات الحكومية',
+    ],
+    href: '/specialties/administrative',
+    audience: 'individual',
+  },
+  {
+    id: 'labor',
+    icon: 'briefcase',
+    title: 'القضايا العمالية ومستحقات العمال',
+    desc: 'كل ما يخص مستحقات العمال ومطالباتهم: الفصل التعسفي، الأجور المتأخرة، رصيد الإجازات، مكافأة نهاية الخدمة، وإصابات العمل.',
+    highlights: [
+      'حساب والمطالبة بكافة مستحقات العامل وتعويض الفصل',
+      'إثبات علاقة العمل والأجر الفعلي أمام المحاكم العمالية',
+      'شكاوى مكتب العمل ومطالبات رصيد الإجازات والمكافأة',
+    ],
+    href: '/specialties/labor',
+    audience: 'individual',
+  },
+];
+
+const ACCORDION_SPECIALTIES = [
+  {
+    id: 'criminal',
+    icon: 'shield-alt',
+    title: 'القضايا الجنائية',
+    summary: 'نتولى الدفاع عن المجني عليه في استرداد حقه، أو الدفاع عن المتهم في جميع مراحل التحقيق والمحاكمة.',
+    points: [
+      'الدفاع عن المجني عليه: متابعة البلاغات والمحاضر، تحريك الجنح المباشرة، والادعاء بالحق المدني.',
+      'الدفاع عن المتهم: حضور تحقيقات النيابة العامة، دراسة الأدلة والإجراءات، والمرافعة في الجنح والجنايات.',
+      'إعداد مذكرات النقض الجنائي والطعون على الأحكام الصادرة بالإدانة.',
+    ],
+    note: 'تُدرس كل قضية بسرية تامة بناءً على محاضر التحقيق وأدلة الثبوت والنفي.',
+    audience: 'individual',
+  },
+  {
+    id: 'family',
+    icon: 'users',
+    title: 'الأحوال الشخصية',
+    summary: 'مباشرة دعاوى النفقات، الحضانة، استرداد مسكن الحضانة، والطلاق والخلع بخصوصية تامة واحترام.',
+    points: [
+      'دعاوى النفقات بأنواعها (نفقة الزوجية، الصغار، المصاريف الدراسية والعلاجية، والمتعة والعدة).',
+      'دعاوى الحضانة والرؤية واسترداد مسكن الحضانة أو أجر المسكن.',
+      'دعاوى الطلاق للضرر، الخلع، وإثبات الحقوق المترتبة على إنهاء العلاقة الزوجية.',
+    ],
+    note: 'ملاحظة قانونية: منازعات المواريث الخاصة بقسمة المال الشائع أو استرداد عقار موروث مغتصب هي من صميم القضاء المدني وتُباشَر في قسم العقارات والمنازعات المدنية.',
+    audience: 'individual',
+  },
+];
 
 export default function Specialties() {
-  const yearsExp = Math.max(20, new Date().getFullYear() - 2005);
-  const [activeSpecialty, setActiveSpecialty] = useState(null);
+  const [openIds, setOpenIds] = useState(['criminal', 'family']);
 
-  const toggleSpecialty = (id) => {
-    setActiveSpecialty(activeSpecialty === id ? null : id);
+  const toggleAccordion = (id) => {
+    setOpenIds((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
   };
 
   return (
     <Layout>
       <Head>
-        {/* SEO/AEO: الصفحة بوابة تجميع للتخصصات؛ الصفحات المستقلة مستقبلًا يجب أن ترث نفس الاسم والوصف والروابط الداخلية. */}
-        <title>تخصصات قانونية في أسوان | عقارات وعقود ومنازعات – جاد الرب</title>
-        <meta name="description" content="تخصصات مكتب جاد الرب للمحاماة في أسوان: المنازعات المدنية والعقارية، العقود، خدمات الشركات والمستثمرين، والقضاء الإداري والطعون." />
-        <link rel="canonical" href="https://jadelrablaw.vercel.app/specialties" />
-        <meta property="og:title" content="تخصصات قانونية في أسوان | عقارات وعقود ومنازعات – جاد الرب" />
-        <meta property="og:description" content="تعرف على تخصصات جاد الرب في المنازعات المدنية والعقارية، العقود، الملكية والتسجيل، خدمات الشركات والمستثمرين والطعون." />
+        <title>تخصصات قانونية في أسوان | عقارات وعقود وشركات وطعون – مكتب جاد الرب</title>
+        <meta
+          name="description"
+          content="تخصصات مكتب جاد الرب للمحاماة في أسوان: العقارات وقسمة المال الشائع، العقود، الشركات والتحكيم، الطعون، القضاء الإداري، القضايا العمالية، الجنائي والأحوال الشخصية."
+        />
+        <link rel="canonical" href={`${SITE_URL}/specialties`} />
+        <meta property="og:title" content="تخصصات قانونية في أسوان | مكتب جاد الرب" />
+        <meta
+          property="og:description"
+          content="استعرض التخصصات القانونية لمكتب جاد الرب في أسوان ومصر: العقارات، العقود، الشركات والتحكيم، الطعون، القضاء الإداري، والعمال."
+        />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://jadelrablaw.vercel.app/specialties" />
-        <meta property="og:image" content="https://jadelrablaw.vercel.app/og-image.jpg" />
+        <meta property="og:url" content={`${SITE_URL}/specialties`} />
+        <meta property="og:image" content={OG_IMAGE} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://jadelrablaw.vercel.app/og-image.jpg" />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@graph": [
-              {
-                "@type": "LegalService",
-                "@id": "https://jadelrablaw.vercel.app/#organization",
-                "name": "جاد الرب للمحاماة والاستشارات القانونية",
-                "alternateName": "JAD ELRAB",
-                "description": "مكتب محاماة مصري يقدم خدمات المحاماة والاستشارات القانونية للأفراد والشركات والمستثمرين.",
-                "url": "https://jadelrablaw.vercel.app/",
-                "contactPoint": { "@type": "ContactPoint", "telephone": "+201101076000", "contactType": "customer service", "url": "https://jadelrablaw.vercel.app/contact" },
-                "telephone": "+201101076000",
-                "areaServed": [{ "@type": "City", "name": "أسوان" }, { "@type": "Country", "name": "مصر" }],
-                "availableLanguage": ["Arabic", "English"],
-                "sameAs": [
-                  "https://www.facebook.com/malegal",
-                  "https://x.com/mahmoud_a_hamyd",
-                  "https://www.linkedin.com/in/mahmoud-abdel-hamid-0a4664374"
-                ],
-                "address": {
-                  "@type": "PostalAddress",
-                  "addressLocality": "أسوان",
-                  "addressCountry": "مصر"
-                }
-              },
-              {
-                "@type": "Person",
-                "@id": "https://jadelrablaw.vercel.app/#founder",
-                "name": "محمود عبد الحميد جاد الرب",
-                "jobTitle": "المحامي بالنقض والدستورية والإدارية العليا",
-                "worksFor": { "@id": "https://jadelrablaw.vercel.app/#organization" },
-                "url": "https://jadelrablaw.vercel.app/about",
-                "image": {
-                  "@type": "ImageObject",
-                  "url": "https://jadelrablaw.vercel.app/mahmoud-abdel-hamid-lawyer-portrait.webp",
-                  "caption": "الأستاذ محمود عبد الحميد جاد الرب – المحامي بالنقض والدستورية والإدارية العليا"
-                }
-              },
-              {
-                "@type": "CollectionPage",
-                "@id": "https://jadelrablaw.vercel.app/specialties#webpage",
-                "url": "https://jadelrablaw.vercel.app/specialties",
-                "name": "التخصصات القانونية",
-                "description": "قائمة شاملة بتخصصات جاد الرب للمحاماة والاستشارات القانونية",
-                "isPartOf": { "@id": "https://jadelrablaw.vercel.app/#website" },
-                "about": { "@id": "https://jadelrablaw.vercel.app/#organization" }
-              },
-              {
-                "@type": "WebSite",
-                "@id": "https://jadelrablaw.vercel.app/#website",
-                "name": "جاد الرب للمحاماة والاستشارات القانونية",
-                "url": "https://jadelrablaw.vercel.app/",
-                "description": "مكتب محاماة مصري يقدم خدمات المحاماة والاستشارات القانونية للأفراد والشركات والمستثمرين."
-              }
-            ]
-          })
-        }} />
+        <meta name="twitter:image" content={OG_IMAGE} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@graph': [
+                ORGANIZATION_SCHEMA,
+                FOUNDER_SCHEMA,
+                {
+                  '@type': 'CollectionPage',
+                  '@id': `${SITE_URL}/specialties#webpage`,
+                  url: `${SITE_URL}/specialties`,
+                  name: 'التخصصات القانونية لمكتب جاد الرب في أسوان',
+                  description:
+                    'فهرس التخصصات القانونية لمكتب جاد الرب للمحاماة والاستشارات القانونية في أسوان ومختلف محافظات مصر.',
+                  isPartOf: { '@id': `${SITE_URL}/#website` },
+                  about: { '@id': `${SITE_URL}/#organization` },
+                },
+                WEBSITE_SCHEMA,
+              ],
+            }),
+          }}
+        />
       </Head>
 
       <section className="hero-specialties" aria-label="التخصصات القانونية">
@@ -94,165 +174,355 @@ export default function Specialties() {
         <div className="hero-glow-2"></div>
         <div className="hero-inner">
           <div className="hero-title-wrap reveal">
-            <span className="en-tag">مجالات العمل القانوني</span>
-            <h1>تخصصاتنا <span className="gold-text">القانونية</span></h1>
-            <p className="sub">نقدم خدماتنا في تخصصات قانونية مختلفة نستند فيها إلى خبرة عملية تزيد على {yearsExp} عاماً.</p>
-          </div>
-          <div className="hero-badges">
-            <span className="hero-badge">المنازعات المدنية</span>
-            <span className="hero-badge">المنازعات التجارية</span>
-            <span className="hero-badge">قضايا الأسرة</span>
-            <span className="hero-badge">الدفاع الجنائي</span>
-            <span className="hero-badge">المنازعات الإدارية</span>
-            <span className="hero-badge">الطعن الدستوري</span>
-            <span className="hero-badge">الطعن بالنقض</span>
-            <span className="hero-badge">الطعون الإدارية العليا</span>
-            <span className="hero-badge">المنازعات العمالية</span>
+            <span className="en-tag">LEGAL SPECIALTIES</span>
+            <h1>
+              التخصصات <span className="gold-text">القانونية</span>
+            </h1>
+            <p className="sub">
+              لا يلزم أن تعرف التصنيف القانوني لمسألتك؛ اختر المجال الأقرب أو اعرض علينا الوقائع لنرشدك إلى المسار الصحيح.
+            </p>
           </div>
           <div className="hero-cta">
-            <Link href="/contact?tab=consult#service-form" className="btn-gold">ابدأ بطلب استشارة <Icon name="arrow-left" style={{ marginRight: '8px' }} /></Link>
+            <Link href="/contact?tab=consult#service-form" className="btn-gold">
+              ابدأ بطلب استشارة <Icon name="arrow-left" style={{ marginRight: '8px' }} />
+            </Link>
           </div>
         </div>
       </section>
 
-      <section className="section section-gray" aria-label="التخصصات">
+      <section className="section section-gray" aria-label="التخصصات الرئيسية">
         <div className="section-inner">
           <div className="section-head reveal">
-            <span className="eyebrow">● تخصصاتنا</span>
-            <h2>مجالات الممارسة والخبرة القانونية</h2>
-            <p>استعرض الخدمات المرتبطة بكل تخصص، وإذا لم تكن متأكدًا من المجال المناسب، ابدأ باستشارة أولية واشرح لنا ما حدث كما هو.</p>
-            <div style={{ display: 'flex', gap: '0.65rem', justifyContent: 'center', flexWrap: 'wrap', marginTop: '1.1rem' }}>
-              <Link href="/specialties/real-estate" className="btn-outline-gold" style={{ padding: '0.45rem 1rem', fontSize: '0.9rem' }}>العقارات والملكية والتسجيل</Link>
-              <Link href="/specialties/contracts-civil" className="btn-outline-gold" style={{ padding: '0.45rem 1rem', fontSize: '0.9rem' }}>العقود والمنازعات المدنية</Link>
-              <Link href="/specialties/business-commercial" className="btn-outline-gold" style={{ padding: '0.45rem 1rem', fontSize: '0.9rem' }}>الشركات والمعاملات التجارية</Link>
-            </div>
+            <span className="eyebrow">التخصصات الأساسية</span>
+            <h2>الأدلة الكاملة للتخصصات القضائية والاستشارية</h2>
+            <p>
+              كل بطاقة تقودك إلى صفحة مستقلة تشرح متى تحتاج الخدمة، والمستندات الأولية المطلوبة، والمخاطر الشائعة، والأسئلة المتكررة.
+            </p>
           </div>
 
-          {/* بيانات التخصصات مركزية هنا حتى تبقى البطاقة، وصفها، خدماتها، وروابط الاستشارة متزامنة. */}
-          {[
-            { id: 'civil', detailHref: '/specialties/real-estate', icon: 'gavel', title: 'المنازعات المدنية والعقارية', desc: 'العقود والملكية والتعويضات والإيجارات والمطالبات المالية', details: 'نساعد الأفراد والشركات في المنازعات المدنية والعقارية بعد دراسة الوقائع والمستندات، وتحديد المركز القانوني والمسار المناسب لكل حالة.', services: ['دعاوى التعويض بجميع أنواعها', 'نزاعات الملكية العقارية والأراضي', 'دعاوى صحة ونفاذ العقود', 'دعاوى الطرد والإيجارات', 'المطالبات المالية والمديونيات'], why: 'نبدأ بفهم الوقائع والأدلة، ثم نوضح الخيارات والإجراءات والمخاطر قبل تحديد الخطوة القانونية المناسبة.' },
-            { id: 'commercial', detailHref: '/specialties/business-commercial', icon: 'balance-scale', title: 'الخدمات القانونية للشركات والمنازعات التجارية', desc: 'العقود التجارية والشراكات والمطالبات والنزاعات', details: 'نساعد الشركات والمنشآت على مراجعة علاقاتها وعقودها، وفهم الالتزامات والمخاطر، والتعامل مع النزاعات التجارية بحسب طبيعة المسألة.', services: ['تأسيس الشركات بجميع أنواعها', 'قضايا الإفلاس والإعسار', 'منازعات الأوراق التجارية', 'قضايا العلامات التجارية', 'التمثيل القانوني للشركات'], why: 'نربط بين فهم النشاط التجاري وقراءة الالتزامات القانونية قبل التوقيع أو عند ظهور النزاع.' },
-            { id: 'family', icon: 'users', title: 'قضايا الأسرة والأحوال الشخصية', desc: 'إجراءات وحقوق أسرية مع احترام الخصوصية', details: 'نتعامل مع مسائل الأحوال الشخصية بحساسية واحترام للخصوصية، ونوضح الإجراءات والحقوق والخيارات القانونية وفق وقائع كل حالة.', services: ['دعاوى الطلاق والخلع والفسخ', 'قضايا النفقة بأنواعها', 'دعاوى الرؤية والحضانة', 'إعلام الوراثة وتقسيم التركات', 'تصحيح أسماء ووثائق الزواج'], why: 'نشرح المسألة القانونية والإجراءات المرتبطة بها بوضوح، مع مراعاة خصوصية كل حالة.' },
-            { id: 'criminal', icon: 'shield-alt', title: 'الدفاع الجنائي', desc: 'دراسة الاتهام والأدلة والإجراءات وسبل الدفاع', details: 'ندرس ملف الاتهام والأدلة والإجراءات، ونوضح الموقف القانوني وسبل الدفاع المتاحة وفق طبيعة القضية ومرحلتها.', services: ['الدفاع في قضايا الجنايات الكبرى', 'الدفاع في الجنح والمخالفات', 'إعداد مذكرات الطعن بالنقض الجنائي', 'قضايا الأموال العامة والرشوة', 'حضور التحقيقات أمام النيابة العامة'], why: 'نعتمد على دراسة ملف القضية وتقييم الأدلة والإجراءات قبل تحديد نطاق العمل والدفاع المناسب.' },
-            { id: 'admin', icon: 'building', title: 'المنازعات الإدارية', desc: 'حماية الحقوق في مواجهة القرارات والإجراءات الإدارية', details: 'ندرس القرارات والإجراءات الإدارية، ونوضح مدى مشروعيتها وطرق التظلم والطعن والتعويض بحسب طبيعة المسألة والجهة المختصة.', services: ['الطعن بإلغاء القرارات الإدارية', 'دعاوى التعويض ضد الجهات الحكومية', 'قضايا الموظفين العموميين', 'منازعات العقود الإدارية', 'تنفيذ الأحكام الصادرة ضد الدولة'], why: 'نراجع القرار والمستندات والمواعيد والإجراءات قبل تحديد الطريق القانوني الأنسب.' },
-            { id: 'contracts', detailHref: '/specialties/contracts-civil', icon: 'file-contract', title: 'صياغة ومراجعة العقود', desc: 'فهم الالتزامات والمخاطر قبل التوقيع', details: 'نراجع العقد ونوضح الالتزامات والمخاطر والنقاط التي تحتاج إلى تعديل قبل التوقيع، أو نصوغ الاتفاق بما يناسب طبيعة العلاقة والهدف منها.', services: ['صياغة عقود البيع والشراء', 'صياغة عقود الشراكة والاستثمار', 'مراجعة العقود وتعديلها', 'صياغة مذكرات التفاهم واتفاقيات عدم الإفصاح', 'التفاوض نيابة عنك قبل التوقيع'], why: 'نركز على وضوح الالتزامات وآليات التنفيذ والجزاءات والإنهاء وتسوية النزاع، وفق طبيعة كل عقد.' },
-            { id: 'labor', icon: 'briefcase', title: 'المنازعات العمالية', desc: 'نحمي حقوقك في العمل', details: 'العلاقة بين العامل وصاحب العمل قد تشهد توترات ونزاعات. نحن هنا لضمان حقوقك العمالية الكاملة.', services: ['دعاوى الفصل التعسفي', 'المطالبة بالمستحقات العمالية', 'صياغة لوائح العمل الداخلية', 'التحقيق الإداري مع الموظفين', 'إصابات العمل والتأمين الاجتماعي'], why: 'نفهم قانون العمل المصري جيداً، ونمتلك خبرة في قضايا العمال والموظفين، مما يضمن لك دفاعاً قوياً وعادلاً.' },
-            { id: 'arbitration', icon: 'hand-holding-usd', title: 'التحكيم والوساطة', desc: 'حلول سريعة وودية', details: 'ليس كل نزاع يحتاج إلى معركة قضائية طويلة. نقدم لك بدائل فعالة لحل النزاعات بسرعة وسرية، من خلال التحكيم والوساطة.', services: ['صياغة شرط التحكيم في العقود', 'التمثيل في هيئات التحكيم', 'تنفيذ أحكام المحكمين', 'الوساطة الودية لتسوية النزاعات', 'دعاوى بطلان حكم التحكيم'], why: 'خبرة واسعة في إجراءات التحكيم المحلي والدولي، نضمن لك سير العملية بسلاسة ووصولاً إلى حل عادل وسريع.' },
-            { id: 'appeals', icon: 'university', title: 'الطعون ودرجات التقاضي العليا', desc: 'خبرة في النقض والطعون الإدارية والمسائل الدستورية', details: 'تتطلب الطعون أمام محكمة النقض والمحكمة الإدارية العليا، وكذلك المسائل الدستورية، قراءة دقيقة للحكم وأسبابه والنصوص والإجراءات والمواعيد. ندرس المسألة قبل تحديد مدى ملاءمة الطعن وأسبابه وشروطه.', services: ['إعداد ومراجعة الطعون بالنقض المدنية والجنائية', 'تمثيل العملاء أمام محكمة النقض', 'إعداد الطعون أمام المحكمة الإدارية العليا', 'التمثيل والمتابعة أمام الإدارية العليا', 'إقامة الدعاوى والمسائل الدستورية', 'منازعات التنفيذ أمام المحكمة الدستورية', 'تفسير النصوص وفحص مدى دستوريتها'], why: 'يجمع هذا المجال بين الفهم الدقيق لأحكام النقض والقضاء الإداري والمبادئ الدستورية، مع عناية خاصة بالشروط الشكلية والموضوعية لكل طريق من طرق الطعن.' }
-          ].map(spec => {
-            const isActive = activeSpecialty === spec.id;
-            return (
-              <div key={spec.id} className={`specialty-card-wrap gold-underline-card ${isActive ? 'active' : ''}`}>
-                {/* رأس البطاقة قابل للوصول بلوحة المفاتيح؛ لا تستبدله بـ div قابل للنقر دون aria-expanded وaria-controls. */}
-                <div className="specialty-card-header" role="button" tabIndex="0" aria-expanded={isActive} aria-controls={`${spec.id}-details`} onClick={() => toggleSpecialty(spec.id)} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggleSpecialty(spec.id); } }}>
-                  <div className="icon-wrap"><Icon name={spec.icon} /></div>
-                  <div className="info">
-                    <h3>{spec.title}</h3>
-                    <p>{spec.desc}</p>
+          <div className="core-spec-grid">
+            {CORE_SPECIALTIES.map((spec) => (
+              <article key={spec.id} className="core-spec-card">
+                <div className="core-spec-top">
+                  <div className="core-spec-icon">
+                    <Icon name={spec.icon} />
                   </div>
-                  <span className="toggle-label">{isActive ? 'إخفاء التفاصيل' : 'استعرض الخدمات'}</span><span className="toggle-icon"><Icon name="chevron-down" /></span>
+                  <h3>{spec.title}</h3>
                 </div>
-                <div id={`${spec.id}-details`} className="specialty-details" aria-hidden={!isActive}>
-                  <p className="desc">{spec.details}</p>
-                  <div className="detail-grid">
-                    <div className="detail-col">
-                      <h5><Icon name="list-ul" style={{ marginLeft: '6px' }} /> الخدمات التي نقدمها</h5>
-                      <ul>
-                        {spec.services.map((s, idx) => <li key={idx}><Icon name="check-circle" /> {s}</li>)}
-                      </ul>
-                    </div>
-                    <div className="detail-col">
-                      <h5><Icon name="star" style={{ marginLeft: '6px' }} /> لماذا تختارنا؟</h5>
-                      <p>{spec.why}</p>
-                      <h5 style={{ marginTop: '0.8rem' }}><Icon name="clock" style={{ marginLeft: '6px' }} /> خطوات العمل</h5>
-                      <ul>
-                        <li><Icon name="check-circle" /> فهم قضيتك واحتياجاتك</li>
-                        <li><Icon name="check-circle" /> جمع الوثائق والمستندات</li>
-                        <li><Icon name="check-circle" /> صياغة الدعوى أو الاتفاق</li>
-                        <li><Icon name="check-circle" /> التمثيل أمام المحكمة</li>
-                      </ul>
-                    </div>
-                  </div>
-                  <div className="detail-cta">
-                    {spec.detailHref && (
-                      <Link href={spec.detailHref} className="btn-gold">اعرف تفاصيل الخدمة كاملة</Link>
-                    )}
-                    <Link href={`/contact?audience=${spec.id === 'commercial' || spec.id === 'contracts' || spec.id === 'labor' || spec.id === 'arbitration' ? 'business' : 'individual'}&tab=consult&specialty=${encodeURIComponent(spec.title)}#service-form`} className={spec.detailHref ? 'btn-outline-gold' : 'btn-gold'}>اعرض مسألتك</Link>
-                    <Link href={`/contact?audience=${spec.id === 'commercial' || spec.id === 'contracts' || spec.id === 'labor' || spec.id === 'arbitration' ? 'business' : 'individual'}&tab=visit&specialty=${encodeURIComponent(spec.title)}#service-form`} className="btn-outline-gold">طلب مقابلة في المكتب</Link>
-                  </div>
+                <p className="core-spec-desc">{spec.desc}</p>
+                <ul className="core-spec-list">
+                  {spec.highlights.map((item, idx) => (
+                    <li key={idx}>
+                      <Icon name="check-circle" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="core-spec-actions">
+                  <Link href={spec.href} className="btn-gold">
+                    تفاصيل التخصص والمستندات <Icon name="arrow-left" style={{ marginRight: '6px' }} />
+                  </Link>
+                  <Link
+                    href={`/contact?audience=${spec.audience}&tab=consult&specialty=${encodeURIComponent(spec.title)}#service-form`}
+                    className="btn-outline-gold"
+                  >
+                    اعرض مسألتك
+                  </Link>
                 </div>
-              </div>
-            );
-          })}
+              </article>
+            ))}
+          </div>
+
+          <div className="arb-banner">
+            <div className="arb-banner-text">
+              <strong>التحكيم والوساطة:</strong> نُدرج خدمات التحكيم والوساطة وصياغة شروط التحكيم مباشرة ضمن خدمات{' '}
+              <Link href="/sectors/business">الشركات والمنشآت</Link> و<Link href="/sectors/investors">المستثمرين ورجال الأعمال</Link> لمخاطبة كل فئة حسب احتياجها.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-light" aria-label="القضايا الجنائية والأحوال الشخصية">
+        <div className="section-inner">
+          <div className="section-head reveal">
+            <span className="eyebrow">مجالات متخصصة إضافية</span>
+            <h2>القضايا الجنائية والأحوال الشخصية</h2>
+            <p>نقدّم هذه الخدمات بخصوصية تامة؛ ويمكنك طيّ التفاصيل أو فتحها في أي وقت.</p>
+          </div>
+
+          <div className="acc-spec-grid">
+            {ACCORDION_SPECIALTIES.map((item) => {
+              const isOpen = openIds.includes(item.id);
+              return (
+                <article key={item.id} className={`acc-spec-card ${isOpen ? 'is-open' : ''}`}>
+                  <div className="acc-spec-header">
+                    <div className="acc-spec-title-wrap">
+                      <div className="other-spec-icon">
+                        <Icon name={item.icon} />
+                      </div>
+                      <div>
+                        <h3>{item.title}</h3>
+                        <p className="acc-spec-summary">{item.summary}</p>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      className="acc-toggle-btn"
+                      onClick={() => toggleAccordion(item.id)}
+                      aria-expanded={isOpen}
+                    >
+                      {isOpen ? 'إخفاء التفاصيل' : 'اعرف ما نقدمه'}
+                      <Icon name={isOpen ? 'chevron-up' : 'chevron-down'} style={{ marginRight: '6px' }} />
+                    </button>
+                  </div>
+
+                  {isOpen && (
+                    <div className="acc-spec-body">
+                      <ul className="core-spec-list">
+                        {item.points.map((pt, idx) => (
+                          <li key={idx}>
+                            <Icon name="check-circle" />
+                            <span>{pt}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="acc-spec-note">{item.note}</p>
+                      <div className="acc-spec-footer">
+                        <Link
+                          href={`/contact?audience=${item.audience}&tab=consult&specialty=${encodeURIComponent(item.title)}#service-form`}
+                          className="btn-gold"
+                        >
+                          استشرنا في هذا المجال <Icon name="arrow-left" style={{ marginRight: '6px' }} />
+                        </Link>
+                      </div>
+                    </div>
+                  )}
+                </article>
+              );
+            })}
+          </div>
         </div>
       </section>
 
       <section className="cta-section" aria-label="طلب استشارة">
         <div className="section-inner reveal">
-          <span className="eyebrow" style={{ display: 'block', fontSize: '0.65rem', fontWeight: '800', letterSpacing: '0.25em', textTransform: 'uppercase', color: 'var(--matte-gold)', opacity: '0.5', marginBottom: '0.3rem' }}>● تواصل معنا</span>
-          <h2>اطلب استشارتك المجانية الآن</h2>
-          <p>أرسل ملخصًا لما حدث، وسنبدأ بفهم المسألة وتحديد المجال القانوني الأقرب والخطوة التالية المناسبة، دون التزام.</p>
-          <Link href="/contact?tab=consult#service-form" className="btn-gold">ابدأ استشارتك المجانية <Icon name="arrow-left" style={{ marginRight: '8px' }} /></Link>
+          <span className="eyebrow">تواصل معنا</span>
+          <h2>غير متأكد من التخصص المناسب لحالتك؟</h2>
+          <p>اشرح لنا ما حدث بكلماتك العادية وسنوجّهك إلى الإجراء السليم.</p>
+          <div className="cta-buttons" style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap', marginTop: '1.5rem' }}>
+            <Link href="/contact?tab=consult#service-form" className="btn-gold">
+              اطلب استشارة مجانية
+            </Link>
+            <Link href="/sectors" className="btn-outline-gold">
+              تصفح خدماتنا حسب العميل
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* تم نقل الأسئلة الشائعة إلى /faq لتكون صفحة مستقلة دون تكرار المحتوى داخل التخصصات. */}
-
       <style jsx>{`
-        .hero-specialties { padding: 120px 2rem 4rem; background: var(--very-dark-navy); position: relative; overflow: hidden; min-height: 70vh; display: flex; align-items: center; }
-        .hero-specialties::before { content: ''; position: absolute; inset: 0; z-index: 0; background-image: linear-gradient(90deg, rgba(8,20,38,.78) 0%, rgba(8,20,38,.72) 48%, rgba(8,20,38,.48) 100%), url('/specialties-hero.webp'); background-size: cover; background-position: center; opacity: .9; }
-        .hero-specialties .hero-pattern { position: absolute; inset: 0; opacity: 0.03; background-image: radial-gradient(circle at 20% 30%, var(--matte-gold) 1px, transparent 1px), radial-gradient(circle at 80% 70%, var(--matte-gold) 1px, transparent 1px); background-size: 60px 60px; pointer-events: none; }
-        .hero-specialties .hero-glow { position: absolute; width: 60vw; height: 60vw; border-radius: 50%; background: radial-gradient(circle, rgba(176,141,87,0.04) 0%, transparent 70%); top: -20%; right: -20%; pointer-events: none; animation: orbFloat 20s ease-in-out infinite alternate; }
-        .hero-specialties .hero-glow-2 { position: absolute; width: 40vw; height: 40vw; border-radius: 50%; background: radial-gradient(circle, rgba(176,141,87,0.02) 0%, transparent 70%); bottom: -20%; left: -10%; pointer-events: none; animation: orbFloat 25s ease-in-out infinite alternate-reverse; }
-        @keyframes orbFloat { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(40px, -30px) scale(1.05); } }
-        .hero-specialties .hero-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; width: 100%; }
-        .hero-specialties .hero-title-wrap { text-align: center; }
-        .hero-specialties .hero-title-wrap .en-tag { font-size: 0.65rem; font-weight: 800; letter-spacing: 0.4em; text-transform: uppercase; color: var(--matte-gold); opacity: 0.5; display: block; margin-bottom: 0.3rem; }
-        .hero-specialties .hero-title-wrap h1 { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 900; color: #fff; line-height: 1.1; }
-        .hero-specialties .hero-title-wrap h1 .gold-text { color: var(--matte-gold); }
-        .hero-specialties .hero-title-wrap .sub { font-size: clamp(1rem, 1.3vw, 1.2rem); font-weight: 400; color: rgba(255,255,255,0.5); max-width: 700px; margin: 0.8rem auto 0; line-height: 1.7; }
-        .hero-specialties .hero-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 1.8rem; }
-        .hero-specialties .hero-badge { border: 1px solid rgba(176,141,87,0.28); background: rgba(176,141,87,0.06); padding: 0.4rem 0.85rem; border-radius: 50px; font-size: 0.78rem; font-weight: 700; color: rgba(255,255,255,0.78); letter-spacing: 0; transition: all 0.4s var(--ease-out); cursor: default; }
-        .hero-specialties .hero-badge:hover { border-color: rgba(176,141,87,0.2); color: var(--matte-gold); }
-        .hero-specialties .hero-cta { text-align: center; margin-top: 2rem; }
-        .specialty-card-wrap { margin-bottom: 1.2rem; border-radius: 12px; border: 1px solid rgba(0,0,0,0.04); background: var(--pure-white); box-shadow: 0 2px 10px rgba(0,0,0,0.02); overflow: hidden; transition: all 0.4s var(--ease-out); cursor: pointer; }
-        .specialty-card-wrap:hover { border-color: var(--matte-gold); box-shadow: 0 8px 30px rgba(0,0,0,0.04); }
-        .specialty-card-wrap.active { border-color: var(--matte-gold); box-shadow: 0 8px 30px rgba(176,141,87,0.04); }
-        .specialty-card-header { display: flex; align-items: center; gap: 1.2rem; padding: 1.2rem 1.6rem; transition: background 0.3s ease; background: var(--pure-white); position: relative; outline: none; }
-        .specialty-card-header:focus-visible { box-shadow: inset 0 0 0 3px rgba(176,141,87,0.55); }
-        .specialty-card-header::after { content: ''; position: absolute; bottom: 0; right: 0; width: 0; height: 2px; background: var(--matte-gold); transition: width 0.6s var(--ease-out); }
-        .specialty-card-wrap:hover .specialty-card-header::after, .specialty-card-wrap.active .specialty-card-header::after { width: 100%; }
-        .specialty-card-wrap.active .specialty-card-header { background: rgba(176,141,87,0.02); }
-        .specialty-card-header .icon-wrap { width: 48px; height: 48px; border-radius: 50%; background: rgba(176,141,87,0.05); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.4s var(--ease-out); }
-        .specialty-card-wrap.active .specialty-card-header .icon-wrap { background: var(--matte-gold); }
-        .specialty-card-wrap.active .specialty-card-header .icon-wrap .icon-svg { color: #000; }
-        .specialty-card-header .icon-wrap .icon-svg { font-size: 1.2rem; color: var(--matte-gold); transition: all 0.4s ease; }
-        .specialty-card-header .info { flex: 1; }
-        .specialty-card-header .info h3 { font-size: 1.05rem; font-weight: 700; color: var(--charcoal); margin-bottom: 0.1rem; }
-        .specialty-card-header .info p { font-size: 0.8rem; color: var(--charcoal); font-weight: 700; margin: 0; }
-        .specialty-card-header .toggle-label { font-size: 0.72rem; color: var(--matte-gold); opacity: 0.75; white-space: nowrap; }
-        .specialty-card-header .toggle-icon { font-size: 0.8rem; color: var(--matte-gold); opacity: 0.5; transition: transform 0.4s var(--ease-out); flex-shrink: 0; }
-        .specialty-card-wrap.active .specialty-card-header .toggle-icon { transform: rotate(180deg); opacity: 0.8; }
-        .specialty-details { display: none; padding: 0 1.6rem; }
-        .specialty-card-wrap.active .specialty-details { display: block; padding: 0 1.6rem 1.8rem; animation: specialtyReveal .35s ease-out both; }
-        @keyframes specialtyReveal { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
-        .specialty-details .desc { color: var(--charcoal); font-weight: 700; font-size: 0.95rem; line-height: 1.9; margin-bottom: 1.2rem; }
-        .specialty-details .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
-        .specialty-details .detail-col { background: var(--light-gray); padding: 1.2rem 1.2rem; border-radius: 10px; }
-        .specialty-details .detail-col h5 { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--matte-gold); margin-bottom: 0.4rem; }
-        .specialty-details .detail-col ul { list-style: none; padding: 0; margin: 0; }
-        .specialty-details .detail-col ul li { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: var(--charcoal); font-weight: 700; padding: 0.15rem 0; line-height: 1.5; }
-        .specialty-details .detail-col ul li .icon-svg { color: var(--matte-gold); font-size: 0.6rem; opacity: 0.4; }
-        .specialty-details .detail-col p { font-size: 0.8rem; color: var(--charcoal); font-weight: 700; line-height: 1.7; }
-        .specialty-details .detail-cta { margin-top: 1.2rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
-        .specialty-details .detail-cta .btn-outline-gold { padding: 8px 24px; font-size: 0.75rem; }
-        .specialty-details .detail-cta .btn-gold { padding: 8px 28px; font-size: 0.75rem; }
-        .cta-section { text-align: center; padding: 4rem 2rem; background: var(--warm-off-white); border-top: 1px solid rgba(176,141,87,0.06); border-bottom: 1px solid rgba(176,141,87,0.06); }
-        .cta-section h2 { font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 900; color: var(--charcoal); }
-        .cta-section p { max-width: 640px; margin: 0.4rem auto 1.8rem; color: var(--charcoal); font-weight: 700; font-size: 0.95rem; line-height: 1.8; }
-        @media (max-width: 820px) { .hero-specialties { padding: 100px 1rem 3rem; min-height: auto; } .specialty-details .detail-grid { grid-template-columns: 1fr; } .specialty-card-header { padding: 1rem 1.2rem; gap: 0.8rem; } .specialty-card-wrap.active .specialty-details { padding: 0 1.2rem 1.2rem; } .specialty-details .detail-cta { flex-direction: column; align-items: stretch; } }
-        @media (max-width: 640px) { .hero-specialties .hero-title-wrap h1 { font-size: clamp(2rem, 8vw, 2.8rem); } .hero-specialties .hero-badges { gap: 0.35rem; } .hero-specialties .hero-badge { font-size: 0.7rem; padding: 0.35rem 0.7rem; } .specialty-card-header .info h3 { font-size: 0.9rem; } .specialty-card-header .info p { font-size: 0.7rem; } .specialty-card-header .icon-wrap { width: 40px; height: 40px; } .specialty-card-header .icon-wrap .icon-svg { font-size: 1rem; } .specialty-card-header .toggle-label { font-size: 0.62rem; } .cta-section { padding: 2.5rem 1rem; } }
-        @media (max-width: 400px) { .hero-specialties .hero-badges { gap: 0.25rem; } .hero-specialties .hero-badge { font-size: 0.68rem; padding: 0.3rem 0.6rem; } }
+        .core-spec-grid {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 1.5rem;
+        }
+        .core-spec-card {
+          background: #ffffff;
+          border-radius: 16px;
+          padding: 1.8rem;
+          border: 1px solid rgba(13, 27, 42, 0.08);
+          border-top: 3px solid var(--matte-gold);
+          box-shadow: 0 10px 28px rgba(13, 27, 42, 0.05);
+          display: flex;
+          flex-direction: column;
+        }
+        .core-spec-top {
+          display: flex;
+          align-items: center;
+          gap: 0.9rem;
+          margin-bottom: 1rem;
+        }
+        .core-spec-icon {
+          width: 48px;
+          height: 48px;
+          border-radius: 12px;
+          background: rgba(16, 42, 67, 0.07);
+          color: var(--matte-gold);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 1.25rem;
+          flex-shrink: 0;
+        }
+        .core-spec-top h3 {
+          color: var(--deep-navy);
+          font-size: 1.2rem;
+          line-height: 1.4;
+          margin: 0;
+        }
+        .core-spec-desc {
+          color: var(--text-secondary);
+          line-height: 1.8;
+          margin-bottom: 1rem;
+          font-size: 0.95rem;
+        }
+        .core-spec-list {
+          list-style: none;
+          padding: 0;
+          margin: 0 0 1.4rem;
+          display: flex;
+          flex-direction: column;
+          gap: 0.55rem;
+          flex: 1;
+        }
+        .core-spec-list li {
+          display: flex;
+          align-items: flex-start;
+          gap: 0.5rem;
+          font-size: 0.92rem;
+          color: var(--charcoal);
+          line-height: 1.65;
+        }
+        .core-spec-list li :global(svg) {
+          color: var(--matte-gold);
+          margin-top: 4px;
+          flex-shrink: 0;
+        }
+        .core-spec-actions {
+          display: flex;
+          flex-direction: column;
+          gap: 0.65rem;
+        }
+        .core-spec-actions :global(a) {
+          text-align: center;
+          justify-content: center;
+        }
+
+        .arb-banner {
+          margin-top: 1.75rem;
+          background: #ffffff;
+          border: 1px solid rgba(176, 141, 87, 0.4);
+          border-right: 4px solid var(--matte-gold);
+          border-radius: 12px;
+          padding: 1rem 1.35rem;
+          color: var(--text-secondary);
+          font-size: 0.95rem;
+          line-height: 1.75;
+        }
+        .arb-banner strong {
+          color: var(--deep-navy);
+        }
+        .arb-banner :global(a) {
+          color: var(--deep-navy);
+          font-weight: 700;
+          text-decoration: underline;
+          text-underline-offset: 4px;
+        }
+
+        .acc-spec-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 1.5rem;
+          align-items: start;
+        }
+        .acc-spec-card {
+          background: #fafaf8;
+          border: 1px solid rgba(13, 27, 42, 0.1);
+          border-top: 3px solid var(--deep-navy);
+          border-radius: 16px;
+          padding: 1.5rem;
+          transition: border-color 0.25s ease;
+        }
+        .acc-spec-card.is-open {
+          background: #ffffff;
+          border-color: rgba(176, 141, 87, 0.45);
+          border-top-color: var(--matte-gold);
+          box-shadow: 0 10px 26px rgba(13, 27, 42, 0.05);
+        }
+        .acc-spec-header {
+          display: flex;
+          flex-direction: column;
+          gap: 1rem;
+        }
+        .acc-spec-title-wrap {
+          display: flex;
+          align-items: flex-start;
+          gap: 0.85rem;
+        }
+        .other-spec-icon {
+          width: 44px;
+          height: 44px;
+          border-radius: 11px;
+          background: rgba(176, 141, 87, 0.15);
+          color: var(--deep-navy);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 1.1rem;
+          flex-shrink: 0;
+        }
+        .acc-spec-title-wrap h3 {
+          color: var(--deep-navy);
+          font-size: 1.18rem;
+          margin: 0 0 0.35rem;
+        }
+        .acc-spec-summary {
+          color: var(--text-secondary);
+          font-size: 0.93rem;
+          line-height: 1.7;
+          margin: 0;
+        }
+        .acc-toggle-btn {
+          align-self: flex-start;
+          background: rgba(16, 42, 67, 0.06);
+          color: var(--deep-navy);
+          border: 1px solid rgba(16, 42, 67, 0.14);
+          border-radius: 8px;
+          padding: 0.48rem 0.95rem;
+          font-family: inherit;
+          font-size: 0.88rem;
+          font-weight: 700;
+          cursor: pointer;
+          display: inline-flex;
+          align-items: center;
+          transition: background 0.2s ease, border-color 0.2s ease;
+        }
+        .acc-toggle-btn:hover {
+          background: rgba(176, 141, 87, 0.16);
+          border-color: var(--matte-gold);
+        }
+        .acc-spec-body {
+          margin-top: 1.25rem;
+          padding-top: 1.2rem;
+          border-top: 1px solid rgba(13, 27, 42, 0.08);
+        }
+        .acc-spec-note {
+          background: rgba(176, 141, 87, 0.1);
+          border-right: 3px solid var(--matte-gold);
+          padding: 0.75rem 0.95rem;
+          border-radius: 8px;
+          font-size: 0.88rem;
+          color: var(--deep-navy);
+          line-height: 1.7;
+          margin: 0 0 1.15rem;
+        }
+        .acc-spec-footer {
+          display: flex;
+        }
+
+        @media (max-width: 980px) {
+          .core-spec-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+          .acc-spec-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+        @media (max-width: 640px) {
+          .core-spec-grid {
+            grid-template-columns: 1fr;
+          }
+        }
       `}</style>
     </Layout>
   );
