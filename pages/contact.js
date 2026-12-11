@@ -182,8 +182,8 @@ export default function Contact() {
     try {
       let attachmentPayload = null;
       if (fileInput && fileInput.name && fileInput.size > 0) {
-        if (fileInput.size > 5 * 1024 * 1024) {
-          setSubmitError('حجم الملف المرفق يتجاوز الحد الأقصى (5 ميجابايت).');
+        if (fileInput.size > 3 * 1024 * 1024) {
+          setSubmitError('حجم الملف المرفق يتجاوز الحد الأقصى (3 ميجابايت).');
           setSubmitting(false);
           return;
         }
@@ -356,7 +356,7 @@ export default function Contact() {
               <fieldset className="form-step reference-form-step">
                 <legend><span className="step-number">03</span><span><strong>المستندات والموافقة</strong><small>المستندات اختيارية ولا يلزم إرفاق شيء</small></span></legend>
                 <div className="form-field attachment-field">
-                  <label htmlFor="attachment">مستندات تساعدنا على فهم الحالة <span className="optional-badge">اختياري — حتى 5 ميجابايت</span></label>
+                  <label htmlFor="attachment">مستندات تساعدنا على فهم الحالة <span className="optional-badge">اختياري — حتى 3 ميجابايت</span></label>
                   <div className="custom-file-upload">
                     <input
                       id="attachment"

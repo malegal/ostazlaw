@@ -48,14 +48,19 @@ export default function ClientInquiry() {
   const attempts = useRef(0);
   const lockUntil = useRef(0);
 
-  // تعبئة الكود والهاتف تلقائياً عند فتح الرابط من واتساب أو باركود QR
+  // تعبئة الكود والهاتف تلقائياً عند فتح الرابط من واتساب أو باركود QR ثم مسحهما من شريط العنوان
   useEffect(() => {
     if (!router.isReady) return;
-    if (typeof router.query.code === 'string' && router.query.code.trim()) {
+    const hasCode = typeof router.query.code === 'string' && router.query.code.trim();
+    const hasPhone = typeof router.query.phone === 'string' && router.query.phone.trim();
+    if (hasCode) {
       setCode(router.query.code.trim().toUpperCase());
     }
-    if (typeof router.query.phone === 'string' && router.query.phone.trim()) {
+    if (hasPhone) {
       setPhone(normalizePhone(router.query.phone));
+    }
+    if (hasCode || hasPhone) {
+      router.replace('/client-inquiry', undefined, { shallow: true });
     }
   }, [router.isReady, router.query.code, router.query.phone]);
 

@@ -58,7 +58,7 @@ function hasValidMagicBytes(buffer, fileName) {
   }
   return false;
 }
-const MAX_FILE_BYTES = 5 * 1024 * 1024;
+const MAX_FILE_BYTES = 3 * 1024 * 1024;
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX = 5;
 const rateLimitStore = new Map();
@@ -132,6 +132,30 @@ export default async function handler(req, res) {
       });
     }
 
+    const phoneDigits = String(phone).replace(/\D/g, '');
+    if (phoneDigits.length < 8 || phoneDigits.length > 15) {
+      return res.status(400).json({
+        ok: false,
+        error: 'يرجى إدخال رقم هاتف صحيح للتواصل.',
+      });
+    }
+
+    if (String(details).trim().length < 10) {
+      return res.status(400).json({
+        ok: false,
+        error: 'يرجى كتابة وصف مختصر واضح للمسألة القانونية (10 أحرف على الأقل).',
+      });
+    }
+
+    const trimmedEmail = email ? String(email).trim() : '';
+    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail);
+    if (String(preferredChannel || '').includes('بريد') && !emailValid) {
+      return res.status(400).json({
+        ok: false,
+        error: 'يرجى إدخال بريد إلكتروني صحيح عند اختيار التواصل عبر البريد.',
+      });
+    }
+
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const supabaseKey =
       process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -169,7 +193,7 @@ export default async function handler(req, res) {
       if (buffer.byteLength > MAX_FILE_BYTES) {
         return res.status(400).json({
           ok: false,
-          error: 'حجم الملف يتجاوز الحد الأقصى المسموح به (5 ميجابايت).',
+          error: 'حجم الملف يتجاوز الحد الأقصى المسموح به (3 ميجابايت).',
         });
       }
       if (!hasValidMagicBytes(buffer, attachment.name)) {
