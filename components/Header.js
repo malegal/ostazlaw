@@ -69,10 +69,7 @@ export default function Header() {
             <span className="desktop-nav-label-short" aria-hidden="true">المقالات</span>
           </Link>
           <Link href="/faq" className={isActive('/faq') ? 'active' : ''}>الأسئلة الشائعة</Link>
-          <Link href="/contact" className={isActive('/contact') ? 'active' : ''}>
-            <span className="desktop-nav-label-full">تواصل معنا</span>
-            <span className="desktop-nav-label-short" aria-hidden="true">تواصل</span>
-          </Link>
+          <Link href="/contact" className={isActive('/contact') ? 'active' : ''}>تواصل معنا</Link>
         </nav>
         <div className="header-actions">
           <Link href="/contact?tab=consult#service-form" className="header-consult-link">استشارة مجانية</Link>
