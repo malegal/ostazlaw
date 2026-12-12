@@ -492,7 +492,7 @@ button {
     align-items: flex-start;
     line-height: 1.25;
     text-decoration: none;
-    font-family: var(--font-serif), serif;
+    font-family: var(--font-body-ar), sans-serif;
     transition: opacity 0.3s ease;
     min-width: 0;
     max-width: 100%;
@@ -503,9 +503,9 @@ button {
 }
 
 .brand-primary {
-    font-size: 1.22rem;
-    font-weight: 700;
-    color: #C9A961;
+    font-size: 1.42rem;
+    font-weight: 800;
+    color: var(--matte-gold);
     letter-spacing: 0;
     white-space: nowrap;
 }
@@ -2317,7 +2317,7 @@ button {
         flex: 1 1 auto;
     }
     .brand-primary {
-        font-size: 1.08rem;
+        font-size: 1.24rem;
     }
     .brand-secondary {
         font-size: 0.7rem;
@@ -2427,7 +2427,7 @@ button {
         flex-wrap: nowrap;
     }
     .brand-primary {
-        font-size: clamp(0.95rem, 4.1vw, 1.08rem);
+        font-size: clamp(1.06rem, 4.7vw, 1.22rem);
     }
     .brand-secondary {
         font-size: clamp(0.54rem, 2.25vw, 0.72rem);
@@ -2551,7 +2551,7 @@ button {
         gap: 0.3rem;
     }
     .brand-primary {
-        font-size: clamp(0.9rem, 4.1vw, 1rem);
+        font-size: clamp(1.02rem, 4.5vw, 1.14rem);
     }
     .brand-secondary {
         font-size: clamp(0.52rem, 2.15vw, 0.64rem);

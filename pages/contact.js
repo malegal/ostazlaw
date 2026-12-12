@@ -452,8 +452,8 @@ export default function Contact() {
               </div>
               <div className="lg:col-span-7">
                 <div className="reveal text-center pt-1 pb-5"><p className="text-sm font-bold" style={{ color: 'var(--charcoal)', marginBottom: '0.75rem' }}>تابع أخبار المكتب ومحتواه القانوني</p><div className="flex gap-3 justify-center flex-wrap"><a href="https://www.facebook.com/malegal" target="_blank" rel="noopener noreferrer" className="social-icon-circle" aria-label="صفحة المكتب على فيسبوك"><Icon name="facebook-f" /></a><a href="https://x.com/mahmoud_a_hamyd" target="_blank" rel="noopener noreferrer" className="social-icon-circle" aria-label="صفحة المكتب على إكس"><Icon name="x" /></a><a href="https://www.linkedin.com/in/mahmoud-abdel-hamid-0a4664374" target="_blank" rel="noopener noreferrer" className="social-icon-circle" aria-label="صفحة الأستاذ محمود عبد الحميد جاد الرب على لينكدإن"><Icon name="linkedin-in" /></a></div></div>
-                <div className="map-container reveal"><iframe title="خريطة مقر مكتب جاد الرب في أسوان" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3642.4!2d32.9!3d24.09!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDA1JzMxLjIiTiAzMsKwNTMnNDkuMiJF!5e0!3m2!1sen!2seg!4v1600000000000!5m2!1sen!2seg" allowFullScreen="" loading="lazy"></iframe></div>
-                <a className="map-link" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('مجمع محاكم أسوان شارع كسر الحجر')}`} target="_blank" rel="noopener noreferrer"><Icon name="map-marker-alt" /> افتح الموقع في خرائط جوجل</a>
+                <div className="map-container reveal"><iframe title="خريطة مقر مكتب جاد الرب في أسوان" src="https://maps.google.com/maps?q=24.084838,32.892400&hl=ar&z=17&output=embed" allowFullScreen="" loading="lazy"></iframe></div>
+                <a className="map-link" href="https://www.google.com/maps/search/?api=1&query=24.084838,32.892400" target="_blank" rel="noopener noreferrer"><Icon name="map-marker-alt" /> افتح الموقع في خرائط جوجل</a>
               </div>
             </div>
           </div>

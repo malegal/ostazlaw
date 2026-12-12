@@ -493,7 +493,7 @@ export default function Home({ articles, news, googleReviews }) {
       <section className="map-section" aria-label="موقع المكتب">
         <div className="map-container">
           <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1819.3414902100868!2d32.8988582!3d24.0886561!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDA1JzE5LjIiTiAzMsKwNTMnNTUuOSJF!5e0!3m2!1sar!2seg!4v1700000000000!5m2!1sar!2seg"
+            src="https://maps.google.com/maps?q=24.084838,32.892400&hl=ar&z=17&output=embed"
             allowFullScreen=""
             loading="lazy"
             referrerPolicy="no-referrer-when-cross-origin"
