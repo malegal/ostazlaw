@@ -6,7 +6,7 @@ import { remark } from 'remark';
 import html from 'remark-html';
 import { useState, useEffect } from 'react';
 import Icon from '../../components/Icon';
-import { SITE_NAME, absoluteUrl } from '../../lib/seo';
+import { SITE_URL, SITE_NAME, absoluteUrl } from '../../lib/seo';
 
 export default function ArticlePage({ article, contentHtml }) {
   const [shareOpen, setShareOpen] = useState(false);
@@ -30,7 +30,7 @@ export default function ArticlePage({ article, contentHtml }) {
     );
   }
 
-  const articleUrl = `https://jadelrablaw.vercel.app/article/${encodeURIComponent(article.slug)}`;
+  const articleUrl = `${SITE_URL}/article/${encodeURIComponent(article.slug)}`;
   const articleDescription = article.description || `اقرأ مقال ${article.title} من ${SITE_NAME}.`;
   const articleImage = absoluteUrl(article.image);
   const publishedDate = article.date || undefined;
@@ -38,7 +38,7 @@ export default function ArticlePage({ article, contentHtml }) {
   return (
     <Layout>
       <Head>
-        <title>{article.title} | مكتب جاد الرب للمحاماة والاستشارات القانونية</title>
+        <title>{`${article.title} | ${SITE_NAME}`}</title>
         <meta name="description" content={articleDescription} />
         <meta property="og:title" content={article.title} />
         <meta property="og:description" content={articleDescription} />
@@ -68,7 +68,7 @@ export default function ArticlePage({ article, contentHtml }) {
             "datePublished": publishedDate,
             "dateModified": publishedDate,
             "author": { "@type": "Person", "name": article.author || 'محمود عبد الحميد جاد الرب' },
-            "publisher": { "@type": "Organization", "name": SITE_NAME, "logo": { "@type": "ImageObject", "url": 'https://jadelrablaw.vercel.app/icon-512.png' } },
+            "publisher": { "@type": "Organization", "name": SITE_NAME, "logo": { "@type": "ImageObject", "url": `${SITE_URL}/icon-512.png` } },
             "inLanguage": "ar-EG"
           })
         }} />

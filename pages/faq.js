@@ -3,6 +3,7 @@ import Head from 'next/head';
 import Link from 'next/link';
 import Layout from '../components/Layout';
 import Icon from '../components/Icon';
+import { SITE_URL, SITE_NAME } from '../lib/seo';
 
 // أسئلة عملية مرتبة وفق رحلة العميل، بإجابات واضحة دون وعود بنتيجة قضائية محددة.
 const faqItems = [
@@ -38,20 +39,20 @@ export default function FAQ() {
   return (
     <Layout>
       <Head>
-        <title>الأسئلة الشائعة | مكتب جاد الرب للمحاماة والاستشارات القانونية</title>
+        <title>{`الأسئلة الشائعة | ${SITE_NAME}`}</title>
         <meta name="description" content="إجابات عملية عن الاستشارات القانونية، متابعة الملفات، العقود والعقارات، وخدمات الشركات لدى مكتب جاد الرب للمحاماة في أسوان ومصر." />
-        <link rel="canonical" href="https://jadelrablaw.vercel.app/faq" />
-        <meta property="og:title" content="الأسئلة الشائعة | مكتب جاد الرب للمحاماة والاستشارات القانونية" />
+        <link rel="canonical" href={`${SITE_URL}/faq`} />
+        <meta property="og:title" content={`الأسئلة الشائعة | ${SITE_NAME}`} />
         <meta property="og:description" content="إجابات عملية عن الاستشارات القانونية وخدمات الأفراد والشركات والمستثمرين وطرق التواصل والمتابعة." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://jadelrablaw.vercel.app/faq" />
-        <meta property="og:image" content="https://jadelrablaw.vercel.app/og-image.jpg" />
+        <meta property="og:url" content={`${SITE_URL}/faq`} />
+        <meta property="og:image" content={`${SITE_URL}/og-image.jpg`} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="الأسئلة الشائعة | مكتب جاد الرب للمحاماة والاستشارات القانونية" />
+        <meta name="twitter:title" content={`الأسئلة الشائعة | ${SITE_NAME}`} />
         <meta name="twitter:description" content="إجابات عملية عن الاستشارات القانونية وخدمات الأفراد والشركات والمستثمرين وطرق التواصل والمتابعة." />
-        <meta name="twitter:image" content="https://jadelrablaw.vercel.app/og-image.jpg" />
+        <meta name="twitter:image" content={`${SITE_URL}/og-image.jpg`} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",

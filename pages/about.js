@@ -22,13 +22,13 @@ export default function About() {
   return (
     <Layout>
       <Head>
-        <title>مكتب جاد الرب للمحاماة والاستشارات القانونية في أسوان | خبرة منذ 2005</title>
+        <title>مكتب جاد الرب للمحاماة في أسوان | خبرة منذ 2005</title>
         <meta
           name="description"
           content="تعرّف على مكتب جاد الرب للمحاماة في أسوان، الذي يديره الأستاذ محمود عبد الحميد جاد الرب، ومنهجه في دراسة الملفات والاستشارات والتمثيل القضائي منذ 2005."
         />
         <link rel="canonical" href={`${SITE_URL}/about`} />
-        <meta property="og:title" content="مكتب جاد الرب للمحاماة والاستشارات القانونية في أسوان | خبرة منذ 2005" />
+        <meta property="og:title" content="مكتب جاد الرب للمحاماة في أسوان | خبرة منذ 2005" />
         <meta property="og:description" content="نصغي إليك أولاً ثم نشرح لك موقفك بوضوح، بخبرة تمتد منذ 2005." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${SITE_URL}/about`} />
@@ -91,7 +91,7 @@ export default function About() {
             <div className="def-text reveal">
               <h2>مكتبنا على بُعد خطوات <span className="gold-text">من المحكمة</span></h2>
               <p>
-                نحن في أسوان، شارع كسر الحجر المتفرع من كورنيش النيل، أمام مجمع المحاكم.
+                نحن في أسوان، شارع كسر الحجر (شارع الدكتور محمد ياسين عليان) المتفرع من كورنيش النيل، أمام مجمع المحاكم.
               </p>
               <p>
                 تستند خبرة المكتب منذ عام <strong>2005</strong> إلى ممارسة عملية في الاستشارات القانونية والتمثيل القضائي للأفراد والشركات والمستثمرين في أسوان ومختلف محافظات مصر.
@@ -106,7 +106,7 @@ export default function About() {
             <div className="def-image reveal" style={{ transitionDelay: '0.15s' }}>
               <Image
                 src="/aswan-courts-complex.webp"
-                alt="مجمع محاكم أسوان المقابل لمقر مكتب جاد الرب للمحاماة بشارع كسر الحجر"
+                alt="مجمع محاكم أسوان المقابل لمقر مكتب جاد الرب للمحاماة بشارع كسر الحجر (شارع الدكتور محمد ياسين عليان)"
                 width={1200}
                 height={1103}
                 priority

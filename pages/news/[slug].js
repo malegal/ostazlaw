@@ -6,7 +6,7 @@ import { remark } from 'remark';
 import html from 'remark-html';
 import { useState, useEffect } from 'react';
 import Icon from '../../components/Icon';
-import { SITE_NAME, absoluteUrl } from '../../lib/seo';
+import { SITE_URL, SITE_NAME, absoluteUrl } from '../../lib/seo';
 
 export default function NewsPage({ news, contentHtml }) {
   const [shareOpen, setShareOpen] = useState(false);
@@ -29,7 +29,7 @@ export default function NewsPage({ news, contentHtml }) {
     );
   }
 
-  const newsUrl = `https://jadelrablaw.vercel.app/news/${encodeURIComponent(news.slug)}`;
+  const newsUrl = `${SITE_URL}/news/${encodeURIComponent(news.slug)}`;
   const newsDescription = news.description || `اقرأ خبر ${news.title} من ${SITE_NAME}.`;
   const newsImage = absoluteUrl(news.image);
   const publishedDate = news.date || undefined;
@@ -67,7 +67,7 @@ export default function NewsPage({ news, contentHtml }) {
             "datePublished": publishedDate,
             "dateModified": publishedDate,
             "author": { "@type": "Person", "name": news.author || 'محمود عبد الحميد جاد الرب' },
-            "publisher": { "@type": "Organization", "name": SITE_NAME, "logo": { "@type": "ImageObject", "url": 'https://jadelrablaw.vercel.app/icon-512.png' } },
+            "publisher": { "@type": "Organization", "name": SITE_NAME, "logo": { "@type": "ImageObject", "url": `${SITE_URL}/icon-512.png` } },
             "inLanguage": "ar-EG"
           })
         }} />

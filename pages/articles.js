@@ -80,10 +80,10 @@ export default function NewsArchive({ newsItems, articles }) {
   return (
     <Layout>
       <Head>
-        <title>المقالات والرأي القانوني | جاد الرب للمحاماة والاستشارات القانونية</title>
+        <title>المقالات والرأي القانوني | مكتب جاد الرب للمحاماة</title>
         <meta name="description" content="الأخبار والمقالات والدراسات القانونية التي ينشرها مكتب جاد الرب للمحاماة والاستشارات القانونية." />
         <link rel="canonical" href={`${SITE_URL}/articles`} />
-        <meta property="og:title" content="المقالات والرأي القانوني | جاد الرب للمحاماة والاستشارات القانونية" />
+        <meta property="og:title" content="المقالات والرأي القانوني | مكتب جاد الرب للمحاماة" />
         <meta property="og:description" content="الأخبار والمقالات والدراسات القانونية التي ينشرها مكتب جاد الرب للمحاماة والاستشارات القانونية." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${SITE_URL}/articles`} />

@@ -3,9 +3,9 @@ import Link from 'next/link';
 import Head from 'next/head';
 import { useState, useEffect } from 'react';
 import Icon from '../components/Icon';
-import { ORGANIZATION_SCHEMA, FOUNDER_SCHEMA, WEBSITE_SCHEMA } from '../lib/seo';
+import { SITE_URL, ORGANIZATION_SCHEMA, FOUNDER_SCHEMA, WEBSITE_SCHEMA } from '../lib/seo';
 
-const SITE = 'https://jadelrablaw.vercel.app';
+const SITE = SITE_URL;
 const WHATSAPP_URL = 'https://wa.me/201101076000';
 
 // أسئلة شائعة: تظهر في الصفحة وتُبنى منها بيانات FAQPage تلقائيًا حتى يبقى النصان متطابقين
@@ -394,7 +394,7 @@ export default function Contact() {
                 <div className="contact-card reveal"><div className="icon-wrap"><Icon name="map-marker-alt" /></div><div className="info"><h4>المقر الرئيسي – أسوان</h4><p>شارع كسر الحجر (شارع الدكتور محمد ياسين عليان)، المتفرع من شارع كورنيش النيل، أمام مجمع المحاكم، أسوان</p></div></div>
                 <a className="contact-card reveal contact-card-link" href="tel:+201101076000"><div className="icon-wrap"><Icon name="phone-alt" /></div><div className="info"><h4>الهاتف والواتساب</h4><p dir="ltr">+20 110 107 6000</p></div></a>
                 <a className="contact-card reveal contact-card-link" href="#contact-email" onClick={openProtectedEmail}><div className="icon-wrap"><Icon name="envelope" /></div><div className="info"><h4>البريد الإلكتروني الرسمي</h4><p>اضغط هنا لمراسلتنا عبر البريد</p></div></a>
-                <div className="contact-card reveal"><div className="icon-wrap"><Icon name="clock" /></div><div className="info"><h4>ساعات العمل</h4><p>السبت - الخميس: ٩:٠٠ ص - ١٠:٠٠ م</p><p className="contact-note">الجمعة: مغلق</p></div></div>
+                <div className="contact-card reveal"><div className="icon-wrap"><Icon name="clock" /></div><div className="info"><h4>ساعات العمل</h4><p>السبت - الأربعاء: ١١:٠٠ ص - ٩:٠٠ م</p><p>الخميس: ١١:٠٠ ص - ٥:٠٠ م</p><p className="contact-note">الجمعة: مغلق</p></div></div>
               </div>
               <div className="lg:col-span-7">
                 <div className="reveal text-center pt-1 pb-5"><p className="text-sm font-bold" style={{ color: 'var(--charcoal)', marginBottom: '0.75rem' }}>تابع أخبار المكتب ومحتواه القانوني</p><div className="flex gap-3 justify-center flex-wrap"><a href="https://www.facebook.com/malegal" target="_blank" rel="noopener noreferrer" className="social-icon-circle" aria-label="صفحة المكتب على فيسبوك"><Icon name="facebook-f" /></a><a href="https://x.com/mahmoud_a_hamyd" target="_blank" rel="noopener noreferrer" className="social-icon-circle" aria-label="صفحة المكتب على إكس"><Icon name="x" /></a><a href="https://www.linkedin.com/in/mahmoud-abdel-hamid-0a4664374" target="_blank" rel="noopener noreferrer" className="social-icon-circle" aria-label="صفحة الأستاذ محمود عبد الحميد جاد الرب على لينكدإن"><Icon name="linkedin-in" /></a></div></div>
