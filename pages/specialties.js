@@ -238,47 +238,50 @@ export default function Specialties() {
         }
         .what-happened-grid {
           display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-          gap: 0.85rem;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 1rem;
         }
         .what-happened-pill {
           display: flex;
           align-items: center;
-          gap: 0.75rem;
-          background: #fafaf8;
-          border: 1px solid rgba(13, 27, 42, 0.12);
+          gap: 0.85rem;
+          background: #ffffff;
+          border: 1px solid rgba(16, 42, 67, 0.14);
+          box-shadow: 0 4px 14px rgba(13, 27, 42, 0.04);
           border-radius: 12px;
-          padding: 0.9rem 1.05rem;
+          padding: 1rem 1.15rem;
           color: var(--deep-navy);
           text-decoration: none;
           font-weight: 700;
-          font-size: 0.92rem;
-          line-height: 1.45;
-          transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+          font-size: 0.93rem;
+          line-height: 1.5;
+          transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
         }
         .what-happened-pill:hover {
           border-color: var(--matte-gold);
-          background: #ffffff;
+          box-shadow: 0 8px 20px rgba(13, 27, 42, 0.08);
           transform: translateY(-2px);
         }
         .wh-icon {
-          width: 34px;
-          height: 34px;
-          border-radius: 9px;
+          width: 38px;
+          height: 38px;
+          border-radius: 10px;
           background: rgba(176, 141, 87, 0.16);
           color: var(--deep-navy);
           display: inline-flex;
           align-items: center;
           justify-content: center;
           flex-shrink: 0;
-          font-size: 0.92rem;
+          font-size: 1rem;
         }
         .wh-label {
           flex: 1;
+          min-width: 0;
         }
         .what-happened-pill :global(.wh-arrow) {
           color: var(--matte-gold);
           flex-shrink: 0;
+          margin-inline-start: 0.35rem;
         }
 
         .core-spec-grid {
@@ -467,6 +470,9 @@ export default function Specialties() {
         }
 
         @media (max-width: 980px) {
+          .what-happened-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
           .core-spec-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
           }
@@ -475,6 +481,9 @@ export default function Specialties() {
           }
         }
         @media (max-width: 640px) {
+          .what-happened-grid {
+            grid-template-columns: 1fr;
+          }
           .core-spec-grid {
             grid-template-columns: 1fr;
           }

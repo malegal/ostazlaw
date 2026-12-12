@@ -2772,3 +2772,89 @@ html {
 .site-footer {
     padding-bottom: 5rem;
 }
+
+/* ==========================================================
+   SPECIALTIES HERO (hub /specialties + detail /specialties/*)
+   ========================================================== */
+.hero-specialties {
+    padding: 132px 2rem 4.25rem;
+    background: linear-gradient(135deg, #0b111b 0%, #102a43 58%, #0b1523 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+.hero-specialties .hero-glow {
+    position: absolute;
+    width: 55vw;
+    height: 55vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(176, 141, 87, 0.08) 0%, transparent 70%);
+    top: -25%;
+    right: -15%;
+    pointer-events: none;
+}
+.hero-specialties .hero-glow-2 {
+    position: absolute;
+    width: 40vw;
+    height: 40vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(176, 141, 87, 0.05) 0%, transparent 70%);
+    bottom: -25%;
+    left: -10%;
+    pointer-events: none;
+}
+.hero-specialties .hero-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    text-align: center;
+}
+.hero-specialties .hero-title-wrap {
+    text-align: center;
+}
+.hero-specialties .hero-title-wrap .en-tag {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--matte-gold);
+    opacity: 0.85;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+.hero-specialties .hero-title-wrap h1 {
+    font-size: clamp(2rem, 4.6vw, 3.3rem);
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.2;
+    margin: 0;
+}
+.hero-specialties .hero-title-wrap h1 .gold-text {
+    color: var(--matte-gold);
+}
+.hero-specialties .hero-title-wrap .sub {
+    color: rgba(255, 255, 255, 0.86);
+    font-weight: 500;
+    font-size: 1.05rem;
+    line-height: 1.85;
+    max-width: 680px;
+    margin: 1rem auto 0;
+}
+.hero-specialties .hero-cta {
+    margin-top: 1.85rem;
+    display: flex;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+@media (max-width: 768px) {
+    .hero-specialties {
+        padding: 112px 1.25rem 3.25rem;
+    }
+    .hero-specialties .hero-title-wrap .sub {
+        font-size: 0.96rem;
+    }
+}
