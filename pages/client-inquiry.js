@@ -2,7 +2,7 @@ import Head from 'next/head';
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/router';
 
-const HERO_IMAGE = '/hero-legal-aswan.jpg';
+const HERO_IMAGE = '/hero-legal-aswan.webp';
 const WHATSAPP_NUMBER = '201101076000';
 const MAX_ATTEMPTS = 5;
 const LOCK_MS = 60 * 1000;
@@ -155,9 +155,12 @@ export default function ClientInquiry() {
             backgroundImage: `linear-gradient(180deg, rgba(11,27,43,.78) 0%, rgba(11,27,43,.50) 42%, rgba(11,27,43,.90) 100%), url(${HERO_IMAGE})`,
           }}
         >
-          <div className="cp-brand">
-            <span className="cp-brand-name">مكتب جاد الرب</span>
-            <span className="cp-brand-sub">للمحاماة والاستشارات القانونية</span>
+          <div className="cp-hero-top">
+            <div className="cp-brand">
+              <span className="cp-brand-name">مكتب جاد الرب</span>
+              <span className="cp-brand-sub">للمحاماة والاستشارات القانونية</span>
+            </div>
+            <a className="cp-back cp-back-mobile" href="/">العودة للموقع الرئيسي ←</a>
           </div>
 
           <div className="cp-hero-body">
@@ -176,7 +179,7 @@ export default function ClientInquiry() {
         </section>
 
         <section className="cp-panel" aria-label="بيانات الدخول">
-          <a className="cp-back" href="/">العودة للموقع الرئيسي</a>
+          <a className="cp-back cp-back-desktop" href="/">العودة للموقع الرئيسي ←</a>
 
           <div className="cp-panel-inner">
             <h2>أدخل بيانات ملفك</h2>
@@ -323,15 +326,31 @@ export default function ClientInquiry() {
           flex-direction: column;
           padding: 1.5rem clamp(1.5rem, 3vw, 2.5rem) 2rem;
         }
+        .cp-hero-top {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 1rem;
+          flex-wrap: wrap;
+        }
         .cp-back {
           align-self: flex-start;
-          font-size: 0.9rem;
-          font-weight: 700;
-          color: #8A6A36;
+          display: inline-flex;
+          align-items: center;
+          gap: 0.4rem;
+          font-size: 0.86rem;
+          font-weight: 800;
+          color: #0B1B2B;
+          background: var(--matte-gold, #B08D57);
           text-decoration: none;
-          padding: 0.25rem 0;
+          padding: 0.55rem 1.05rem;
+          border-radius: 8px;
+          box-shadow: 0 4px 12px rgba(176, 141, 87, 0.25);
+          transition: background-color 0.2s ease, transform 0.2s ease;
+          white-space: nowrap;
         }
-        .cp-back:hover { text-decoration: underline; }
+        .cp-back:hover { background: #C29E64; transform: translateY(-1px); text-decoration: none; }
+        .cp-back-mobile { display: none; }
         .cp-panel-inner { width: 100%; max-width: 400px; margin: auto; padding: 2rem 0; }
         .cp-panel h2 { margin: 0 0 0.35rem; font-size: 1.7rem; font-weight: 800; color: var(--charcoal, #1F2933); }
         .qayd-powered-badge { display: flex; align-items: center; gap: 0.65rem; padding: 0.65rem 0.85rem; margin-bottom: 1.25rem; border-radius: 10px; background: #0B1B2B; color: #fff; font-size: 0.8rem; border: 1px solid rgba(176,141,87,0.35); }
@@ -448,6 +467,8 @@ export default function ClientInquiry() {
         /* الجوال والتابلت: الهوية مضغوطة فوق النموذج */
         @media (max-width: 900px) {
           .cp-page { grid-template-columns: 1fr; }
+          .cp-back-mobile { display: inline-flex; }
+          .cp-back-desktop { display: none; }
           .cp-hero { gap: 1.25rem; padding: 1.5rem 1.25rem 1.75rem; background-position: center 35%; }
           .cp-hero h1 { font-size: 1.75rem; margin-bottom: 0.5rem; }
           .cp-lead { margin: 0; font-size: 0.95rem; line-height: 1.8; }
