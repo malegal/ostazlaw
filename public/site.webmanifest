@@ -19,5 +19,31 @@
       "sizes": "512x512",
       "type": "image/png"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "تابع ملفك القانوني",
+      "short_name": "تابع ملفك",
+      "url": "/client-inquiry",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "اطلب استشارة مجانية",
+      "short_name": "استشارة",
+      "url": "/contact?tab=consult#service-form",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }

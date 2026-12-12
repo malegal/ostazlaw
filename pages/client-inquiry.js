@@ -49,6 +49,9 @@ export default function ClientInquiry() {
   const [consent, setConsent] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState({});
+  const [installPrompt, setInstallPrompt] = useState(null);
+  const [isIosSafari, setIsIosSafari] = useState(false);
+  const [isStandalone, setIsStandalone] = useState(false);
 
   const phoneRef = useRef(null);
   const codeRef = useRef(null);
@@ -74,6 +77,40 @@ export default function ClientInquiry() {
 
   // ملاحظة: هذا تقييد شكلي في المتصفح فقط. الحماية الفعلية من التخمين
   // يجب أن تكون في الخادم (تحديد عدد المحاولات لكل IP ولكل رقم هاتف).
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const standalone =
+      window.matchMedia?.('(display-mode: standalone)').matches ||
+      window.navigator?.standalone === true;
+    setIsStandalone(Boolean(standalone));
+    const ua = window.navigator.userAgent || '';
+    const isIos = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+    setIsIosSafari(isIos && !standalone);
+
+    const onBeforeInstall = (e) => {
+      e.preventDefault();
+      setInstallPrompt(e);
+    };
+    const onAppInstalled = () => {
+      setInstallPrompt(null);
+      setIsStandalone(true);
+    };
+    window.addEventListener('beforeinstallprompt', onBeforeInstall);
+    window.addEventListener('appinstalled', onAppInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onBeforeInstall);
+      window.removeEventListener('appinstalled', onAppInstalled);
+    };
+  }, []);
+
+  const handleInstallClick = async () => {
+    if (!installPrompt) return;
+    installPrompt.prompt();
+    const { outcome } = await installPrompt.userChoice;
+    if (outcome === 'accepted') setInstallPrompt(null);
+  };
+
   const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
     'السلام عليكم، أرغب في الحصول على كود متابعة ملفي.'
   )}`;
@@ -152,6 +189,9 @@ export default function ClientInquiry() {
         <meta name="description" content="متابعة الملف القانوني أو الخدمة المهنية لعملاء مكتب جاد الرب المسجلين." />
         <meta name="robots" content="noindex, nofollow, noarchive" />
         <meta name="theme-color" content="#0B1B2B" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <meta name="apple-mobile-web-app-title" content="ملفي - جاد الرب" />
         <link rel="preload" as="image" href={HERO_IMAGE} />
       </Head>
 
@@ -273,6 +313,20 @@ export default function ClientInquiry() {
               لا تملك الكود أو فقدته؟{' '}
               <a href={waLink} target="_blank" rel="noopener noreferrer">اطلبه من المكتب عبر واتساب</a>
             </p>
+
+            {!isStandalone && (installPrompt || isIosSafari) && (
+              <div className="cp-install-box">
+                {installPrompt ? (
+                  <button type="button" className="cp-install-btn" onClick={handleInstallClick}>
+                    تثبيت «ملفي» كتطبيق على شاشة الهاتف
+                  </button>
+                ) : (
+                  <p className="cp-install-ios">
+                    لتثبيت «ملفي» على الآيفون: اضغط زر <strong>المشاركة</strong> ثم اختر <strong>إضافة إلى الصفحة الرئيسية</strong>.
+                  </p>
+                )}
+              </div>
+            )}
           </div>
         </section>
       </main>
@@ -472,6 +526,34 @@ export default function ClientInquiry() {
 
         .cp-help { margin: 1.25rem 0 0; font-size: 0.88rem; color: #4B5560; }
         .cp-help a { font-weight: 700; color: #8A6A36; }
+        .cp-install-box {
+          margin-top: 1.1rem;
+          padding-top: 1rem;
+          border-top: 1px dashed rgba(11, 27, 43, 0.16);
+        }
+        .cp-install-btn {
+          width: 100%;
+          min-height: 44px;
+          border: 1px solid rgba(11, 27, 43, 0.22);
+          border-radius: 8px;
+          background: #fff;
+          color: #0B1B2B;
+          font-family: inherit;
+          font-size: 0.9rem;
+          font-weight: 800;
+          cursor: pointer;
+          transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .cp-install-btn:hover { background: #F5EFE3; border-color: var(--matte-gold, #B08D57); }
+        .cp-install-ios {
+          margin: 0;
+          padding: 0.65rem 0.85rem;
+          background: #F5EFE3;
+          border-radius: 8px;
+          font-size: 0.82rem;
+          line-height: 1.7;
+          color: #0B1B2B;
+        }
 
         /* الجوال والتابلت: الهوية مضغوطة فوق النموذج */
         @media (max-width: 900px) {
