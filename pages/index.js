@@ -494,7 +494,7 @@ export default function Home({ articles, news, googleReviews }) {
       <section className="map-section" aria-label="موقع المكتب">
         <div className="map-container">
           <iframe
-            src="https://maps.google.com/maps?q=24.084838,32.892400&hl=ar&z=17&output=embed"
+            src="https://maps.google.com/maps?cid=12356417319018489130&hl=ar&z=17&output=embed"
             allowFullScreen=""
             loading="lazy"
             referrerPolicy="no-referrer-when-cross-origin"

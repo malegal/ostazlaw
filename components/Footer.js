@@ -43,7 +43,7 @@ export default function Footer() {
           <a href="#contact-email" onClick={openProtectedEmail} aria-label="راسلنا عبر البريد الإلكتروني الرسمي">
             <Icon name="envelope" /> راسلنا عبر البريد الإلكتروني
           </a>
-          <a href="https://maps.app.goo.gl/inYTfr9Js78JwXqx5" target="_blank" rel="noopener noreferrer"><Icon name="map-marker-alt" /> الموقع الجغرافي</a>
+          <a href="https://maps.google.com/maps?cid=12356417319018489130" target="_blank" rel="noopener noreferrer"><Icon name="map-marker-alt" /> الموقع الجغرافي</a>
         </div>
       </div>
       <div className="footer-bottom">
