@@ -25,13 +25,21 @@ const normalizePhone = (raw) =>
     .replace(/^0+/, '');
 
 // يقبل كود المكتب (MJ / AJ / Q / JELR / RE / CO / AD ...) ويوحّد الشرطات المنسوخة.
+const stripMjPrefix = (raw) =>
+  toEnglishDigits(raw)
+    .trim()
+    .toUpperCase()
+    .replace(/[\u2010-\u2015\u2212]/g, '-')
+    .replace(/\s+/g, '')
+    .replace(/^MJ-?/, '');
+
 const normalizeCode = (raw) => {
   const cleaned = toEnglishDigits(raw)
     .trim()
     .toUpperCase()
     .replace(/[\u2010-\u2015\u2212]/g, '-')
     .replace(/\s+/g, '');
-  return /^[A-Z]{1,6}-/.test(cleaned) ? cleaned : `MJ-${cleaned}`;
+  return /^(?:MJ|AJ|Q|JELR|RE|CO|AD)-/.test(cleaned) ? cleaned : `MJ-${cleaned.replace(/^MJ-?/, '')}`;
 };
 
 export default function ClientInquiry() {
@@ -54,7 +62,7 @@ export default function ClientInquiry() {
     const hasCode = typeof router.query.code === 'string' && router.query.code.trim();
     const hasPhone = typeof router.query.phone === 'string' && router.query.phone.trim();
     if (hasCode) {
-      setCode(router.query.code.trim().toUpperCase());
+      setCode(stripMjPrefix(router.query.code));
     }
     if (hasPhone) {
       setPhone(normalizePhone(router.query.phone));
@@ -212,7 +220,8 @@ export default function ClientInquiry() {
 
               <div className="cp-field">
                 <label htmlFor="cp-code">كود الملف</label>
-                <div className={`cp-input${errors.code ? ' is-invalid' : ''}`}>
+                <div className={`cp-input${errors.code ? ' is-invalid' : ''}`} dir="ltr">
+                  <span className="cp-prefix" aria-hidden="true">MJ-</span>
                   <input
                     id="cp-code"
                     ref={codeRef}
@@ -221,15 +230,15 @@ export default function ClientInquiry() {
                     autoComplete="off"
                     autoCapitalize="characters"
                     spellCheck={false}
-                    placeholder="MJ-26-7K9P2M"
+                    placeholder="7K9P2M"
                     value={code}
-                    onChange={(e) => setCode(e.target.value.toUpperCase())}
+                    onChange={(e) => setCode(stripMjPrefix(e.target.value))}
                     aria-invalid={errors.code ? 'true' : undefined}
                     aria-describedby={errors.code ? 'cp-code-err cp-code-hint' : 'cp-code-hint'}
                   />
                 </div>
                 <p id="cp-code-hint" className="cp-hint">
-                  أدخل الكود كما وصلك من المكتب (مثال: <bdi>MJ-26-7K9P2M</bdi>).
+                  أدخل الرمز الذي يلي <bdi>MJ-</bdi> كما وصلك من المكتب (مثال: <bdi>7K9P2M</bdi>).
                 </p>
                 {errors.code && <p id="cp-code-err" className="cp-error">{errors.code}</p>}
               </div>
