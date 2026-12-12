@@ -10,6 +10,7 @@ import NewsCard from '../components/NewsCard';
 import Icon from '../components/Icon';
 import {
   SITE_URL,
+  SITE_NAME,
   OG_IMAGE,
   FOUNDER_SCHEMA,
   WEBSITE_SCHEMA,
@@ -32,7 +33,7 @@ export default function Home({ articles, news, googleReviews }) {
   return (
     <Layout>
       <Head>
-        <title>مكتب جاد الرب للمحاماة في أسوان | استشارات قانونية وعقود وعقارات</title>
+        <title>مكتب جاد الرب للمحاماة بأسوان | محمود عبد الحميد جاد الرب</title>
         <meta name="description" content="مكتب جاد الرب للمحاماة في أسوان، يديره الأستاذ محمود عبد الحميد جاد الرب، المحامي بالنقض والدستورية والإدارية العليا، بخبرة مهنية منذ 2005." />
         <link rel="canonical" href={`${SITE_URL}/`} />
         <meta property="og:title" content="مكتب جاد الرب للمحاماة في أسوان | مسألتك القانونية لا تواجهها وحدك" />
@@ -46,7 +47,7 @@ export default function Home({ articles, news, googleReviews }) {
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:locale" content="ar_EG" />
-        <meta property="og:site_name" content="JAD ELRAB" />
+        <meta property="og:site_name" content={SITE_NAME} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:image" content={OG_IMAGE} />
         <script
@@ -60,7 +61,7 @@ export default function Home({ articles, news, googleReviews }) {
                   '@type': 'WebPage',
                   '@id': `${SITE_URL}/#webpage`,
                   url: `${SITE_URL}/`,
-                  name: 'مكتب جاد الرب للمحاماة والاستشارات القانونية – أسوان',
+                  name: 'مكتب جاد الرب للمحاماة بأسوان | محمود عبد الحميد جاد الرب',
                   description: 'استشارة قانونية أولية وخدمات قانونية للأفراد والشركات والمستثمرين في أسوان ومختلف محافظات مصر.',
                   isPartOf: { '@id': `${SITE_URL}/#website` },
                   about: { '@id': `${SITE_URL}/#organization` },
@@ -501,7 +502,7 @@ export default function Home({ articles, news, googleReviews }) {
           ></iframe>
         </div>
         <div className="map-address">
-          <Icon name="map-marker-alt" /> شارع كسر الحجر، المتفرع من شارع كورنيش النيل، أمام مجمع المحاكم – أسوان، مصر
+          <Icon name="map-marker-alt" /> شارع كسر الحجر (شارع الدكتور محمد ياسين عليان)، المتفرع من شارع كورنيش النيل، أمام مجمع المحاكم – أسوان، مصر
         </div>
       </section>
 

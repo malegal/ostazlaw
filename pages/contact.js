@@ -3,9 +3,9 @@ import Link from 'next/link';
 import Head from 'next/head';
 import { useState, useEffect } from 'react';
 import Icon from '../components/Icon';
+import { ORGANIZATION_SCHEMA, FOUNDER_SCHEMA, WEBSITE_SCHEMA } from '../lib/seo';
 
 const SITE = 'https://jadelrablaw.vercel.app';
-const OFFICE_NAME = 'مكتب جاد الرب للمحاماة والاستشارات القانونية';
 const WHATSAPP_URL = 'https://wa.me/201101076000';
 
 // أسئلة شائعة: تظهر في الصفحة وتُبنى منها بيانات FAQPage تلقائيًا حتى يبقى النصان متطابقين
@@ -36,63 +36,15 @@ const faqs = [
   },
 ];
 
+// مصدر واحد لبيانات المكتب والمؤسس والموقع (lib/seo.js) حتى لا تتعارض الصفحات.
+const ORGANIZATION_NODE = { ...ORGANIZATION_SCHEMA };
+delete ORGANIZATION_NODE['@context'];
+
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'LegalService',
-      '@id': `${SITE}/#organization`,
-      name: OFFICE_NAME,
-      alternateName: 'JAD ELRAB',
-      description: 'مكتب محاماة مصري مقره أسوان ويقدم خدمات المحاماة والاستشارات القانونية للأفراد والشركات في مختلف محافظات مصر.',
-      url: `${SITE}/`,
-      contactPoint: {
-        '@type': 'ContactPoint',
-        telephone: '+201101076000',
-        contactType: 'customer service',
-        url: `${SITE}/contact`,
-        availableLanguage: ['Arabic', 'English'],
-      },
-      telephone: '+201101076000',
-      foundingDate: '2005',
-      areaServed: [
-        { '@type': 'City', name: 'أسوان' },
-        { '@type': 'Country', name: 'مصر' },
-      ],
-      availableLanguage: ['Arabic', 'English'],
-      openingHoursSpecification: [
-        {
-          '@type': 'OpeningHoursSpecification',
-          dayOfWeek: ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'],
-          opens: '09:00',
-          closes: '22:00',
-        },
-      ],
-      sameAs: [
-        'https://www.facebook.com/malegal',
-        'https://x.com/mahmoud_a_hamyd',
-        'https://www.linkedin.com/in/mahmoud-abdel-hamid-0a4664374',
-      ],
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: 'شارع كسر الحجر، المتفرع من شارع كورنيش النيل، أمام مجمع المحاكم',
-        addressLocality: 'أسوان',
-        addressCountry: 'مصر',
-      },
-    },
-    {
-      '@type': 'Person',
-      '@id': `${SITE}/#founder`,
-      name: 'محمود عبد الحميد جاد الرب',
-      jobTitle: 'المحامي بالنقض والدستورية والإدارية العليا',
-      worksFor: { '@id': `${SITE}/#organization` },
-      url: `${SITE}/about`,
-      image: {
-        '@type': 'ImageObject',
-        url: `${SITE}/mahmoud-abdel-hamid-lawyer-portrait.webp`,
-        caption: 'الأستاذ محمود عبد الحميد جاد الرب – المحامي بالنقض والدستورية والإدارية العليا',
-      },
-    },
+    ORGANIZATION_NODE,
+    FOUNDER_SCHEMA,
     {
       '@type': 'ContactPage',
       '@id': `${SITE}/contact#webpage`,
@@ -112,13 +64,7 @@ const structuredData = {
         acceptedAnswer: { '@type': 'Answer', text: item.a },
       })),
     },
-    {
-      '@type': 'WebSite',
-      '@id': `${SITE}/#website`,
-      name: OFFICE_NAME,
-      url: `${SITE}/`,
-      description: 'مكتب محاماة مصري يقدم خدمات المحاماة والاستشارات القانونية.',
-    },
+    WEBSITE_SCHEMA,
   ],
 };
 
@@ -248,10 +194,10 @@ export default function Contact() {
   return (
     <Layout>
       <Head>
-        <title>تواصل معنا | مكتب جاد الرب للمحاماة والاستشارات القانونية</title>
+        <title>تواصل معنا | مكتب جاد الرب للمحاماة</title>
         <meta name="description" content="تواصل مع مكتب جاد الرب للمحاماة والاستشارات القانونية، مقره أسوان ويقدم خدماته للعملاء في مختلف محافظات مصر. احجز موعداً أو اطلب استشارة أو تمثيلاً قانونياً." />
         <link rel="canonical" href={`${SITE}/contact`} />
-        <meta property="og:title" content="تواصل معنا | مكتب جاد الرب للمحاماة والاستشارات القانونية" />
+        <meta property="og:title" content="تواصل معنا | مكتب جاد الرب للمحاماة" />
         <meta property="og:description" content="تواصل مع مكتب جاد الرب للمحاماة والاستشارات القانونية، مقره أسوان ويقدم خدماته للعملاء في مختلف محافظات مصر." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${SITE}/contact`} />
@@ -445,7 +391,7 @@ export default function Contact() {
             </div>
             <div className="grid lg:grid-cols-12 gap-8">
               <div className="lg:col-span-5 space-y-3">
-                <div className="contact-card reveal"><div className="icon-wrap"><Icon name="map-marker-alt" /></div><div className="info"><h4>المقر الرئيسي – أسوان</h4><p>شارع كسر الحجر، المتفرع من شارع كورنيش النيل، أمام مجمع المحاكم، أسوان</p></div></div>
+                <div className="contact-card reveal"><div className="icon-wrap"><Icon name="map-marker-alt" /></div><div className="info"><h4>المقر الرئيسي – أسوان</h4><p>شارع كسر الحجر (شارع الدكتور محمد ياسين عليان)، المتفرع من شارع كورنيش النيل، أمام مجمع المحاكم، أسوان</p></div></div>
                 <a className="contact-card reveal contact-card-link" href="tel:+201101076000"><div className="icon-wrap"><Icon name="phone-alt" /></div><div className="info"><h4>الهاتف والواتساب</h4><p dir="ltr">+20 110 107 6000</p></div></a>
                 <a className="contact-card reveal contact-card-link" href="#contact-email" onClick={openProtectedEmail}><div className="icon-wrap"><Icon name="envelope" /></div><div className="info"><h4>البريد الإلكتروني الرسمي</h4><p>اضغط هنا لمراسلتنا عبر البريد</p></div></a>
                 <div className="contact-card reveal"><div className="icon-wrap"><Icon name="clock" /></div><div className="info"><h4>ساعات العمل</h4><p>السبت - الخميس: ٩:٠٠ ص - ١٠:٠٠ م</p><p className="contact-note">الجمعة: مغلق</p></div></div>
