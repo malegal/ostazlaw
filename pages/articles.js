@@ -220,7 +220,7 @@ export default function NewsArchive({ newsItems, articles }) {
       </section>
 
       <style jsx>{`
-        .hero-blog { padding: 120px 2rem 3.5rem; background: var(--very-dark-navy); position: relative; overflow: hidden; min-height: 42vh; display: flex; align-items: center; }
+        .hero-blog { padding: 120px 2rem 3.5rem; background: linear-gradient(135deg, #0b111b 0%, #102a43 58%, #0b1523 100%); position: relative; overflow: hidden; min-height: 42vh; display: flex; align-items: center; }
         .hero-blog .hero-pattern { position: absolute; inset: 0; opacity: 0.03; background-image: radial-gradient(circle at 20% 30%, var(--matte-gold) 1px, transparent 1px), radial-gradient(circle at 80% 70%, var(--matte-gold) 1px, transparent 1px); background-size: 60px 60px; pointer-events: none; }
         .hero-blog .hero-glow { position: absolute; width: 60vw; height: 60vw; border-radius: 50%; background: radial-gradient(circle, rgba(176,141,87,0.04) 0%, transparent 70%); top: -20%; right: -20%; pointer-events: none; }
         .hero-blog .hero-glow-2 { position: absolute; width: 40vw; height: 40vw; border-radius: 50%; background: radial-gradient(circle, rgba(176,141,87,0.02) 0%, transparent 70%); bottom: -20%; left: -10%; pointer-events: none; }

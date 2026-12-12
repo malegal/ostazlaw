@@ -82,7 +82,7 @@ export default function PrivacyPolicy() {
       </section>
 
       <style jsx>{`
-        .hero-legal { padding: 130px 2rem 3.5rem; background: var(--very-dark-navy); color: #fff; text-align: center; }
+        .hero-legal { padding: 130px 2rem 3.5rem; background: linear-gradient(135deg, #0b111b 0%, #102a43 58%, #0b1523 100%); color: #fff; text-align: center; }
         .hero-legal .hero-inner { max-width: 900px; margin: 0 auto; }
         .hero-legal .en-tag { display: block; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.35em; color: var(--matte-gold); opacity: 0.75; margin-bottom: 0.5rem; }
         .hero-legal h1 { font-family: var(--font-serif); font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; color: #fff; margin: 0; }

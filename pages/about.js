@@ -256,7 +256,7 @@ export default function About() {
       </section>
 
       <style jsx>{`
-        .hero-about { padding: 120px 2rem 4rem; background: linear-gradient(180deg, rgba(11,15,26,0.88), rgba(11,15,26,0.94)), url('/about.webp') center/cover no-repeat; position: relative; overflow: hidden; min-height: 55vh; display: flex; align-items: center; }
+        .hero-about { padding: 120px 2rem 4rem; background: linear-gradient(135deg, rgba(11,17,27,0.86) 0%, rgba(16,42,67,0.82) 58%, rgba(11,21,35,0.88) 100%), url('/about.webp') center/cover no-repeat; position: relative; overflow: hidden; min-height: 55vh; display: flex; align-items: center; }
         .hero-about .hero-glow { position: absolute; width: 60vw; height: 60vw; border-radius: 50%; background: radial-gradient(circle, rgba(176,141,87,0.05) 0%, transparent 70%); top: -20%; right: -20%; pointer-events: none; animation: orbFloat 20s ease-in-out infinite alternate; }
         .hero-about .hero-glow-2 { position: absolute; width: 40vw; height: 40vw; border-radius: 50%; background: radial-gradient(circle, rgba(176,141,87,0.03) 0%, transparent 70%); bottom: -20%; left: -10%; pointer-events: none; animation: orbFloat 25s ease-in-out infinite alternate-reverse; }
         @keyframes orbFloat { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(40px, -30px) scale(1.05); } }

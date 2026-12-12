@@ -105,7 +105,7 @@ export default function FAQ() {
 
       <style jsx>{`
         /* تنسيقات الصفحة الجديدة معتمدة على بطاقات وألوان الموقع الأصلية. */
-        .faq-hero { padding: 120px 2rem 4rem; background: var(--very-dark-navy); min-height: 45vh; display: flex; align-items: center; position: relative; overflow: hidden; }
+        .faq-hero { padding: 120px 2rem 4rem; background: linear-gradient(135deg, #0b111b 0%, #102a43 58%, #0b1523 100%); min-height: 45vh; display: flex; align-items: center; position: relative; overflow: hidden; }
         .faq-hero-pattern { position: absolute; inset: 0; opacity: 0.03; background-image: radial-gradient(circle at 20% 30%, var(--matte-gold) 1px, transparent 1px), radial-gradient(circle at 80% 70%, var(--matte-gold) 1px, transparent 1px); background-size: 60px 60px; }
         .faq-hero-content { width: 100%; max-width: 900px; margin: 0 auto; position: relative; z-index: 1; text-align: center; }
         .faq-hero .eyebrow { color: var(--matte-gold); opacity: 0.6; letter-spacing: 0.25em; font-size: 0.7rem; font-weight: 800; }
