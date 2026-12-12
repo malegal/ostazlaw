@@ -57,7 +57,7 @@ export default function Header() {
         <div className="header-brand">
           <Link href="/" className="brand-wordmark">
             <span className="brand-primary">مكتب جاد الرب للمحاماة</span>
-            <span className="brand-secondary">محمود عبد الحميد — المحامي بالنقض</span>
+            <span className="brand-secondary">محمود عبد الحميد جاد الرب — المحامي بالنقض</span>
           </Link>
         </div>
         <nav className="header-nav">
