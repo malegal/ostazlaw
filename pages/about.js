@@ -127,7 +127,7 @@ export default function About() {
           <div className="leadership-grid">
             <div className="leadership-image reveal" id="leadershipImage" ref={leadershipImageRef}>
               <Image
-                src="/mahmoud-abdel-hamid-lawyer-portrait.webp"
+                src="/mahmoud-abdel-hamid-lawyer-cutout.webp"
                 alt="الأستاذ محمود عبد الحميد جاد الرب"
                 width={480}
                 height={640}
@@ -296,10 +296,11 @@ export default function About() {
         .beliefs-list .icon-svg { color: var(--matte-gold); }
         .qayd-inline .eyebrow { display: block; margin-bottom: 0.35rem; }
         .qayd-inline .text-link { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.5rem; font-weight: 800; color: #8A6A3A; }
-        .leadership-grid { display: grid; grid-template-columns: 1fr 1.2fr 0.8fr; gap: 2.5rem; align-items: start; }
-        .leadership-image { border-radius: 12px; overflow: hidden; border: 1px solid rgba(176,141,87,0.2); box-shadow: 0 8px 40px rgba(0,0,0,0.06); }
-        .leadership-image :global(img) { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 15%; display: block; filter: grayscale(100%); transition: filter 1.5s ease; }
-        .leadership-image.colorized :global(img) { filter: grayscale(0%); }
+        .leadership-grid { display: grid; grid-template-columns: 0.8fr 1.2fr 1fr; gap: 2.5rem; align-items: center; }
+        .leadership-side { order: 1; }
+        .leadership-content { order: 2; }
+        .leadership-image { order: 3; border-radius: 0; overflow: visible; border: none; box-shadow: none; background: transparent; }
+        .leadership-image :global(img) { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: contain; object-position: center bottom; display: block; filter: drop-shadow(0 16px 32px rgba(11,21,35,0.22)); }
         .leadership-content h3 { font-size: 1.7rem; font-weight: 900; color: var(--charcoal); margin-bottom: 0.2rem; }
         .leadership-content .title { font-size: 1rem; font-weight: 700; color: #8A6A3A; margin-bottom: 0.2rem; }
         .leadership-content .en-title { font-size: 0.7rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.9rem; }
@@ -318,7 +319,7 @@ export default function About() {
         .cta-final h2 { font-size: clamp(1.8rem, 3.2vw, 2.6rem); font-weight: 900; color: #fff; margin-bottom: 0.6rem; }
         .cta-final p { max-width: 640px; margin: 0.4rem auto 2rem; color: rgba(255,255,255,0.8); font-weight: 500; font-size: 1rem; line-height: 1.8; }
         .cta-final .cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
-        @media (max-width: 1024px) { .trust-grid { grid-template-columns: repeat(2, 1fr); } .leadership-grid { grid-template-columns: 1fr 1fr; gap: 2rem; } .leadership-side { grid-column: span 2; } }
+        @media (max-width: 1024px) { .trust-grid { grid-template-columns: repeat(2, 1fr); } .leadership-grid { grid-template-columns: 1fr 1fr; gap: 2rem; } .leadership-image, .leadership-content, .leadership-side { order: 0; } .leadership-side { grid-column: span 2; } }
         @media (max-width: 820px) { .about-definition .def-grid { grid-template-columns: 1fr; gap: 2.5rem; } .philosophy-layout { grid-template-columns: 1fr; } .trust-grid { grid-template-columns: 1fr; } .leadership-grid { grid-template-columns: 1fr; gap: 1.5rem; } .leadership-side { grid-column: span 1; } .leadership-image { max-width: 280px; margin: 0 auto; } }
         @media (max-width: 640px) { .about-definition .def-cards { grid-template-columns: 1fr; } }
       `}</style>

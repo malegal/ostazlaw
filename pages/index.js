@@ -638,11 +638,10 @@ export default function Home({ articles, news, googleReviews }) {
           object-fit: contain;
           object-position: center bottom;
           display: block;
-          filter: grayscale(100%) contrast(1.04) drop-shadow(0 18px 34px rgba(0, 0, 0, 0.55));
-          transition: filter 1.6s ease-out;
+          filter: contrast(1.02) drop-shadow(0 18px 34px rgba(0, 0, 0, 0.55));
         }
         .portrait-frame :global(img.is-colorized) {
-          filter: grayscale(0%) contrast(1.02) drop-shadow(0 18px 34px rgba(0, 0, 0, 0.55));
+          filter: contrast(1.02) drop-shadow(0 18px 34px rgba(0, 0, 0, 0.55));
         }
         .portrait-badge {
           position: absolute;
