@@ -525,7 +525,7 @@ export default function Home({ articles, news, googleReviews }) {
       <style jsx>{`
         .hero-client-welcome {
           position: relative;
-          background: linear-gradient(155deg, #080f1a 0%, #0f1b2e 55%, #091220 100%);
+          background: linear-gradient(135deg, rgba(11, 17, 27, 0.84) 0%, rgba(16, 42, 67, 0.78) 58%, rgba(11, 21, 35, 0.86) 100%), url('/hero-legal-aswan.jpg') center/cover no-repeat;
           color: #fff;
           padding: 120px 2rem 3.5rem;
           overflow: hidden;
