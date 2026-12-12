@@ -36,6 +36,7 @@ export default function Home({ articles, news, googleReviews }) {
         <title>مكتب جاد الرب للمحاماة بأسوان | محمود عبد الحميد جاد الرب</title>
         <meta name="description" content="مكتب جاد الرب للمحاماة في أسوان، يديره الأستاذ محمود عبد الحميد جاد الرب، المحامي بالنقض والدستورية والإدارية العليا، بخبرة مهنية منذ 2005." />
         <link rel="canonical" href={`${SITE_URL}/`} />
+        <link rel="preload" as="image" href="/hero-legal-aswan.webp" type="image/webp" />
         <meta property="og:title" content="مكتب جاد الرب للمحاماة في أسوان | مسألتك القانونية لا تواجهها وحدك" />
         <meta
           property="og:description"
@@ -169,6 +170,7 @@ export default function Home({ articles, news, googleReviews }) {
                   alt="الأستاذ محمود عبد الحميد جاد الرب – المحامي بالنقض والدستورية والإدارية العليا"
                   width={480}
                   height={640}
+                  sizes="(max-width: 768px) 280px, 410px"
                   priority
                   loading="eager" fetchPriority="high" className={`portrait-img ${portraitColorized ? 'is-colorized' : ''}`}
                 />
@@ -525,7 +527,7 @@ export default function Home({ articles, news, googleReviews }) {
       <style jsx>{`
         .hero-client-welcome {
           position: relative;
-          background: linear-gradient(135deg, rgba(11, 17, 27, 0.84) 0%, rgba(16, 42, 67, 0.78) 58%, rgba(11, 21, 35, 0.86) 100%), url('/hero-legal-aswan.jpg') center/cover no-repeat;
+          background: linear-gradient(135deg, rgba(11, 17, 27, 0.84) 0%, rgba(16, 42, 67, 0.78) 58%, rgba(11, 21, 35, 0.86) 100%), url('/hero-legal-aswan.webp') center/cover no-repeat;
           color: #fff;
           padding: 120px 2rem 3.5rem;
           overflow: hidden;
