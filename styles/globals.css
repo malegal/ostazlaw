@@ -26,6 +26,7 @@
     --charcoal: #0B111B;
     --text-secondary: #4A5568;
     --matte-gold: #B08D57;
+    --brand-gold-text: #C9A961;
     --footer-navy: #0B1F35;
     --whatsapp-green: #25D366;
     --font-serif: 'Amiri', serif;
@@ -492,7 +493,7 @@ button {
     align-items: flex-start;
     line-height: 1.25;
     text-decoration: none;
-    font-family: var(--font-body-ar), sans-serif;
+    font-family: var(--font-serif), serif;
     transition: opacity 0.3s ease;
     min-width: 0;
     max-width: 100%;
@@ -503,9 +504,9 @@ button {
 }
 
 .brand-primary {
-    font-size: 1.42rem;
-    font-weight: 800;
-    color: var(--matte-gold);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--brand-gold-text);
     letter-spacing: 0;
     white-space: nowrap;
 }
@@ -2317,7 +2318,7 @@ button {
         flex: 1 1 auto;
     }
     .brand-primary {
-        font-size: 1.24rem;
+        font-size: 1.2rem;
     }
     .brand-secondary {
         font-size: 0.7rem;
@@ -2427,7 +2428,7 @@ button {
         flex-wrap: nowrap;
     }
     .brand-primary {
-        font-size: clamp(1.06rem, 4.7vw, 1.22rem);
+        font-size: clamp(1.02rem, 4.4vw, 1.18rem);
     }
     .brand-secondary {
         font-size: clamp(0.54rem, 2.25vw, 0.72rem);
@@ -2551,7 +2552,7 @@ button {
         gap: 0.3rem;
     }
     .brand-primary {
-        font-size: clamp(1.02rem, 4.5vw, 1.14rem);
+        font-size: clamp(0.96rem, 4.2vw, 1.08rem);
     }
     .brand-secondary {
         font-size: clamp(0.52rem, 2.15vw, 0.64rem);
