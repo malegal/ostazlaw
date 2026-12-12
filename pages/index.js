@@ -165,7 +165,7 @@ export default function Home({ articles, news, googleReviews }) {
             <div className="welcome-hero-portrait">
               <div className="portrait-frame">
                 <Image
-                  src="/mahmoud-abdel-hamid-lawyer-portrait.webp"
+                  src="/mahmoud-abdel-hamid-lawyer-cutout.webp"
                   alt="الأستاذ محمود عبد الحميد جاد الرب – المحامي بالنقض والدستورية والإدارية العليا"
                   width={480}
                   height={640}
@@ -626,28 +626,28 @@ export default function Home({ articles, news, googleReviews }) {
         }
         .portrait-frame {
           aspect-ratio: 3 / 4;
-          border-radius: 16px;
-          overflow: hidden;
-          border: 1px solid rgba(176, 141, 87, 0.35);
-          box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-          background: #0b111b;
+          border-radius: 0;
+          overflow: visible;
+          border: none;
+          box-shadow: none;
+          background: transparent;
         }
         .portrait-frame :global(img) {
           width: 100%;
           height: 100%;
-          object-fit: cover;
-          object-position: center 15%;
+          object-fit: contain;
+          object-position: center bottom;
           display: block;
-          filter: grayscale(100%) contrast(1.04);
+          filter: grayscale(100%) contrast(1.04) drop-shadow(0 18px 34px rgba(0, 0, 0, 0.55));
           transition: filter 1.6s ease-out;
         }
         .portrait-frame :global(img.is-colorized) {
-          filter: grayscale(0%) contrast(1.02);
+          filter: grayscale(0%) contrast(1.02) drop-shadow(0 18px 34px rgba(0, 0, 0, 0.55));
         }
         .portrait-badge {
           position: absolute;
-          bottom: -0.85rem;
-          right: -0.85rem;
+          bottom: 0.75rem;
+          right: 0.75rem;
           background: var(--matte-gold);
           color: #111;
           padding: 0.55rem 1.2rem;
