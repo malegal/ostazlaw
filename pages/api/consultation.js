@@ -4,12 +4,24 @@ import { createClient } from '@supabase/supabase-js';
 export const config = {
   api: {
     bodyParser: {
-      sizeLimit: '8mb',
+      sizeLimit: '4mb',
     },
   },
 };
 
 const ALLOWED_EXTENSIONS = ['.pdf', '.jpg', '.jpeg', '.png', '.webp', '.doc', '.docx'];
+const MAX_FILE_BYTES = 3 * 1024 * 1024;
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const RATE_LIMIT_MAX = 5;
+
+function getClientIp(req) {
+  const raw =
+    req.headers['x-real-ip'] ||
+    req.headers['x-forwarded-for'] ||
+    req.socket?.remoteAddress ||
+    'unknown';
+  return String(raw).split(',')[0].trim().slice(0, 64);
+}
 
 function hasValidMagicBytes(buffer, fileName) {
   if (!Buffer.isBuffer(buffer) || buffer.length < 4) return false;
@@ -58,10 +70,6 @@ function hasValidMagicBytes(buffer, fileName) {
   }
   return false;
 }
-const MAX_FILE_BYTES = 3 * 1024 * 1024;
-const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
-const RATE_LIMIT_MAX = 5;
-const rateLimitStore = new Map();
 
 function sanitizeFileName(name) {
   return String(name || 'document')
@@ -73,39 +81,57 @@ function generateReferenceCode() {
   return `CON-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
 }
 
-function isRateLimited(ip) {
-  const now = Date.now();
-  const entry = rateLimitStore.get(ip);
-  if (!entry || now - entry.windowStart > RATE_LIMIT_WINDOW_MS) {
-    rateLimitStore.set(ip, { windowStart: now, count: 1 });
-    return false;
-  }
-  if (entry.count >= RATE_LIMIT_MAX) {
-    return true;
-  }
-  entry.count += 1;
-  return false;
-}
-
 export default async function handler(req, res) {
+  res.setHeader('Cache-Control', 'no-store');
+
   if (req.method !== 'POST') {
     res.setHeader('Allow', ['POST']);
     return res.status(405).json({ ok: false, error: 'الطريقة غير مسموح بها' });
   }
 
-  const clientIp =
-    String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown')
-      .split(',')[0]
-      .trim();
-
-  if (isRateLimited(clientIp)) {
-    return res.status(429).json({
+  // إلزام مفتاح الخادم السري فقط — دون أي تراجع إلى ANON_KEY
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!supabaseUrl || !serviceKey) {
+    console.error('Consultation API: missing SUPABASE_SERVICE_ROLE_KEY or NEXT_PUBLIC_SUPABASE_URL');
+    return res.status(503).json({
       ok: false,
-      error: 'تم إرسال عدة طلبات متتالية. يرجى الانتظار قليلًا أو التواصل عبر واتساب.',
+      fallbackRequired: true,
+      error: 'تعذر استقبال الطلبات مؤقتًا؛ يرجى المحاولة بعد قليل أو الاتصال هاتفيًا بالمكتب.',
     });
   }
 
+  const supabase = createClient(supabaseUrl, serviceKey, {
+    auth: { persistSession: false },
+  });
+
+  const clientIp = getClientIp(req);
+
   try {
+    // تقييد معدل الطلبات الدائم عبر قاعدة البيانات (يفشل مغلقًا عند تعذر الفحص)
+    const since = new Date(Date.now() - RATE_LIMIT_WINDOW_MS).toISOString();
+    const { count, error: countError } = await supabase
+      .from('consultation_attempts')
+      .select('id', { count: 'exact', head: true })
+      .eq('ip', clientIp)
+      .gte('created_at', since);
+
+    if (countError) {
+      console.error('Consultation rate-limit check failed:', countError.message);
+      return res.status(503).json({
+        ok: false,
+        fallbackRequired: true,
+        error: 'تعذر التحقق من الخدمة مؤقتًا؛ يرجى المحاولة بعد قليل أو الاتصال هاتفيًا بالمكتب.',
+      });
+    }
+
+    if ((count || 0) >= RATE_LIMIT_MAX) {
+      return res.status(429).json({
+        ok: false,
+        error: 'تم إرسال عدة طلبات متتالية. يرجى الانتظار بضع دقائق قبل إرسال طلب جديد.',
+      });
+    }
+
     const {
       name,
       phone,
@@ -118,29 +144,35 @@ export default async function handler(req, res) {
       attachment,
       consent,
       website_hp,
+      idempotencyKey,
     } = req.body || {};
 
-    // Honeypot check: bots filling the hidden field get a silent 200 without touching DB
-    if (website_hp && String(website_hp).trim().length > 0) {
-      return res.status(200).json({ ok: true, referenceCode: 'CON-VERIFIED' });
+    // Honeypot ضد البوتات
+    if (website_hp && String(website_hp).trim() !== '') {
+      return res.status(200).json({ ok: true, referenceCode: generateReferenceCode() });
     }
 
-    if (!name || !phone || !location || !details || !consent) {
+    if (!consent) {
       return res.status(400).json({
         ok: false,
-        error: 'يرجى استيفاء الحقول الأساسية والموافقة على شروط الإرسال.',
+        error: 'يجب الإقرار بصحة البيانات والموافقة على سياسة الخصوصية قبل الإرسال.',
       });
     }
 
-    const phoneDigits = String(phone).replace(/\D/g, '');
-    if (phoneDigits.length < 8 || phoneDigits.length > 15) {
-      return res.status(400).json({
-        ok: false,
-        error: 'يرجى إدخال رقم هاتف صحيح للتواصل.',
-      });
+    if (!name || String(name).trim().length < 2) {
+      return res.status(400).json({ ok: false, error: 'يرجى إدخال الاسم أو اسم الشركة.' });
     }
 
-    if (String(details).trim().length < 10) {
+    const cleanPhone = String(phone || '').replace(/\s+/g, '').trim();
+    if (!/^[+]?[0-9\-()]{8,20}$/.test(cleanPhone)) {
+      return res.status(400).json({ ok: false, error: 'يرجى إدخال رقم هاتف صحيح للتواصل.' });
+    }
+
+    if (!location || String(location).trim().length < 2) {
+      return res.status(400).json({ ok: false, error: 'يرجى تحديد المحافظة أو الدولة.' });
+    }
+
+    if (!details || String(details).trim().length < 10) {
       return res.status(400).json({
         ok: false,
         error: 'يرجى كتابة وصف مختصر واضح للمسألة القانونية (10 أحرف على الأقل).',
@@ -156,27 +188,33 @@ export default async function handler(req, res) {
       });
     }
 
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const supabaseKey =
-      process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    // منع التكرار عبر idempotencyKey إن وُجد
+    const cleanIdempotency = idempotencyKey
+      ? String(idempotencyKey).trim().slice(0, 64)
+      : null;
 
-    if (!supabaseUrl || !supabaseKey) {
-      return res.status(503).json({
-        ok: false,
-        fallbackRequired: true,
-        error: 'إعدادات قاعدة البيانات غير مكتملة على الخادم؛ يرجى الإرسال عبر واتساب.',
-      });
+    if (cleanIdempotency) {
+      const { data: existing } = await supabase
+        .from('website_consultations')
+        .select('reference_code')
+        .eq('idempotency_key', cleanIdempotency)
+        .maybeSingle();
+      if (existing?.reference_code) {
+        return res.status(200).json({
+          ok: true,
+          referenceCode: existing.reference_code,
+          savedToDatabase: true,
+          deduplicated: true,
+        });
+      }
     }
 
-    const referenceCode = generateReferenceCode();
-    const supabase = createClient(supabaseUrl, supabaseKey, {
-      auth: { persistSession: false },
-    });
+    // تسجيل المحاولة في السجل الدائم
+    await supabase.from('consultation_attempts').insert({ ip: clientIp });
 
+    const referenceCode = generateReferenceCode();
     let attachmentPath = null;
     let attachmentName = null;
-    let attachmentBase64 = null;
-    let attachmentFailed = false;
 
     if (attachment && attachment.name && attachment.dataBase64) {
       const lowerName = String(attachment.name).toLowerCase();
@@ -204,8 +242,7 @@ export default async function handler(req, res) {
       }
 
       attachmentName = sanitizeFileName(attachment.name);
-      attachmentBase64 = cleanBase64;
-      const storagePath = `${referenceCode}/${Date.now()}-${attachmentName}`;
+      const storagePath = `${referenceCode}/${Date.now()}-${crypto.randomBytes(4).toString('hex')}-${attachmentName}`;
       const { error: uploadError } = await supabase.storage
         .from('consultation-attachments')
         .upload(storagePath, buffer, {
@@ -213,38 +250,47 @@ export default async function handler(req, res) {
           upsert: false,
         });
 
-      if (!uploadError) {
-        attachmentPath = storagePath;
-      } else {
-        attachmentFailed = true;
-        console.warn('Supabase storage upload warning:', uploadError.message);
+      if (uploadError) {
+        console.error('Supabase storage upload error:', uploadError.message);
+        return res.status(502).json({
+          ok: false,
+          error: 'تعذر حفظ الملف المرفق. يرجى المحاولة مرة أخرى أو إرسال الطلب بدون مرفق.',
+        });
       }
+      attachmentPath = storagePath;
     }
 
     const record = {
       reference_code: referenceCode,
-      client_name: String(name).trim(),
-      phone: String(phone).trim(),
-      whatsapp: String(whatsapp || phone).trim(),
-      email: email ? String(email).trim() : null,
-      preferred_channel: String(preferredChannel || 'واتساب').trim(),
-      location: String(location).trim(),
-      urgency: String(urgency || 'عادية').trim(),
-      details: String(details).trim(),
+      idempotency_key: cleanIdempotency,
+      client_name: String(name).trim().slice(0, 150),
+      phone: cleanPhone,
+      whatsapp: String(whatsapp || cleanPhone).trim().slice(0, 30),
+      email: trimmedEmail || null,
+      preferred_channel: String(preferredChannel || 'هاتف').trim().slice(0, 40),
+      location: String(location).trim().slice(0, 100),
+      urgency: String(urgency || 'عادية').trim().slice(0, 40),
+      details: String(details).trim().slice(0, 5000),
       attachment_name: attachmentName,
       attachment_path: attachmentPath,
       status: 'new',
       source: 'website',
     };
 
-    let savedToDatabase = false;
     const { error: dbError } = await supabase.from('website_consultations').insert([record]);
-    if (!dbError) {
-      savedToDatabase = true;
-    } else {
-      console.warn('Supabase insert warning:', dbError.message);
+    if (dbError) {
+      console.error('Supabase consultation insert error:', dbError.message);
+      if (attachmentPath) {
+        await supabase.storage.from('consultation-attachments').remove([attachmentPath]).catch(() => {});
+      }
+      return res.status(503).json({
+        ok: false,
+        fallbackRequired: true,
+        error: 'تعذر حفظ طلبك في النظام مؤقتًا. يرجى المحاولة مرة أخرى أو الاتصال هاتفيًا بالمكتب.',
+      });
     }
 
+    // إشعار مختصر فقط للمكتب عبر Resend (دون إرفاق مستندات حساسة أو تفاصيل القضية كاملة)
     let emailSent = false;
     const resendKey = process.env.RESEND_API_KEY;
     const notifyEmail = process.env.CONSULTATION_NOTIFY_EMAIL;
@@ -254,33 +300,22 @@ export default async function handler(req, res) {
         const emailPayload = {
           from: process.env.RESEND_FROM_EMAIL || 'Jad Elrab Law <onboarding@resend.dev>',
           to: [notifyEmail],
-          subject: `استشارة جديدة (${referenceCode}) - ${record.client_name}`,
+          subject: `طلب استشارة أولية (${referenceCode}) - ${record.client_name}`,
           text: [
+            `وصل طلب استشارة قانونية أولية جديد وحُفظ في قاعدة البيانات.`,
             `رقم المرجع: ${referenceCode}`,
             `الاسم / الشركة: ${record.client_name}`,
             `الهاتف: ${record.phone}`,
-            `واتساب: ${record.whatsapp}`,
-            `البريد: ${record.email || 'غير مذكور'}`,
-            `المحافظة: ${record.location}`,
-            `الوسيلة المفضلة: ${record.preferred_channel}`,
+            `المحافظة / الدولة: ${record.location}`,
+            `وسيلة التواصل المفضلة: ${record.preferred_channel}`,
             `درجة الاستعجال: ${record.urgency}`,
-            `المرفق: ${attachmentName || 'لا يوجد'}${attachmentPath ? ` (محفوظ في قيد: ${attachmentPath})` : attachmentFailed ? ' (فشل الرفع الآلي)' : ''}`,
+            `مرفق: ${attachmentPath ? 'نعم (محفوظ في المخزن الخاص)' : 'لا يوجد'}`,
             '',
-            'تفاصيل المسألة:',
-            record.details,
+            'يرجى مراجعة التفاصيل الكاملة والمرفقات من لوحة قيد / Supabase.',
           ].join('\n'),
         };
 
-        if (attachmentBase64 && attachmentName) {
-          emailPayload.attachments = [
-            {
-              filename: attachmentName,
-              content: attachmentBase64,
-            },
-          ];
-        }
-
-        let emailRes = await fetch('https://api.resend.com/emails', {
+        const emailRes = await fetch('https://api.resend.com/emails', {
           method: 'POST',
           headers: {
             Authorization: `Bearer ${resendKey}`,
@@ -288,49 +323,26 @@ export default async function handler(req, res) {
           },
           body: JSON.stringify(emailPayload),
         });
-
-        if (!emailRes.ok && emailPayload.attachments) {
-          delete emailPayload.attachments;
-          emailRes = await fetch('https://api.resend.com/emails', {
-            method: 'POST',
-            headers: {
-              Authorization: `Bearer ${resendKey}`,
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(emailPayload),
-          });
-        }
         emailSent = emailRes.ok;
       } catch (mailErr) {
         console.warn('Resend notification error:', mailErr.message);
       }
     }
 
-    if (!savedToDatabase && !emailSent) {
-      return res.status(503).json({
-        ok: false,
-        fallbackRequired: true,
-        referenceCode,
-        error: 'تعذر الحفظ الآلي مؤقتًا؛ يمكنك استكمال الإرسال عبر واتساب المكتب مباشرة.',
-      });
-    }
-
     return res.status(200).json({
       ok: true,
       referenceCode,
-      savedToDatabase,
+      savedToDatabase: true,
       emailSent,
       hasAttachment: Boolean(attachmentPath),
-      attachmentFailed,
-      warning: attachmentFailed
-        ? 'تم حفظ طلبك بنجاح، لكن تعذر رفع الملف المرفق آليًا؛ يمكنك إرساله عبر واتساب المكتب.'
-        : null,
+      attachmentFailed: false,
+      warning: null,
     });
   } catch (err) {
     console.error('Consultation API error:', err);
     return res.status(500).json({
       ok: false,
-      error: 'حدث خطأ غير متوقع أثناء إرسال الطلب. يرجى المحاولة مرة أخرى أو التواصل عبر واتساب.',
+      error: 'حدث خطأ غير متوقع أثناء إرسال الطلب. يرجى المحاولة مرة أخرى أو الاتصال هاتفيًا بالمكتب.',
     });
   }
 }
