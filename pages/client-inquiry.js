@@ -111,9 +111,7 @@ export default function ClientInquiry() {
     if (outcome === 'accepted') setInstallPrompt(null);
   };
 
-  const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    'السلام عليكم، أرغب في الحصول على كود متابعة ملفي.'
-  )}`;
+
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -157,6 +155,11 @@ export default function ClientInquiry() {
       try {
         // تُخزَّن الجلسة مع وقتها لتنتهي تلقائيًا بعد مدة قصيرة في صفحة النتيجة.
         sessionStorage.setItem('caseData', JSON.stringify({ ...data, _timestamp: Date.now() }));
+        if (router.query.intent === 'message') {
+          sessionStorage.setItem('portalIntent', 'message');
+        } else {
+          sessionStorage.removeItem('portalIntent');
+        }
       } catch {
         throw new Error('storage');
       }
@@ -185,7 +188,7 @@ export default function ClientInquiry() {
   return (
     <>
       <Head>
-        <title>متابعة الملف | مكتب جاد الرب للمحاماة والاستشارات القانونية</title>
+        <title>بوابة العميل | مكتب جاد الرب للمحاماة والاستشارات القانونية</title>
         <meta name="description" content="متابعة الملف القانوني أو الخدمة المهنية لعملاء مكتب جاد الرب المسجلين." />
         <meta name="robots" content="noindex, nofollow, noarchive" />
         <meta name="theme-color" content="#0B1B2B" />
@@ -212,14 +215,14 @@ export default function ClientInquiry() {
           </div>
 
           <div className="cp-hero-body">
-            <h1 id="cp-title">تابع ملفك القانوني</h1>
+            <h1 id="cp-title">بوابة العميل</h1>
             <p className="cp-lead">
-              أدخل رقم هاتفك والكود الذي استلمته من المكتب لمتابعة قضيتك أو خدمتك المهنية.
+              أدخل رقم هاتفك والكود الذي استلمته من المكتب لمتابعة ملفك أو إرسال رسالة ومستند للمكتب.
             </p>
             <ul className="cp-list">
-              <li>آخر مستجدات قضيتك أو خدمتك المهنية</li>
-              <li>مواعيد الجلسات والقرارات</li>
-              <li>المستندات التي أتاحها المكتب</li>
+              <li>آخر مستجدات قضيتك ومواعيد الجلسات</li>
+              <li>إرسال رسالة أو مستند للمكتب برقم متابعة</li>
+              <li>متابعة حالة طلبك وقراءة رد المكتب</li>
             </ul>
           </div>
 
@@ -311,7 +314,7 @@ export default function ClientInquiry() {
 
             <p className="cp-help">
               لا تملك الكود أو فقدته؟{' '}
-              <a href={waLink} target="_blank" rel="noopener noreferrer">اطلبه من المكتب عبر واتساب</a>
+              <a href="tel:+201101076000">اتصل هاتفيًا بالمكتب لطلبه</a>
             </p>
 
             {!isStandalone && (installPrompt || isIosSafari) && (

@@ -112,7 +112,7 @@ export default function FloatingButtons() {
               </Link>
 
               <Link
-                href="/client-inquiry"
+                href="/client-inquiry?intent=message"
                 className="contact-router-card"
                 onClick={() => setOpen(false)}
               >
@@ -120,8 +120,8 @@ export default function FloatingButtons() {
                   <Icon name="folder-open" />
                 </div>
                 <div className="contact-router-copy">
-                  <strong>أنا عميل حالي</strong>
-                  <span>ادخل برقم الهاتف وكود الملف لمتابعة قضيتك أو خدمتك المهنية والاطلاع على الجلسات والمستندات المتاحة.</span>
+                  <strong>أنا عميل حالي — بوابة العميل</strong>
+                  <span>ادخل برقم الهاتف وكود الملف لمتابعة ملفك أو إرسال رسالة ومستند للمكتب ومتابعة الرد.</span>
                 </div>
                 <Icon name="arrow-left" className="contact-router-arrow" />
               </Link>

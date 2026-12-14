@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import { setPortalSessionCookie, clearPortalSessionCookie } from '../../lib/portal-session';
 
 // بلا قيم افتراضية: إن غابت المتغيرات يفشل الطلب ولا يتراجع إلى مفتاح أضعف.
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -32,8 +33,13 @@ function getClientIp(req) {
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
 
+  if (req.method === 'DELETE') {
+    clearPortalSessionCookie(res);
+    return res.status(200).json({ ok: true });
+  }
+
   if (req.method !== 'POST') {
-    res.setHeader('Allow', ['POST']);
+    res.setHeader('Allow', ['POST', 'DELETE']);
     return res.status(405).json({ ok: false, error: 'الطريقة غير مسموح بها' });
   }
 
@@ -99,7 +105,19 @@ export default async function handler(req, res) {
       .insert({ phone: localPhone, ip, ok: Boolean(found) });
     if (logError) console.error('portal_attempts insert failed:', logError.message);
 
-    if (found) return res.status(200).json({ ok: true, data: found });
+    if (found) {
+      const file = found.file || {};
+      const resolvedCode =
+        file.case_code || file.file_code || file.main_file_code || cleanCode;
+      setPortalSessionCookie(res, {
+        fileId: String(file.id || resolvedCode),
+        fileType: found.file_type || 'judicial',
+        fileCode: String(resolvedCode),
+        clientName: String(file.client_name || 'موكل'),
+        phone: localPhone,
+      });
+      return res.status(200).json({ ok: true, data: found });
+    }
     return res.status(404).json({ ok: false, error: MSG_NOT_FOUND });
   } catch (err) {
     console.error('Client inquiry API error:', err);

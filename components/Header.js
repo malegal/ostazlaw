@@ -73,7 +73,7 @@ export default function Header() {
         </nav>
         <div className="header-actions">
           <Link href="/contact?tab=consult#service-form" className="header-consult-link">استشارة أولية</Link>
-          <Link href="/client-inquiry" className="header-track-link"><Icon name="user" /> تابع ملفك</Link>
+          <Link href="/client-inquiry" className="header-track-link"><Icon name="user" /> بوابة العميل</Link>
           <a href="tel:+201101076000" className="header-phone" aria-label="اتصال هاتفي" title="اتصال هاتفي">
             <Icon name="phone" />
             <span dir="ltr">+20 110 107 6000</span>
@@ -87,7 +87,7 @@ export default function Header() {
 
       <nav className="mobile-action-bar" aria-label="إجراءات سريعة">
         <Link href="/contact?tab=consult#service-form" className="mobile-action-primary">استشارة أولية</Link>
-        <Link href="/client-inquiry" className="mobile-action-secondary"><Icon name="user" /> تابع ملفك</Link>
+        <Link href="/client-inquiry" className="mobile-action-secondary"><Icon name="user" /> بوابة العميل</Link>
       </nav>
 
       <div id="mobile-navigation" className={`mobile-menu ${menuOpen ? 'open' : ''}`} ref={menuRef} role="dialog" aria-modal="true" aria-label="قائمة التنقل">
@@ -102,7 +102,7 @@ export default function Header() {
           <Link href="/faq" className={isActive('/faq') ? 'active' : ''} onClick={closeMenu}>الأسئلة الشائعة</Link>
           <Link href="/contact" className={isActive('/contact') ? 'active' : ''} onClick={closeMenu}>تواصل معنا</Link>
           <Link href="/contact?tab=consult#service-form" className="mobile-consult-link" onClick={closeMenu}>اطلب استشارة أولية</Link>
-          <Link href="/client-inquiry" className="mobile-track-link" onClick={closeMenu}><Icon name="folder-open" /> تابع ملفك</Link>
+          <Link href="/client-inquiry" className="mobile-track-link" onClick={closeMenu}><Icon name="folder-open" /> بوابة العميل</Link>
         </nav>
       </div>
     </>

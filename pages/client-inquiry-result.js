@@ -3,8 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 
 const SESSION_KEY = 'caseData';
-const MAX_AGE_MS = 5 * 60 * 1000; // مدة الجلسة بعد الدخول (5 دقائق)
-const WHATSAPP_NUMBER = '201101076000';
+const MAX_AGE_MS = 15 * 60 * 1000; // مدة الجلسة بعد الدخول (15 دقيقة)
 
 const KIND_LABELS = {
   judicial: 'قضية',
@@ -313,6 +312,42 @@ function Frame({ title, extra, children }) {
         }
         .cr-empty strong { display: block; margin-bottom: 0.2rem; font-size: 0.95rem; color: #1F2933; }
 
+        /* المراسلات والطلبات */
+        .cr-messaging { margin-top: 2.5rem; padding-top: 2rem; border-top: 2px solid rgba(176, 141, 87, 0.35); scroll-margin-top: 90px; }
+        .cr-msg-box { background: #fff; border: 1px solid #DDE3EA; border-radius: 14px; padding: 1.35rem; box-shadow: 0 6px 20px rgba(11, 27, 43, 0.04); }
+        .cr-msg-notice { background: #FAF7F0; border-right: 4px solid #B08D57; border-radius: 8px; padding: 0.75rem 0.95rem; font-size: 0.86rem; line-height: 1.75; color: #2B333B; margin-bottom: 1.15rem; }
+        .cr-msg-readonly { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1rem; }
+        .cr-msg-ro-item { background: #F7F9FB; border: 1px solid #E3E6EA; border-radius: 8px; padding: 0.55rem 0.8rem; }
+        .cr-msg-ro-item span { display: block; font-size: 0.74rem; color: #5B6570; font-weight: 700; }
+        .cr-msg-ro-item strong { font-size: 0.92rem; color: #0B1B2B; }
+        .cr-msg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+        .cr-msg-field { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 0.85rem; }
+        .cr-msg-field label { font-size: 0.84rem; font-weight: 800; color: #1F2933; }
+        .cr-msg-field input, .cr-msg-field select, .cr-msg-field textarea {
+          width: 100%; border: 1px solid #CBD2D9; border-radius: 8px; padding: 0.65rem 0.8rem;
+          font-family: inherit; font-size: 0.93rem; color: #102A43; background: #fff;
+        }
+        .cr-msg-field input:focus, .cr-msg-field select:focus, .cr-msg-field textarea:focus {
+          outline: 2px solid #B08D57; border-color: #B08D57;
+        }
+        .cr-msg-status-banner { margin-top: 1rem; padding: 0.9rem 1rem; border-radius: 10px; font-size: 0.88rem; line-height: 1.75; }
+        .cr-msg-status-banner.is-ok { background: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46; }
+        .cr-msg-status-banner.is-err { background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; }
+        .cr-sub-list { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.85rem; }
+        .cr-sub-card { background: #fff; border: 1px solid #E3E6EA; border-radius: 12px; padding: 1rem 1.1rem; }
+        .cr-sub-head { display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+        .cr-sub-ref { font-size: 0.78rem; font-weight: 800; color: #5B6570; }
+        .cr-sub-badge { display: inline-flex; padding: 0.2rem 0.65rem; border-radius: 999px; font-size: 0.76rem; font-weight: 800; }
+        .cr-sub-pending { background: #FEF3C7; color: #92400E; }
+        .cr-sub-replied { background: #D1FAE5; color: #065F46; }
+        .cr-sub-needs { background: #DBEAFE; color: #1E40AF; }
+        .cr-sub-body { margin: 0.35rem 0 0; font-size: 0.9rem; line-height: 1.75; color: #2B333B; white-space: pre-wrap; }
+        .cr-sub-reply { margin-top: 0.75rem; padding: 0.75rem 0.9rem; background: #F0FDF4; border-right: 3px solid #16A34A; border-radius: 8px; font-size: 0.88rem; line-height: 1.75; color: #14532D; }
+        .cr-sub-reply strong { display: block; margin-bottom: 0.2rem; }
+        @media (max-width: 700px) {
+          .cr-msg-readonly, .cr-msg-grid { grid-template-columns: 1fr; }
+        }
+
         /* الإجراءات */
         .cr-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.25rem; padding-top: 1.5rem; border-top: 1px solid #E3E6EA; }
         .cr-btn {
@@ -377,7 +412,7 @@ function Frame({ title, extra, children }) {
 
         /* الطباعة: ورقة نظيفة بترويسة المكتب دون أزرار */
         @media print {
-          .cr-bar, .cr-actions { display: none !important; }
+          .cr-bar, .cr-actions, .cr-messaging { display: none !important; }
           .cr-root { background: #fff; }
           .cr-content { max-width: none; padding: 0; }
           .cr-print-head {
@@ -405,6 +440,16 @@ export default function ClientInquiryResult() {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [expiresAt, setExpiresAt] = useState(0);
+  const [portalSession, setPortalSession] = useState(null);
+  const [submissions, setSubmissions] = useState([]);
+  const [msgCategory, setMsgCategory] = useState('استفسار عن ملف');
+  const [msgSubject, setMsgSubject] = useState('');
+  const [msgBody, setMsgBody] = useState('');
+  const [msgEmail, setMsgEmail] = useState('');
+  const [msgFile, setMsgFile] = useState(null);
+  const [msgSending, setMsgSending] = useState(false);
+  const [msgError, setMsgError] = useState('');
+  const [msgSuccess, setMsgSuccess] = useState(null);
 
   useEffect(() => {
     let raw = null;
@@ -440,6 +485,25 @@ export default function ClientInquiryResult() {
 
     setExpiresAt(issuedAt + MAX_AGE_MS);
     setData(parsed);
+
+    fetch('/api/portal-submissions')
+      .then((r) => r.json())
+      .then((resData) => {
+        if (resData?.ok) {
+          setPortalSession(resData.session || null);
+          setSubmissions(resData.submissions || []);
+        }
+      })
+      .catch(() => {});
+
+    try {
+      if (sessionStorage.getItem('portalIntent') === 'message') {
+        sessionStorage.removeItem('portalIntent');
+        window.setTimeout(() => {
+          document.getElementById('client-messaging')?.scrollIntoView({ behavior: 'smooth' });
+        }, 250);
+      }
+    } catch {}
   }, []);
 
   const handleExpire = useCallback(() => {
@@ -450,7 +514,66 @@ export default function ClientInquiryResult() {
 
   const endSession = (to) => {
     clearSession();
+    fetch('/api/client-inquiry', { method: 'DELETE' }).catch(() => {});
     router.push(to);
+  };
+
+  const handlePortalSubmit = async (e) => {
+    e.preventDefault();
+    setMsgError('');
+    setMsgSuccess(null);
+    setMsgSending(true);
+    try {
+      let attachmentPayload = null;
+      if (msgFile) {
+        if (msgFile.size > 3 * 1024 * 1024) {
+          setMsgError('حجم الملف المرفق يجب ألا يتجاوز 3 ميجابايت.');
+          setMsgSending(false);
+          return;
+        }
+        const dataBase64 = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ''));
+          reader.onerror = () => reject(new Error('read-failed'));
+          reader.readAsDataURL(msgFile);
+        });
+        attachmentPayload = {
+          name: msgFile.name,
+          type: msgFile.type || 'application/octet-stream',
+          dataBase64,
+        };
+      }
+
+      const resp = await fetch('/api/portal-submissions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          category: msgCategory,
+          subject: msgSubject,
+          message: msgBody,
+          clientEmail: msgEmail,
+          attachment: attachmentPayload,
+        }),
+      });
+      const resJson = await resp.json();
+      if (!resp.ok || !resJson.ok) {
+        setMsgError(resJson.error || 'تعذر إرسال الرسالة حاليًا.');
+        setMsgSending(false);
+        return;
+      }
+
+      setSubmissions((prev) => [resJson.submission, ...prev]);
+      setMsgSuccess(resJson.submission);
+      setMsgSubject('');
+      setMsgBody('');
+      setMsgFile(null);
+      const fileInput = document.getElementById('portal-file-input');
+      if (fileInput) fileInput.value = '';
+    } catch {
+      setMsgError('حدث خطأ في الاتصال. يرجى المحاولة مرة أخرى.');
+    } finally {
+      setMsgSending(false);
+    }
   };
 
   if (error) {
@@ -600,9 +723,7 @@ export default function ClientInquiryResult() {
     dateStyle: 'medium',
     timeStyle: 'short',
   });
-  const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    'السلام عليكم، لدي استفسار بخصوص ملفي.'
-  )}`;
+
 
   return (
     <Frame
@@ -653,6 +774,150 @@ export default function ClientInquiryResult() {
 
         <Timeline {...view.timeline} />
 
+        <section id="client-messaging" className="cr-messaging" aria-labelledby="cr-msg-title">
+          <h2 className="cr-section-title" id="cr-msg-title">مراسلة المكتب وإرسال المستندات</h2>
+          <div className="cr-msg-box">
+            <div className="cr-msg-notice">
+              تُراجع الرسائل والمستندات خلال <strong>يوم عمل واحد</strong>. هذه القناة غير مخصصة للمواعيد القضائية العاجلة؛ للحالات العاجلة اتصل هاتفيًا بالمكتب مباشرة.
+            </div>
+
+            <div className="cr-msg-readonly">
+              <div className="cr-msg-ro-item">
+                <span>كود الملف</span>
+                <strong dir="ltr">{portalSession?.fileCode || displayCode || '—'}</strong>
+              </div>
+              <div className="cr-msg-ro-item">
+                <span>رقم الهاتف المسجل</span>
+                <strong dir="ltr">{portalSession?.phone ? `+20${portalSession.phone}` : 'تم التحقق'}</strong>
+              </div>
+            </div>
+
+            <form onSubmit={handlePortalSubmit}>
+              <div className="cr-msg-grid">
+                <div className="cr-msg-field">
+                  <label htmlFor="portal-category">نوع الطلب</label>
+                  <select
+                    id="portal-category"
+                    value={msgCategory}
+                    onChange={(e) => setMsgCategory(e.target.value)}
+                  >
+                    <option value="استفسار عن ملف">استفسار عن ملف</option>
+                    <option value="إرسال مستند">إرسال مستند مطلوب</option>
+                    <option value="إخطار سداد">إخطار بسداد</option>
+                    <option value="أخرى">طلب آخر</option>
+                  </select>
+                </div>
+                <div className="cr-msg-field">
+                  <label htmlFor="portal-subject">الموضوع *</label>
+                  <input
+                    id="portal-subject"
+                    type="text"
+                    placeholder="مثال: استفسار عن موعد الجلسة القادمة أو إرسال صورة التوكيل"
+                    value={msgSubject}
+                    onChange={(e) => setMsgSubject(e.target.value)}
+                    required
+                    minLength={3}
+                  />
+                </div>
+              </div>
+
+              <div className="cr-msg-field">
+                <label htmlFor="portal-message">نص الرسالة *</label>
+                <textarea
+                  id="portal-message"
+                  rows={4}
+                  placeholder="اكتب رسالتك أو تفاصيل المستند المرفق..."
+                  value={msgBody}
+                  onChange={(e) => setMsgBody(e.target.value)}
+                  required
+                  minLength={5}
+                />
+              </div>
+
+              <div className="cr-msg-grid">
+                <div className="cr-msg-field">
+                  <label htmlFor="portal-email">البريد الإلكتروني (اختياري — لتنبيهك عند الرد)</label>
+                  <input
+                    id="portal-email"
+                    type="email"
+                    dir="ltr"
+                    placeholder="name@example.com"
+                    value={msgEmail}
+                    onChange={(e) => setMsgEmail(e.target.value)}
+                  />
+                </div>
+                <div className="cr-msg-field">
+                  <label htmlFor="portal-file-input">إرفاق ملف (اختياري — PDF أو صورة أو Word حتى 3 ميجابايت)</label>
+                  <input
+                    id="portal-file-input"
+                    type="file"
+                    accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx"
+                    onChange={(e) => setMsgFile(e.target.files?.[0] || null)}
+                  />
+                </div>
+              </div>
+
+              {msgError && <div className="cr-msg-status-banner is-err" role="alert">{msgError}</div>}
+
+              {msgSuccess && (
+                <div className="cr-msg-status-banner is-ok" role="status">
+                  <strong>تم استلام رسالتك بنجاح (رقم المتابعة: {msgSuccess.reference_code})</strong>
+                  <div>الحالة الآن: <strong>قيد المراجعة</strong> — سيتم الرد عليك خلال يوم عمل واحد، وسيظهر الرد هنا في بوابة العميل.</div>
+                </div>
+              )}
+
+              <button type="submit" className="cr-btn cr-btn-primary" style={{ width: '100%', marginTop: '0.5rem' }} disabled={msgSending}>
+                {msgSending ? 'جاري إرسال الرسالة...' : 'إرسال للمكتب'}
+              </button>
+            </form>
+          </div>
+
+          {submissions.length > 0 && (
+            <div className="cr-sub-list" aria-label="رسائلي وطلباتي السابقة">
+              <h3 className="cr-section-title" style={{ fontSize: '1.08rem', marginBottom: '0.25rem' }}>
+                رسائلي وطلباتي ({submissions.length})
+              </h3>
+              {submissions.map((item) => {
+                const st = item.status || 'pending';
+                const badgeClass =
+                  st === 'replied'
+                    ? 'cr-sub-replied'
+                    : st === 'needs_info'
+                      ? 'cr-sub-needs'
+                      : 'cr-sub-pending';
+                const badgeLabel =
+                  st === 'replied'
+                    ? 'تم الرد'
+                    : st === 'needs_info'
+                      ? 'مطلوب توضيح / مستند'
+                      : 'قيد المراجعة — الرد خلال يوم عمل';
+
+                return (
+                  <article key={item.id} className="cr-sub-card">
+                    <div className="cr-sub-head">
+                      <span className="cr-sub-ref" dir="ltr">#{item.reference_code} • {item.category}</span>
+                      <span className={`cr-sub-badge ${badgeClass}`}>{badgeLabel}</span>
+                    </div>
+                    <strong>{item.subject}</strong>
+                    <p className="cr-sub-body">{item.message}</p>
+                    {item.attachment_name && (
+                      <p style={{ margin: '0.45rem 0 0', fontSize: '0.8rem', color: '#5B6570' }}>
+                        مرفق: {item.attachment_name}
+                      </p>
+                    )}
+                    {item.office_reply && (
+                      <div className="cr-sub-reply">
+                        <strong>رد المكتب:</strong>
+                        <span>{item.office_reply}</span>
+                      </div>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
+          )}
+        </section>
+
         <div className="cr-actions">
           <button type="button" className="cr-btn cr-btn-outline" onClick={() => window.print()}>
             طباعة
@@ -666,8 +931,9 @@ export default function ClientInquiryResult() {
         </div>
 
         <p className="cr-note">
-          هذه البيانات هي آخر ما سجله المكتب وقت اطلاعك. للاستفسار عن أي تفصيل{' '}
-          <a href={waLink} target="_blank" rel="noopener noreferrer">تواصل مع المكتب عبر واتساب</a>.
+          هذه البيانات هي آخر ما سجله المكتب وقت اطلاعك. للاستفسار عن أي تفصيل يمكنك الإرسال من{' '}
+          <a href="#client-messaging">قسم مراسلة المكتب أعلاه</a>، وللحالات العاجلة اتصل هاتفيًا على{' '}
+          <a href="tel:+201101076000" dir="ltr">+20 110 107 6000</a>.
         </p>
       </main>
     </Frame>

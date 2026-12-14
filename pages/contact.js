@@ -220,7 +220,7 @@ export default function Contact() {
             <p className="sub">ابدأ من الوقائع والمستندات، وسنساعدك على تحديد المسار الأنسب — استشارة، مراجعة مستند، موعد أو تمثيل قانوني.</p>
             <div className="hero-actions">
               <a href="#service-form" className="action-btn primary">اطلب استشارة قانونية أولية</a>
-              <Link href="/client-inquiry" className="action-btn ghost"><Icon name="user" /> أنا عميل حالي — تابع ملفك</Link>
+              <Link href="/client-inquiry" className="action-btn ghost"><Icon name="user" /> أنا عميل حالي — بوابة العميل</Link>
             </div>
             <ul className="trust-row" aria-label="ما يميز طلب الاستشارة">
               <li><Icon name="check-circle" /> استشارة أولية دون رسوم</li>
@@ -404,7 +404,7 @@ export default function Contact() {
             </div>
             <div className="closing-actions">
               <a href="#service-form" className="action-btn primary">اطلب استشارة قانونية أولية</a>
-              <Link href="/client-inquiry" className="action-btn ghost"><Icon name="user" /> بوابة متابعة العملاء</Link>
+              <Link href="/client-inquiry" className="action-btn ghost"><Icon name="user" /> بوابة العميل</Link>
               <a href="tel:+201101076000" className="action-btn ghost"><Icon name="phone-alt" /> <span dir="ltr">+20 110 107 6000</span></a>
             </div>
           </div>

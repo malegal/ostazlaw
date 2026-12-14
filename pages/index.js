@@ -153,7 +153,7 @@ export default function Home({ articles, news, googleReviews }) {
               </div>
               <div className="welcome-track-link-wrap">
                 <Link href="/client-inquiry" className="welcome-track-link">
-                  لديك ملف عندنا؟ تابعه من هنا <Icon name="arrow-left" />
+                  لديك ملف عندنا؟ ادخل إلى بوابة العميل <Icon name="arrow-left" />
                 </Link>
               </div>
             </div>
@@ -515,7 +515,7 @@ export default function Home({ articles, news, googleReviews }) {
               <Icon name="phone-alt" /> اتصال هاتفي بالمكتب
             </a>
           </div>
-          <Link href="/client-inquiry" className="cta-secondary-link">لديك ملف عندنا؟ متابعة ملفك</Link>
+          <Link href="/client-inquiry" className="cta-secondary-link">لديك ملف عندنا؟ بوابة العميل</Link>
         </div>
       </section>
 
