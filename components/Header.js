@@ -72,7 +72,7 @@ export default function Header() {
           <Link href="/contact" className={isActive('/contact') ? 'active' : ''}>تواصل معنا</Link>
         </nav>
         <div className="header-actions">
-          <Link href="/contact?tab=consult#service-form" className="header-consult-link">استشارة مجانية</Link>
+          <Link href="/contact?tab=consult#service-form" className="header-consult-link">استشارة أولية</Link>
           <Link href="/client-inquiry" className="header-track-link"><Icon name="user" /> تابع ملفك</Link>
           <a href="tel:+201101076000" className="header-phone" aria-label="اتصال هاتفي" title="اتصال هاتفي">
             <Icon name="phone" />
@@ -86,7 +86,7 @@ export default function Header() {
       </header>
 
       <nav className="mobile-action-bar" aria-label="إجراءات سريعة">
-        <Link href="/contact?tab=consult#service-form" className="mobile-action-primary">استشارة مجانية</Link>
+        <Link href="/contact?tab=consult#service-form" className="mobile-action-primary">استشارة أولية</Link>
         <Link href="/client-inquiry" className="mobile-action-secondary"><Icon name="user" /> تابع ملفك</Link>
       </nav>
 
@@ -101,7 +101,7 @@ export default function Header() {
           <Link href="/articles" className={isActive('/articles') ? 'active' : ''} onClick={closeMenu}>المقالات والرأي القانوني</Link>
           <Link href="/faq" className={isActive('/faq') ? 'active' : ''} onClick={closeMenu}>الأسئلة الشائعة</Link>
           <Link href="/contact" className={isActive('/contact') ? 'active' : ''} onClick={closeMenu}>تواصل معنا</Link>
-          <Link href="/contact?tab=consult#service-form" className="mobile-consult-link" onClick={closeMenu}>ابدأ استشارتك المجانية</Link>
+          <Link href="/contact?tab=consult#service-form" className="mobile-consult-link" onClick={closeMenu}>اطلب استشارة أولية</Link>
           <Link href="/client-inquiry" className="mobile-track-link" onClick={closeMenu}><Icon name="folder-open" /> تابع ملفك</Link>
         </nav>
       </div>

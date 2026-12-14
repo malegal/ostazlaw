@@ -11,7 +11,7 @@ import {
 } from '../lib/specialties-data';
 
 export default function Specialties() {
-  const [openIds, setOpenIds] = useState(['criminal', 'family']);
+  const [openIds, setOpenIds] = useState([]);
 
   const toggleAccordion = (id) => {
     setOpenIds((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
@@ -221,7 +221,7 @@ export default function Specialties() {
           <p>اشرح لنا ما حدث بكلماتك العادية وسنوجّهك إلى الإجراء السليم.</p>
           <div className="cta-buttons" style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap', marginTop: '1.5rem' }}>
             <Link href="/contact?tab=consult#service-form" className="btn-gold">
-              اطلب استشارة مجانية
+              اطلب استشارة قانونية أولية
             </Link>
             <Link href="/about" className="btn-outline-gold">
               تعرّف على المكتب والمحامي بالنقض

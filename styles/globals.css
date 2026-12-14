@@ -1831,43 +1831,166 @@ button {
 }
 
 /* ==========================================================
-   FLOATING BUTTONS – الأزرار العائمة (واتساب، +، الخيارات)
+   FLOATING BUTTONS – زر راسلنا العائم ونافذة توجيه التواصل
    ========================================================== */
-.float-whatsapp {
+.float-contact-btn {
     position: fixed;
     bottom: 2rem;
     left: 2rem;
     z-index: 9999;
-    width: 48px;
     height: 48px;
-    border-radius: 50%;
+    padding: 0 1.15rem;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    box-shadow: 0 10px 28px rgba(8, 20, 38, 0.28);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 0.35s ease, transform 0.35s var(--ease-out), visibility 0.35s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    border: 1px solid rgba(176, 141, 87, 0.55);
+    background: linear-gradient(135deg, #0b111b 0%, #102a43 100%);
+    color: #fff;
+    font-family: var(--font-body-ar);
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+.float-contact-btn.is-visible { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
+.float-contact-btn .icon-svg { font-size: 1.1rem; color: var(--matte-gold); }
+.float-contact-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 34px rgba(8, 20, 38, 0.36);
+    border-color: var(--matte-gold);
+}
+.float-contact-btn:focus-visible { outline: 2px solid var(--matte-gold); outline-offset: 3px; }
+
+.contact-router-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10050;
+    background: rgba(8, 20, 38, 0.62);
+    backdrop-filter: blur(4px);
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.25);
-    opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(8px); transition: opacity 0.35s ease, transform 0.35s var(--ease-out), visibility 0.35s ease;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    background: var(--whatsapp-green);
-    text-decoration: none;
-    color: #fff;
+    padding: 1.25rem;
+    direction: rtl;
 }
-.float-whatsapp.is-visible { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
-.float-whatsapp .icon-svg {
-    font-size: 2rem;
-    color: #fff;
-    transition: transform 0.4s ease;
+.contact-router-dialog {
+    width: 100%;
+    max-width: 500px;
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid rgba(176, 141, 87, 0.35);
+    box-shadow: 0 24px 60px rgba(8, 20, 38, 0.28);
+    padding: 1.5rem;
+    color: var(--deep-navy);
 }
-/* مقاس متوازن لمسار واتساب الرسمي داخل الدائرة الخضراء، دون تعديل تأثير hover للزر. */
-.float-whatsapp .whatsapp-official-icon {
-    width: 30px;
-    height: 30px;
+.contact-router-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+.contact-router-kicker {
     display: block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--matte-gold);
+    margin-bottom: 0.2rem;
 }
-.float-whatsapp:hover {
-    transform: translateY(-4px) scale(1.05);
-    box-shadow: 0 8px 40px rgba(37, 211, 102, 0.35);
-    background: #1ebe5c;
+.contact-router-head h2 {
+    margin: 0;
+    font-family: var(--serif-font);
+    font-size: 1.45rem;
+    color: var(--deep-navy);
 }
+.contact-router-close {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(16, 42, 67, 0.14);
+    background: #f8f7f4;
+    color: var(--deep-navy);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+.contact-router-close:hover { background: rgba(176, 141, 87, 0.16); border-color: var(--matte-gold); }
+.contact-router-close:focus-visible { outline: 2px solid var(--matte-gold); outline-offset: 2px; }
+.contact-router-sub {
+    margin: 0 0 1.1rem;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+}
+.contact-router-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+.contact-router-card {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1rem;
+    border-radius: 14px;
+    border: 1px solid rgba(16, 42, 67, 0.14);
+    background: #faf9f6;
+    text-decoration: none;
+    color: var(--deep-navy);
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.contact-router-card.is-primary {
+    background: linear-gradient(135deg, rgba(11, 17, 27, 0.97) 0%, rgba(16, 42, 67, 0.97) 100%);
+    color: #fff;
+    border-color: rgba(176, 141, 87, 0.55);
+}
+.contact-router-card:hover {
+    border-color: var(--matte-gold);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(8, 20, 38, 0.1);
+}
+.contact-router-card:focus-visible { outline: 2px solid var(--matte-gold); outline-offset: 2px; }
+.contact-router-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(176, 141, 87, 0.18);
+    color: var(--matte-gold);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+.contact-router-copy { flex: 1; min-width: 0; }
+.contact-router-copy strong { display: block; font-size: 0.96rem; font-weight: 800; margin-bottom: 0.2rem; }
+.contact-router-copy span { display: block; font-size: 0.8rem; line-height: 1.55; opacity: 0.84; }
+.contact-router-arrow { color: var(--matte-gold); flex-shrink: 0; }
+.contact-router-foot {
+    margin-top: 1rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid rgba(16, 42, 67, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+.contact-router-foot a {
+    color: var(--deep-navy);
+    font-weight: 800;
+    text-decoration: none;
+}
+.contact-router-foot a:hover { color: var(--matte-gold); }
 
 /* ==========================================================
    FOOTER – تذييل الصفحة
@@ -2629,7 +2752,9 @@ button {
 }
 
 @media (max-width: 767px) {
-    .float-whatsapp { left: 1rem; bottom: calc(56px + env(safe-area-inset-bottom) + 12px); }
+    .float-contact-btn { left: 1rem; bottom: calc(56px + env(safe-area-inset-bottom) + 12px); height: 44px; padding: 0 0.95rem; font-size: 0.84rem; }
+    .contact-router-backdrop { align-items: flex-end; padding: 0; }
+    .contact-router-dialog { border-radius: 20px 20px 0 0; padding: 1.25rem 1.1rem calc(1.25rem + env(safe-area-inset-bottom)); max-width: none; }
 }
 
 

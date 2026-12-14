@@ -1,26 +1,139 @@
 import Icon from './Icon';
-import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { useEffect, useRef, useState } from 'react';
 
 export default function FloatingButtons() {
   const [visible, setVisible] = useState(false);
+  const [open, setOpen] = useState(false);
+  const triggerRef = useRef(null);
+  const closeBtnRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => {
       const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      setVisible(scrollable > 0 && window.scrollY / scrollable >= 0.3);
+      setVisible(scrollable > 0 && (window.scrollY / scrollable >= 0.2 || window.scrollY > 240));
     };
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!open) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const focusTimer = window.setTimeout(() => {
+      closeBtnRef.current?.focus();
+    }, 20);
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.clearTimeout(focusTimer);
+      document.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [open]);
+
+  const closeModal = () => {
+    setOpen(false);
+    triggerRef.current?.focus();
+  };
+
   return (
     <>
-      {/* يظهر واتساب بعد قراءة جزء من الصفحة حتى لا ينافس دعوة الاستشارة في البداية. */}
-      <a href="https://wa.me/201101076000" target="_blank" rel="noopener noreferrer" className={`float-whatsapp ${visible ? 'is-visible' : ''}`} aria-label="تواصل عبر واتساب">
-        {/* الأيقونة تستخدم مسار واتساب الرسمي، والفئة المخصصة تضبط حجمه داخل الزر العائم فقط. */}
-        <Icon name="whatsapp" className="whatsapp-official-icon" />
-      </a>
+      <button
+        ref={triggerRef}
+        type="button"
+        onClick={() => setOpen(true)}
+        className={`float-contact-btn ${visible ? 'is-visible' : ''}`}
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        aria-controls="contact-router-dialog"
+        aria-label="راسلنا — اختر مسار التواصل المناسب"
+      >
+        <Icon name="comment-dots" />
+        <span>راسلنا</span>
+      </button>
+
+      {open && (
+        <div
+          className="contact-router-backdrop"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) closeModal();
+          }}
+        >
+          <div
+            id="contact-router-dialog"
+            className="contact-router-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="contact-router-title"
+          >
+            <div className="contact-router-head">
+              <div>
+                <span className="contact-router-kicker">مكتب جاد الرب للمحاماة</span>
+                <h2 id="contact-router-title">كيف نساعدك اليوم؟</h2>
+              </div>
+              <button
+                ref={closeBtnRef}
+                type="button"
+                className="contact-router-close"
+                onClick={closeModal}
+                aria-label="إغلاق نافذة التواصل"
+              >
+                <Icon name="times" />
+              </button>
+            </div>
+
+            <p className="contact-router-sub">
+              اختر المسار المناسب لطلبك لنوجّهك مباشرة دون انتظار:
+            </p>
+
+            <div className="contact-router-options">
+              <Link
+                href="/contact?tab=consult#service-form"
+                className="contact-router-card is-primary"
+                onClick={() => setOpen(false)}
+              >
+                <div className="contact-router-icon">
+                  <Icon name="file-signature" />
+                </div>
+                <div className="contact-router-copy">
+                  <strong>أنا زائر جديد</strong>
+                  <span>اطلب استشارة قانونية أولية أو أرسل تفاصيل مسألتك الجديدة ومستنداتك المبدئية.</span>
+                </div>
+                <Icon name="arrow-left" className="contact-router-arrow" />
+              </Link>
+
+              <Link
+                href="/client-inquiry"
+                className="contact-router-card"
+                onClick={() => setOpen(false)}
+              >
+                <div className="contact-router-icon">
+                  <Icon name="folder-open" />
+                </div>
+                <div className="contact-router-copy">
+                  <strong>أنا عميل حالي</strong>
+                  <span>ادخل برقم الهاتف وكود الملف لمتابعة قضيتك أو خدمتك المهنية والاطلاع على الجلسات والمستندات المتاحة.</span>
+                </div>
+                <Icon name="arrow-left" className="contact-router-arrow" />
+              </Link>
+            </div>
+
+            <div className="contact-router-foot">
+              <span>للحالات العاجلة فقط:</span>
+              <a href="tel:+201101076000" dir="ltr">+20 110 107 6000</a>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }

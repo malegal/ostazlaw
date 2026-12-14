@@ -223,7 +223,7 @@ export default function ClientInquiry() {
             </ul>
           </div>
 
-          <p className="cp-trust">محامون بالنقض والدستورية العليا</p>
+          <p className="cp-trust">محامٍ بالنقض والدستورية والإدارية العليا</p>
         </section>
 
         <section className="cp-panel" aria-label="بيانات الدخول">

@@ -147,14 +147,9 @@ export default function Home({ articles, news, googleReviews }) {
                 <Link href="/contact?tab=consult#service-form" className="btn-gold">
                   احكِ لنا ما حدث — استشارة قانونية أولية
                 </Link>
-                <a
-                  href="https://wa.me/201101076000"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-outline-gold"
-                >
-                  <Icon name="whatsapp" /> تحدث معنا عبر واتساب
-                </a>
+                <Link href="/specialties" className="btn-outline-gold">
+                  استكشف التخصصات القانونية
+                </Link>
               </div>
               <div className="welcome-track-link-wrap">
                 <Link href="/client-inquiry" className="welcome-track-link">
@@ -321,8 +316,8 @@ export default function Home({ articles, news, googleReviews }) {
           <div className="case-examples-grid">
             <article className="case-example-card reveal">
               <span className="case-example-tag">منازعات عقارية ونقض</span>
-              <h3>استرداد عقار بمساحة 1200 م² في قلب أسوان</h3>
-              <p><strong>الموقف:</strong> عقار مؤجّر لإحدى الشركات منذ سبعينيات القرن العشرين بقيمة سوقية بلغت 7 ملايين جنيه، وأراد الورثة إنهاء الإيجار واسترداده.</p>
+              <h3>استرداد عقار مؤجّر في موقع حيوي بأسوان</h3>
+              <p><strong>الموقف:</strong> عقار تجاري مؤجّر لإحدى الشركات منذ سبعينيات القرن العشرين بقيمة سوقية كبيرة، وأراد الورثة إنهاء العلاقة الإيجارية واسترداد الحيازة.</p>
               <p><strong>ما فعلناه:</strong> تولينا النزاع عبر كافة درجات التقاضي حتى تأيّد الحكم لصالح موكلينا أمام محكمة النقض.</p>
             </article>
 
@@ -516,8 +511,8 @@ export default function Home({ articles, news, googleReviews }) {
           <p>احكِ لنا ما حدث، ولن نطلب منك التزاماً. فكلما فهمت موقفك مبكراً، كانت خياراتك أوسع.</p>
           <div className="cta-actions">
             <Link href="/contact?tab=consult#service-form" className="btn-gold">ابدأ استشارتك القانونية الأولية</Link>
-            <a href="https://wa.me/201101076000" target="_blank" rel="noopener noreferrer" className="btn-outline-gold">
-              تحدث معنا عبر واتساب
+            <a href="tel:+201101076000" className="btn-outline-gold">
+              <Icon name="phone-alt" /> اتصال هاتفي بالمكتب
             </a>
           </div>
           <Link href="/client-inquiry" className="cta-secondary-link">لديك ملف عندنا؟ متابعة ملفك</Link>

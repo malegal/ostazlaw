@@ -6,13 +6,12 @@ import Icon from '../components/Icon';
 import { SITE_URL, ORGANIZATION_SCHEMA, FOUNDER_SCHEMA, WEBSITE_SCHEMA } from '../lib/seo';
 
 const SITE = SITE_URL;
-const WHATSAPP_URL = 'https://wa.me/201101076000';
 
 // أسئلة شائعة: تظهر في الصفحة وتُبنى منها بيانات FAQPage تلقائيًا حتى يبقى النصان متطابقين
 const faqs = [
   {
-    q: 'هل الاستشارة مجانية؟',
-    a: 'نعم، إرسال طلب الاستشارة عبر هذه الصفحة لا يتطلب دفع أي مبلغ. يراجع المكتب طلبك أولًا، ثم يتواصل معك ويحدد الخطوة التالية.',
+    q: 'هل الاستشارة القانونية الأولية مجانية؟',
+    a: 'تُقدَّم الاستشارة القانونية الأولية (استلام الطلب ومراجعة الوقائع المبدئية وتحديد المسار المناسب) دون رسوم. أما الدراسة التفصيلية للمستندات أو إعداد المذكرات واللوائح والتمثيل القضائي فتُحدد أتعابها بوضوح قبل البدء.',
   },
   {
     q: 'هل إرسال الطلب يعني قبول القضية؟',
@@ -28,7 +27,7 @@ const faqs = [
   },
   {
     q: 'هل يلزمني إرفاق مستندات؟',
-    a: 'لا. يمكنك إرسال الطلب دون أي مستند. ويفيد إرسال ما يتوفر لديك من عقود أو إنذارات أو محاضر أو أحكام، ويمكنك إرساله مع الرسالة أو لاحقًا عبر واتساب المكتب أو البريد.',
+    a: 'لا. يمكنك إرسال الطلب دون أي مستند. ويفيد إرسال ما يتوفر لديك من عقود أو إنذارات أو محاضر أو أحكام، ويمكنك إرساله مع الرسالة أو لاحقًا عبر البريد الإلكتروني الرسمي أو بوابة متابعة الملف للعملاء.',
   },
   {
     q: 'هل بياناتي سرية؟',
@@ -173,7 +172,7 @@ export default function Contact() {
       const result = await response.json();
 
       if (!response.ok || !result.ok) {
-        setSubmitError(result.error || 'تعذر إرسال الطلب حاليًا. يمكنك التواصل مباشرة عبر واتساب.');
+        setSubmitError(result.error || 'تعذر إرسال الطلب حاليًا. يمكنك المحاولة مرة أخرى أو الاتصال هاتفيًا بالمكتب.');
         setSubmitting(false);
         return;
       }
@@ -185,7 +184,7 @@ export default function Contact() {
       form.reset();
       setSelectedFileName('');
     } catch (err) {
-      setSubmitError('حدث خطأ في الاتصال. يرجى المحاولة مرة أخرى أو التواصل عبر واتساب.');
+      setSubmitError('حدث خطأ في الاتصال. يرجى المحاولة مرة أخرى أو الاتصال هاتفيًا بالمكتب.');
     } finally {
       setSubmitting(false);
     }
@@ -220,11 +219,11 @@ export default function Contact() {
             <h1>افهم موقفك القانوني <span className="gold-text">قبل خطوتك التالية</span></h1>
             <p className="sub">ابدأ من الوقائع والمستندات، وسنساعدك على تحديد المسار الأنسب — استشارة، مراجعة مستند، موعد أو تمثيل قانوني.</p>
             <div className="hero-actions">
-              <a href="#service-form" className="action-btn primary">اطلب استشارة مجانية</a>
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="action-btn ghost"><Icon name="whatsapp" /> واتساب المكتب</a>
+              <a href="#service-form" className="action-btn primary">اطلب استشارة قانونية أولية</a>
+              <Link href="/client-inquiry" className="action-btn ghost"><Icon name="user" /> أنا عميل حالي — تابع ملفك</Link>
             </div>
             <ul className="trust-row" aria-label="ما يميز طلب الاستشارة">
-              <li><Icon name="check-circle" /> الاستشارة مجانية</li>
+              <li><Icon name="check-circle" /> استشارة أولية دون رسوم</li>
               <li><Icon name="check-circle" /> سرية بياناتك محفوظة</li>
               <li><Icon name="check-circle" /> نراجع طلبك ثم نتواصل معك</li>
               <li><Icon name="check-circle" /> نخدم مختلف محافظات مصر</li>
@@ -248,14 +247,14 @@ export default function Contact() {
               <div className="process-step"><span>02</span><div><strong>نقرأ الصورة الأولية</strong><small>نراجع البيانات ونحدد ما يلزم لفهم الموقف.</small></div></div>
               <div className="process-step"><span>03</span><div><strong>نوضح المسار المناسب</strong><small>استشارة أو موعد أو مراجعة مستندات أو تمثيل قانوني.</small></div></div>
             </div>
-            <div className="process-outcome"><Icon name="check-circle" /><p><strong>ماذا يحدث بعد الإرسال؟</strong> سنفحص طلبك ونرد عليك بالوسيلة التي اخترتها، ونوضح لك الخطوة المناسبة. إرسال الطلب مجاني ولا يلزمك بشيء.</p></div>
+            <div className="process-outcome"><Icon name="check-circle" /><p><strong>ماذا يحدث بعد الإرسال؟</strong> سنفحص طلبك ونرد عليك بالوسيلة التي اخترتها، ونوضح لك الخطوة المناسبة. إرسال الطلب الأولي لا يتطلب دفع أي مبلغ ولا يلزمك بشيء.</p></div>
           </div>
 
           {/* ٣) النموذج */}
           <div className="form-head reveal">
             <span className="form-kicker">أرسل طلبك</span>
             <h2>احكِ لنا المشكلة</h2>
-            <div className="free-consultation-line"><Icon name="check-circle" /><strong>الاستشارة مجانية</strong><span>إرسال الطلب لا يتطلب دفع أي مبلغ.</span></div>
+            <div className="free-consultation-line"><Icon name="check-circle" /><strong>استشارة قانونية أولية</strong><span>إرسال الطلب ومراجعته المبدئية دون رسوم (لا يشمل دراسة الملفات الكاملة أو صياغة المذكرات).</span></div>
           </div>
 
           <div id="service-form" className="contact-form-shell consultation-primary reveal" style={{ scrollMarginTop: '96px' }}>
@@ -334,16 +333,9 @@ export default function Contact() {
                   <div>
                     <Icon name="exclamation-triangle" /> <span>{submitError}</span>
                   </div>
-                  {lastPayloadText && (
-                    <a
-                      href={`${WHATSAPP_URL}?text=${encodeURIComponent(lastPayloadText)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="error-wa-fallback"
-                    >
-                      <Icon name="whatsapp" /> إرسال نفس البيانات عبر واتساب فورًا
-                    </a>
-                  )}
+                  <a href="tel:+201101076000" className="error-wa-fallback">
+                    <Icon name="phone-alt" /> اتصال هاتفي بالمكتب
+                  </a>
                 </div>
               )}
 
@@ -358,7 +350,7 @@ export default function Contact() {
                   <strong>تم استلام طلب الاستشارة بنجاح {referenceCode ? `(رقم المرجع: ${referenceCode})` : ''}</strong>
                   <p>{uploadWarning || `تم حفظ بياناتك${referenceCode ? '' : ''} بأمان داخل منظومة المكتب. سيراجع الأستاذ محمود جاد الرب الطلب ويتواصل معك عبر ${sentChannel === 'whatsapp' ? 'واتساب' : 'الوسيلة المختارة'}.`}</p>
                   <div className="quick-contact-actions">
-                    <a href={`${WHATSAPP_URL}?text=${encodeURIComponent(lastPayloadText)}`} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /> متابعة فورية عبر واتساب</a>
+                    <Link href="/specialties"><Icon name="balance-scale" /> استكشف التخصصات القانونية</Link>
                     <a href="tel:+201101076000"><Icon name="phone-alt" /> اتصال سريع بالمكتب</a>
                   </div>
                 </div>
@@ -392,7 +384,7 @@ export default function Contact() {
             <div className="grid lg:grid-cols-12 gap-8">
               <div className="lg:col-span-5 space-y-3">
                 <div className="contact-card reveal"><div className="icon-wrap"><Icon name="map-marker-alt" /></div><div className="info"><h4>المقر الرئيسي – أسوان</h4><p>شارع كسر الحجر (شارع الدكتور محمد ياسين عليان)، المتفرع من شارع كورنيش النيل، أمام مجمع المحاكم، أسوان</p></div></div>
-                <a className="contact-card reveal contact-card-link" href="tel:+201101076000"><div className="icon-wrap"><Icon name="phone-alt" /></div><div className="info"><h4>الهاتف والواتساب</h4><p dir="ltr">+20 110 107 6000</p></div></a>
+                <a className="contact-card reveal contact-card-link" href="tel:+201101076000"><div className="icon-wrap"><Icon name="phone-alt" /></div><div className="info"><h4>الهاتف</h4><p dir="ltr">+20 110 107 6000</p></div></a>
                 <a className="contact-card reveal contact-card-link" href="#contact-email" onClick={openProtectedEmail}><div className="icon-wrap"><Icon name="envelope" /></div><div className="info"><h4>البريد الإلكتروني الرسمي</h4><p>اضغط هنا لمراسلتنا عبر البريد</p></div></a>
                 <div className="contact-card reveal"><div className="icon-wrap"><Icon name="clock" /></div><div className="info"><h4>ساعات العمل</h4><p>السبت - الأربعاء: ١١:٠٠ ص - ٩:٠٠ م</p><p>الخميس: ١١:٠٠ ص - ٥:٠٠ م</p><p className="contact-note">الجمعة: مغلق</p></div></div>
               </div>
@@ -411,8 +403,8 @@ export default function Contact() {
               <p>أرسل ملخصًا واضحًا للمشكلة. سيراجع المكتب طلبك ويحدد الخطوة التالية، وتعرّف على المكتب إن أردت قبل أن تكتب لنا: <Link href="/about">عن المكتب</Link>.</p>
             </div>
             <div className="closing-actions">
-              <a href="#service-form" className="action-btn primary">اطلب استشارة مجانية</a>
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="action-btn ghost"><Icon name="whatsapp" /> واتساب</a>
+              <a href="#service-form" className="action-btn primary">اطلب استشارة قانونية أولية</a>
+              <Link href="/client-inquiry" className="action-btn ghost"><Icon name="user" /> بوابة متابعة العملاء</Link>
               <a href="tel:+201101076000" className="action-btn ghost"><Icon name="phone-alt" /> <span dir="ltr">+20 110 107 6000</span></a>
             </div>
           </div>
