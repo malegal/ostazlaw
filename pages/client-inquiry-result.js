@@ -520,27 +520,50 @@ export default function ClientInquiryResult() {
 
   const handlePortalSubmit = async (e) => {
     e.preventDefault();
+    if (msgSending) return;
     setMsgError('');
     setMsgSuccess(null);
     setMsgSending(true);
     try {
-      let attachmentPayload = null;
+      const idempotencyKey =
+        typeof crypto !== 'undefined' && crypto.randomUUID
+          ? crypto.randomUUID()
+          : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+
+      let uploadedAttachment = null;
       if (msgFile) {
-        if (msgFile.size > 3 * 1024 * 1024) {
-          setMsgError('حجم الملف المرفق يجب ألا يتجاوز 3 ميجابايت.');
+        if (msgFile.size > 5 * 1024 * 1024) {
+          setMsgError('حجم الملف المرفق يجب ألا يتجاوز 5 ميجابايت.');
           setMsgSending(false);
           return;
         }
-        const dataBase64 = await new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = () => resolve(String(reader.result || ''));
-          reader.onerror = () => reject(new Error('read-failed'));
-          reader.readAsDataURL(msgFile);
+        const urlResp = await fetch('/api/portal-upload-url', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fileName: msgFile.name, fileSize: msgFile.size }),
         });
-        attachmentPayload = {
+        const urlJson = await urlResp.json();
+        if (!urlResp.ok || !urlJson.ok || !urlJson.signedUrl) {
+          setMsgError(urlJson.error || 'تعذر تجهيز الرفع الآمن للملف.');
+          setMsgSending(false);
+          return;
+        }
+        const putResp = await fetch(urlJson.signedUrl, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': msgFile.type || 'application/octet-stream',
+            'x-upsert': 'false',
+          },
+          body: msgFile,
+        });
+        if (!putResp.ok) {
+          setMsgError('تعذر رفع الملف المرفق. يرجى التأكد من نوع الملف (PDF أو صورة) والمحاولة مرة أخرى.');
+          setMsgSending(false);
+          return;
+        }
+        uploadedAttachment = {
+          path: urlJson.path,
           name: msgFile.name,
-          type: msgFile.type || 'application/octet-stream',
-          dataBase64,
         };
       }
 
@@ -552,7 +575,8 @@ export default function ClientInquiryResult() {
           subject: msgSubject,
           message: msgBody,
           clientEmail: msgEmail,
-          attachment: attachmentPayload,
+          idempotencyKey,
+          uploadedAttachment,
         }),
       });
       const resJson = await resp.json();
@@ -562,7 +586,10 @@ export default function ClientInquiryResult() {
         return;
       }
 
-      setSubmissions((prev) => [resJson.submission, ...prev]);
+      setSubmissions((prev) => {
+        if (prev.some((s) => s.id === resJson.submission.id)) return prev;
+        return [resJson.submission, ...prev];
+      });
       setMsgSuccess(resJson.submission);
       setMsgSubject('');
       setMsgBody('');
@@ -847,11 +874,11 @@ export default function ClientInquiryResult() {
                   />
                 </div>
                 <div className="cr-msg-field">
-                  <label htmlFor="portal-file-input">إرفاق ملف (اختياري — PDF أو صورة أو Word حتى 3 ميجابايت)</label>
+                  <label htmlFor="portal-file-input">إرفاق ملف (اختياري — PDF أو صورة حتى 5 ميجابايت)</label>
                   <input
                     id="portal-file-input"
                     type="file"
-                    accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx"
+                    accept=".pdf,.jpg,.jpeg,.png,.webp"
                     onChange={(e) => setMsgFile(e.target.files?.[0] || null)}
                   />
                 </div>

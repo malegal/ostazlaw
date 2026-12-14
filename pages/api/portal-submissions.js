@@ -2,66 +2,40 @@ import crypto from 'crypto';
 import { createClient } from '@supabase/supabase-js';
 import { getPortalSession, createReplyToken } from '../../lib/portal-session';
 
-export const config = {
-  api: {
-    bodyParser: {
-      sizeLimit: '4mb',
-    },
-  },
-};
-
-const ALLOWED_EXTENSIONS = ['.pdf', '.jpg', '.jpeg', '.png', '.webp', '.doc', '.docx'];
 const ALLOWED_CATEGORIES = ['استفسار عن ملف', 'إرسال مستند', 'إخطار سداد', 'أخرى'];
-const MAX_FILE_BYTES = 3 * 1024 * 1024;
+const MAX_FILE_BYTES = 5 * 1024 * 1024;
 const MAX_SUBMISSIONS_PER_HOUR = 6;
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://jadelrablaw.vercel.app';
 
-function hasValidMagicBytes(buffer, fileName) {
-  if (!Buffer.isBuffer(buffer) || buffer.length < 4) return false;
-  const lower = String(fileName || '').toLowerCase();
-  if (lower.endsWith('.pdf')) {
-    return buffer.subarray(0, 5).toString('ascii') === '%PDF-';
+function detectMimeFromMagicBytes(buffer) {
+  if (!Buffer.isBuffer(buffer) || buffer.length < 4) return null;
+  if (buffer.length >= 5 && buffer.subarray(0, 5).toString('ascii') === '%PDF-') {
+    return 'application/pdf';
   }
-  if (lower.endsWith('.jpg') || lower.endsWith('.jpeg')) {
-    return buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff;
+  if (buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff) {
+    return 'image/jpeg';
   }
-  if (lower.endsWith('.png')) {
-    return (
-      buffer.length >= 8 &&
-      buffer[0] === 0x89 &&
-      buffer[1] === 0x50 &&
-      buffer[2] === 0x4e &&
-      buffer[3] === 0x47 &&
-      buffer[4] === 0x0d &&
-      buffer[5] === 0x0a &&
-      buffer[6] === 0x1a &&
-      buffer[7] === 0x0a
-    );
+  if (
+    buffer.length >= 8 &&
+    buffer[0] === 0x89 &&
+    buffer[1] === 0x50 &&
+    buffer[2] === 0x4e &&
+    buffer[3] === 0x47 &&
+    buffer[4] === 0x0d &&
+    buffer[5] === 0x0a &&
+    buffer[6] === 0x1a &&
+    buffer[7] === 0x0a
+  ) {
+    return 'image/png';
   }
-  if (lower.endsWith('.webp')) {
-    return (
-      buffer.length >= 12 &&
-      buffer.subarray(0, 4).toString('ascii') === 'RIFF' &&
-      buffer.subarray(8, 12).toString('ascii') === 'WEBP'
-    );
+  if (
+    buffer.length >= 12 &&
+    buffer.subarray(0, 4).toString('ascii') === 'RIFF' &&
+    buffer.subarray(8, 12).toString('ascii') === 'WEBP'
+  ) {
+    return 'image/webp';
   }
-  if (lower.endsWith('.doc')) {
-    return (
-      buffer.length >= 8 &&
-      buffer[0] === 0xd0 &&
-      buffer[1] === 0xcf &&
-      buffer[2] === 0x11 &&
-      buffer[3] === 0xe0 &&
-      buffer[4] === 0xa1 &&
-      buffer[5] === 0xb1 &&
-      buffer[6] === 0x1a &&
-      buffer[7] === 0xe1
-    );
-  }
-  if (lower.endsWith('.docx')) {
-    return buffer[0] === 0x50 && buffer[1] === 0x4b && buffer[2] === 0x03 && buffer[3] === 0x04;
-  }
-  return false;
+  return null;
 }
 
 function sanitizeFileName(name) {
@@ -131,11 +105,12 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { category, subject, message, clientEmail, attachment } = req.body || {};
+    const { category, subject, message, clientEmail, idempotencyKey, uploadedAttachment } = req.body || {};
     const cleanCategory = ALLOWED_CATEGORIES.includes(category) ? category : 'استفسار عن ملف';
     const cleanSubject = String(subject || '').trim().slice(0, 140);
     const cleanMessage = String(message || '').trim().slice(0, 4000);
     const cleanEmail = String(clientEmail || '').trim().slice(0, 120);
+    const cleanIdempotencyKey = String(idempotencyKey || '').trim().slice(0, 80) || null;
 
     if (cleanSubject.length < 3) {
       return res.status(400).json({ ok: false, error: 'يرجى كتابة موضوع واضح للرسالة.' });
@@ -145,6 +120,20 @@ export default async function handler(req, res) {
     }
     if (cleanEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
       return res.status(400).json({ ok: false, error: 'صيغة البريد الإلكتروني غير صحيحة.' });
+    }
+
+    // منع التكرار عبر idempotency_key قبل أي عملية أخرى
+    if (cleanIdempotencyKey) {
+      const { data: existing } = await supabase
+        .from('portal_submissions')
+        .select('id, reference_code, category, subject, message, attachment_name, status, office_reply, replied_at, created_at')
+        .eq('file_id', String(session.fileId))
+        .eq('idempotency_key', cleanIdempotencyKey)
+        .maybeSingle();
+
+      if (existing) {
+        return res.status(200).json({ ok: true, submission: existing, deduplicated: true });
+      }
     }
 
     // حدّ الإرسال من نفس الملف خلال ساعة
@@ -165,58 +154,50 @@ export default async function handler(req, res) {
 
     let attachmentName = null;
     let attachmentPath = null;
+    let attachmentMime = null;
+    let attachmentSize = null;
+    let attachmentSha256 = null;
 
-    if (attachment && attachment.dataBase64 && attachment.name) {
-      const safeName = sanitizeFileName(attachment.name);
-      const lower = safeName.toLowerCase();
-      const hasAllowedExt = ALLOWED_EXTENSIONS.some((ext) => lower.endsWith(ext));
-      if (!hasAllowedExt) {
-        return res.status(400).json({
-          ok: false,
-          error: 'نوع الملف غير مدعوم. المسموح: PDF، صور، أو ملفات Word.',
-        });
-      }
-      const base64Data = String(attachment.dataBase64).includes(',')
-        ? String(attachment.dataBase64).split(',')[1]
-        : String(attachment.dataBase64);
-      const buffer = Buffer.from(base64Data, 'base64');
+    if (uploadedAttachment && uploadedAttachment.path && uploadedAttachment.name) {
+      const safeFileId = String(session.fileId).replace(/[^a-zA-Z0-9_-]/g, '_');
+      const requestedPath = String(uploadedAttachment.path).trim();
 
-      if (!buffer.length || buffer.length > MAX_FILE_BYTES) {
-        return res.status(400).json({
-          ok: false,
-          error: 'حجم الملف المرفق يجب ألا يتجاوز 3 ميجابايت.',
-        });
-      }
-      if (!hasValidMagicBytes(buffer, lower)) {
-        return res.status(400).json({
-          ok: false,
-          error: 'تعذر التحقق من صيغة الملف المرفق. يرجى اختيار ملف سليم.',
-        });
+      // التحقق من أن المسار يتبع ملف هذه الجلسة فقط
+      if (!requestedPath.startsWith(`${safeFileId}/`) || requestedPath.includes('..')) {
+        return res.status(400).json({ ok: false, error: 'مسار الملف المرفق غير صالح.' });
       }
 
-      const objectPath = `${session.fileCode}/${Date.now()}-${crypto.randomBytes(4).toString('hex')}-${safeName}`;
-      const { error: uploadError } = await supabase.storage
+      const { data: blob, error: dlError } = await supabase.storage
         .from('portal-attachments')
-        .upload(objectPath, buffer, {
-          contentType: attachment.type || 'application/octet-stream',
-          upsert: false,
-        });
+        .download(requestedPath);
 
-      if (uploadError) {
-        console.error('portal-attachments upload error:', uploadError.message);
-        return res.status(503).json({
+      if (dlError || !blob) {
+        return res.status(400).json({ ok: false, error: 'تعذر العثور على الملف المرفق. يرجى إعادة رفعه.' });
+      }
+
+      const arrayBuf = await blob.arrayBuffer();
+      const buffer = Buffer.from(arrayBuf);
+      const detectedMime = detectMimeFromMagicBytes(buffer);
+
+      if (!buffer.length || buffer.length > MAX_FILE_BYTES || !detectedMime) {
+        await supabase.storage.from('portal-attachments').remove([requestedPath]).catch(() => {});
+        return res.status(400).json({
           ok: false,
-          error: 'تعذر رفع الملف المرفق حاليًا. يرجى المحاولة مرة أخرى.',
+          error: 'الملف المرفق غير صالح أو يتجاوز 5 ميجابايت. المسموح: PDF أو JPG/PNG/WebP فقط.',
         });
       }
 
-      attachmentName = safeName;
-      attachmentPath = objectPath;
+      attachmentName = sanitizeFileName(uploadedAttachment.name);
+      attachmentPath = requestedPath;
+      attachmentMime = detectedMime;
+      attachmentSize = buffer.length;
+      attachmentSha256 = crypto.createHash('sha256').update(buffer).digest('hex');
     }
 
     const referenceCode = `REQ-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
     const insertRecord = {
       reference_code: referenceCode,
+      idempotency_key: cleanIdempotencyKey,
       file_type: String(session.fileType || 'judicial'),
       file_id: String(session.fileId),
       file_code: String(session.fileCode),
@@ -228,7 +209,12 @@ export default async function handler(req, res) {
       message: cleanMessage,
       attachment_name: attachmentName,
       attachment_path: attachmentPath,
+      attachment_mime: attachmentMime,
+      attachment_size: attachmentSize,
+      attachment_sha256: attachmentSha256,
       status: 'pending',
+      notification_status: 'pending',
+      notification_attempts: 0,
     };
 
     const { data: inserted, error: insertError } = await supabase
@@ -238,6 +224,17 @@ export default async function handler(req, res) {
       .single();
 
     if (insertError || !inserted) {
+      if (insertError?.code === '23505' && cleanIdempotencyKey) {
+        const { data: existing } = await supabase
+          .from('portal_submissions')
+          .select('id, reference_code, category, subject, message, attachment_name, status, office_reply, replied_at, created_at')
+          .eq('file_id', String(session.fileId))
+          .eq('idempotency_key', cleanIdempotencyKey)
+          .maybeSingle();
+        if (existing) {
+          return res.status(200).json({ ok: true, submission: existing, deduplicated: true });
+        }
+      }
       console.error('portal_submissions insert error:', insertError?.message);
       if (attachmentPath) {
         await supabase.storage.from('portal-attachments').remove([attachmentPath]).catch(() => {});
@@ -248,9 +245,11 @@ export default async function handler(req, res) {
       });
     }
 
-    // إشعار عبر Resend يتضمن زر الرد السريع المباشر
+    // إرسال إشعار Resend وتسجيل نتيجته في قاعدة البيانات
     const resendKey = process.env.RESEND_API_KEY;
     const notifyEmail = process.env.CONSULTATION_NOTIFY_EMAIL;
+    let notifStatus = 'skipped';
+    let notifError = null;
 
     if (resendKey && notifyEmail) {
       try {
@@ -281,11 +280,11 @@ export default async function handler(req, res) {
                 الرد على الرسالة وتحديث حالتها
               </a>
             </p>
-            <p style="font-size: 12px; color: #627d98;">بمجرد كتابة ردك من هذا الرابط، سيظهر مباشرة في بوابة العميل بحالة «تم الرد».</p>
+            <p style="font-size: 12px; color: #627d98;">صلاحية رابط الرد 72 ساعة. بمجرد كتابة ردك سيظهر في بوابة العميل بحالة «تم الرد».</p>
           </div>
         `;
 
-        await fetch('https://api.resend.com/emails', {
+        const mailRes = await fetch('https://api.resend.com/emails', {
           method: 'POST',
           headers: {
             Authorization: `Bearer ${resendKey}`,
@@ -298,9 +297,27 @@ export default async function handler(req, res) {
             html,
           }),
         });
+
+        if (mailRes.ok) {
+          notifStatus = 'sent';
+        } else {
+          notifStatus = 'failed';
+          const errText = await mailRes.text().catch(() => '');
+          notifError = `HTTP ${mailRes.status}: ${errText.slice(0, 200)}`;
+        }
       } catch (mailErr) {
-        console.warn('Portal Resend notify error:', mailErr.message);
+        notifStatus = 'failed';
+        notifError = String(mailErr?.message || 'Resend request error').slice(0, 200);
       }
+
+      await supabase
+        .from('portal_submissions')
+        .update({
+          notification_status: notifStatus,
+          notification_attempts: 1,
+          last_notification_error: notifError,
+        })
+        .eq('id', inserted.id);
     }
 
     return res.status(200).json({ ok: true, submission: inserted });
