@@ -3,7 +3,7 @@ import Head from 'next/head';
 import Link from 'next/link';
 import Layout from '../components/Layout';
 import Icon from '../components/Icon';
-import { SITE_URL, SITE_NAME } from '../lib/seo';
+import { SITE_URL, SITE_NAME, ORGANIZATION_SCHEMA, WEBSITE_SCHEMA } from '../lib/seo';
 
 // أسئلة عملية مرتبة وفق رحلة العميل، بإجابات واضحة دون وعود بنتيجة قضائية محددة.
 const faqItems = [
@@ -53,17 +53,38 @@ export default function FAQ() {
         <meta name="twitter:title" content={`الأسئلة الشائعة | ${SITE_NAME}`} />
         <meta name="twitter:description" content="إجابات عملية عن الاستشارات القانونية وخدمات الأفراد والشركات والمستثمرين وطرق التواصل والمتابعة." />
         <meta name="twitter:image" content={`${SITE_URL}/og-image.jpg`} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": faqItems.map((item) => ({
-              "@type": "Question",
-              "name": item.q,
-              "acceptedAnswer": { "@type": "Answer", "text": item.a }
-            }))
-          })
-        }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@graph': [
+                ORGANIZATION_SCHEMA,
+                WEBSITE_SCHEMA,
+                {
+                  '@type': 'FAQPage',
+                  '@id': `${SITE_URL}/faq#webpage`,
+                  url: `${SITE_URL}/faq`,
+                  name: `الأسئلة الشائعة | ${SITE_NAME}`,
+                  isPartOf: { '@id': `${SITE_URL}/#website` },
+                  about: { '@id': `${SITE_URL}/#organization` },
+                  mainEntity: faqItems.map((item) => ({
+                    '@type': 'Question',
+                    name: item.q,
+                    acceptedAnswer: { '@type': 'Answer', text: item.a },
+                  })),
+                },
+                {
+                  '@type': 'BreadcrumbList',
+                  itemListElement: [
+                    { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: `${SITE_URL}/` },
+                    { '@type': 'ListItem', position: 2, name: 'الأسئلة الشائعة', item: `${SITE_URL}/faq` },
+                  ],
+                },
+              ],
+            }),
+          }}
+        />
       </Head>
 
       {/* مدخل مختصر يوضح قيمة الصفحة قبل عرض الأسئلة العملية. */}

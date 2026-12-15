@@ -12,6 +12,7 @@ import {
   SITE_URL,
   SITE_NAME,
   OG_IMAGE,
+  ORGANIZATION_SCHEMA,
   FOUNDER_SCHEMA,
   WEBSITE_SCHEMA,
 } from '../lib/seo';
@@ -57,6 +58,7 @@ export default function Home({ articles, news, googleReviews }) {
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@graph': [
+                ORGANIZATION_SCHEMA,
                 FOUNDER_SCHEMA,
                 {
                   '@type': 'WebPage',

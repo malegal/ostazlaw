@@ -2,7 +2,14 @@ import { getAllArticles, getAllNews } from '../lib/github';
 import { SITE_URL } from '../lib/seo';
 import { SPECIALTY_PATHS } from '../lib/specialties-data';
 
-const STATIC_LASTMOD = '2026-12-11T00:00:00.000Z';
+const STATIC_LASTMOD = '2026-12-15T00:00:00.000Z';
+
+const SECTOR_PATHS = [
+  '/sectors',
+  '/sectors/individuals',
+  '/sectors/business',
+  '/sectors/investors',
+];
 
 function escapeXml(str) {
   return String(str ?? '')
@@ -33,6 +40,12 @@ export async function getServerSideProps({ res }) {
       path,
       changefreq: 'monthly',
       priority: '0.85',
+      lastmod: STATIC_LASTMOD,
+    })),
+    ...SECTOR_PATHS.map((path) => ({
+      path,
+      changefreq: 'monthly',
+      priority: '0.8',
       lastmod: STATIC_LASTMOD,
     })),
     { path: '/articles', changefreq: 'daily', priority: '0.8', lastmod: STATIC_LASTMOD },

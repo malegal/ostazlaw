@@ -6,7 +6,14 @@ import { remark } from 'remark';
 import html from 'remark-html';
 import { useState, useEffect } from 'react';
 import Icon from '../../components/Icon';
-import { SITE_URL, SITE_NAME, absoluteUrl } from '../../lib/seo';
+import {
+  SITE_URL,
+  SITE_NAME,
+  ORGANIZATION_SCHEMA,
+  FOUNDER_SCHEMA,
+  WEBSITE_SCHEMA,
+  absoluteUrl,
+} from '../../lib/seo';
 
 export default function ArticlePage({ article, contentHtml }) {
   const [shareOpen, setShareOpen] = useState(false);
@@ -57,21 +64,41 @@ export default function ArticlePage({ article, contentHtml }) {
         {publishedDate && <meta property="article:published_time" content={publishedDate} />}
         {publishedDate && <meta property="article:modified_time" content={publishedDate} />}
         <meta property="article:author" content={article.author || 'محمود عبد الحميد جاد الرب'} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Article",
-            "mainEntityOfPage": { "@type": "WebPage", "@id": articleUrl },
-            "headline": article.title,
-            "description": articleDescription,
-            "image": [articleImage],
-            "datePublished": publishedDate,
-            "dateModified": publishedDate,
-            "author": { "@type": "Person", "name": article.author || 'محمود عبد الحميد جاد الرب' },
-            "publisher": { "@type": "Organization", "name": SITE_NAME, "logo": { "@type": "ImageObject", "url": `${SITE_URL}/icon-512.png` } },
-            "inLanguage": "ar-EG"
-          })
-        }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@graph': [
+                ORGANIZATION_SCHEMA,
+                FOUNDER_SCHEMA,
+                WEBSITE_SCHEMA,
+                {
+                  '@type': 'Article',
+                  '@id': `${articleUrl}#article`,
+                  mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
+                  headline: article.title,
+                  description: articleDescription,
+                  image: [articleImage],
+                  datePublished: publishedDate,
+                  dateModified: publishedDate,
+                  author: { '@id': `${SITE_URL}/#founder` },
+                  publisher: { '@id': `${SITE_URL}/#organization` },
+                  inLanguage: 'ar-EG',
+                  isPartOf: { '@id': `${SITE_URL}/#website` },
+                },
+                {
+                  '@type': 'BreadcrumbList',
+                  itemListElement: [
+                    { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: `${SITE_URL}/` },
+                    { '@type': 'ListItem', position: 2, name: 'المقالات والرأي القانوني', item: `${SITE_URL}/articles` },
+                    { '@type': 'ListItem', position: 3, name: article.title, item: articleUrl },
+                  ],
+                },
+              ],
+            }),
+          }}
+        />
       </Head>
 
       <div className="article-wrapper">
