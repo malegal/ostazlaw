@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useState, useEffect, useRef } from 'react';
 import Icon from './Icon';
+import { trackEvent } from '../lib/analytics';
 
 export default function Header() {
   const router = useRouter();
@@ -72,13 +73,13 @@ export default function Header() {
           <Link href="/contact" className={isActive('/contact') ? 'active' : ''}>تواصل معنا</Link>
         </nav>
         <div className="header-actions">
-          <Link href="/contact?tab=consult#service-form" className="header-consult-link">استشارة أولية</Link>
+          <Link href="/contact?tab=consult#service-form" className="header-consult-link" onClick={() => trackEvent('consultation_start', { location: 'header' })}>استشارة أولية</Link>
           <Link href="/client-inquiry" className="header-track-link"><Icon name="user" /> بوابة العميل</Link>
-          <a href="tel:+201101076000" className="header-phone" aria-label="اتصال هاتفي" title="اتصال هاتفي">
+          <a href="tel:+201101076000" className="header-phone" aria-label="اتصال هاتفي" title="اتصال هاتفي" onClick={() => trackEvent('phone_click', { location: 'header_desktop' })}>
             <Icon name="phone" />
             <span dir="ltr">+20 110 107 6000</span>
           </a>
-          <a href="tel:+201101076000" className="header-mobile-phone" aria-label="اتصال هاتفي" title="اتصال هاتفي"><Icon name="phone" /></a>
+          <a href="tel:+201101076000" className="header-mobile-phone" aria-label="اتصال هاتفي" title="اتصال هاتفي" onClick={() => trackEvent('phone_click', { location: 'header_mobile' })}><Icon name="phone" /></a>
           <button ref={menuToggleRef} className="menu-toggle" onClick={toggleMenu} aria-label="فتح القائمة" aria-expanded={menuOpen} aria-controls="mobile-navigation">
             <Icon name="bars-staggered" />
           </button>

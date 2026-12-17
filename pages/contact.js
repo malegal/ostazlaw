@@ -4,6 +4,7 @@ import Head from 'next/head';
 import { useState, useEffect } from 'react';
 import Icon from '../components/Icon';
 import { SITE_URL, ORGANIZATION_SCHEMA, FOUNDER_SCHEMA, WEBSITE_SCHEMA } from '../lib/seo';
+import { trackEvent } from '../lib/analytics';
 
 const SITE = SITE_URL;
 
@@ -117,6 +118,7 @@ export default function Contact() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    trackEvent('consultation_submit_attempt', { form: 'service_form' });
     setSubmitError('');
     setSubmitting(true);
     const form = e.currentTarget;
@@ -181,6 +183,11 @@ export default function Contact() {
       setUploadWarning(result.warning || '');
       setSentChannel(payload.preferredChannel === 'واتساب' ? 'whatsapp' : 'email');
       setSubmitted(true);
+      trackEvent('consultation_submit_success', {
+        form: 'service_form',
+        preferred_channel: payload.preferredChannel === 'واتساب' ? 'whatsapp' : 'email',
+        has_attachment: Boolean(attachmentPayload),
+      });
       form.reset();
       setSelectedFileName('');
     } catch (err) {

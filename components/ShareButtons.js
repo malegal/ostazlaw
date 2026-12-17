@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Icon from './Icon';
+import { trackEvent } from '../lib/analytics';
 
 export default function ShareButtons({ url, title }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -21,11 +22,11 @@ export default function ShareButtons({ url, title }) {
         <Icon name="share-alt" />
       </button>
       <div className={`share-popup ${isOpen ? 'open' : ''}`}>
-        <a href={shareLinks.facebook} target="_blank" rel="noopener noreferrer" className="share-icon facebook" onClick={closeShare} title="فيسبوك"><Icon name="facebook-f" /></a>
-        <a href={shareLinks.twitter} target="_blank" rel="noopener noreferrer" className="share-icon twitter" onClick={closeShare} title="مشاركة على X"><Icon name="x" /></a>
-        <a href={shareLinks.linkedin} target="_blank" rel="noopener noreferrer" className="share-icon linkedin" onClick={closeShare} title="لينكد إن"><Icon name="linkedin-in" /></a>
-        <a href={shareLinks.whatsapp} target="_blank" rel="noopener noreferrer" className="share-icon whatsapp" onClick={closeShare} title="واتساب"><Icon name="whatsapp" /></a>
-        <a href={shareLinks.telegram} target="_blank" rel="noopener noreferrer" className="share-icon telegram" onClick={closeShare} title="تليجرام"><Icon name="telegram-plane" /></a>
+        <a href={shareLinks.facebook} target="_blank" rel="noopener noreferrer" className="share-icon facebook" onClick={() => { trackEvent('share', { method: 'facebook', content_type: 'article' }); closeShare(); }} title="فيسبوك"><Icon name="facebook-f" /></a>
+        <a href={shareLinks.twitter} target="_blank" rel="noopener noreferrer" className="share-icon twitter" onClick={() => { trackEvent('share', { method: 'x', content_type: 'article' }); closeShare(); }} title="مشاركة على X"><Icon name="x" /></a>
+        <a href={shareLinks.linkedin} target="_blank" rel="noopener noreferrer" className="share-icon linkedin" onClick={() => { trackEvent('share', { method: 'linkedin', content_type: 'article' }); closeShare(); }} title="لينكد إن"><Icon name="linkedin-in" /></a>
+        <a href={shareLinks.whatsapp} target="_blank" rel="noopener noreferrer" className="share-icon whatsapp" onClick={() => { trackEvent('share', { method: 'whatsapp', content_type: 'article' }); closeShare(); }} title="واتساب"><Icon name="whatsapp" /></a>
+        <a href={shareLinks.telegram} target="_blank" rel="noopener noreferrer" className="share-icon telegram" onClick={() => { trackEvent('share', { method: 'telegram', content_type: 'article' }); closeShare(); }} title="تليجرام"><Icon name="telegram-plane" /></a>
       </div>
       <style jsx>{`
         .share-wrapper { position: relative; display: inline-block; }

@@ -1,6 +1,7 @@
 import Icon from './Icon';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
+import { trackEvent } from '../lib/analytics';
 
 export default function FloatingButtons() {
   const [visible, setVisible] = useState(false);
@@ -50,7 +51,7 @@ export default function FloatingButtons() {
       <button
         ref={triggerRef}
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => { trackEvent('contact_router_open'); setOpen(true); }}
         className={`float-contact-btn ${visible ? 'is-visible' : ''}`}
         aria-haspopup="dialog"
         aria-expanded={open}
@@ -99,7 +100,7 @@ export default function FloatingButtons() {
               <Link
                 href="/contact?tab=consult#service-form"
                 className="contact-router-card is-primary"
-                onClick={() => setOpen(false)}
+                onClick={() => { trackEvent('consultation_start', { location: 'floating_contact', audience: 'new_visitor' }); setOpen(false); }}
               >
                 <div className="contact-router-icon">
                   <Icon name="file-signature" />
@@ -114,7 +115,7 @@ export default function FloatingButtons() {
               <Link
                 href="/client-inquiry?intent=message"
                 className="contact-router-card"
-                onClick={() => setOpen(false)}
+                onClick={() => { trackEvent('client_portal_click', { location: 'floating_contact' }); setOpen(false); }}
               >
                 <div className="contact-router-icon">
                   <Icon name="folder-open" />
@@ -129,7 +130,7 @@ export default function FloatingButtons() {
 
             <div className="contact-router-foot">
               <span>للحالات العاجلة فقط:</span>
-              <a href="tel:+201101076000" dir="ltr">+20 110 107 6000</a>
+              <a href="tel:+201101076000" dir="ltr" onClick={() => trackEvent('phone_click', { location: 'floating_contact' })}>+20 110 107 6000</a>
             </div>
           </div>
         </div>

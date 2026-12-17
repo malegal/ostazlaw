@@ -1,8 +1,10 @@
 import Link from 'next/link';
 import Icon from './Icon';
+import { trackEvent } from '../lib/analytics';
 
 function openProtectedEmail(e) {
   e.preventDefault();
+  trackEvent('email_click', { location: 'footer' });
   const user = ['ma', 'law', 'firm'].join('.');
   const domain = ['outlook', 'com'].join('.');
   window.location.href = `mailto:${user}@${domain}`;
@@ -39,11 +41,11 @@ export default function Footer() {
         </div>
         <div className="footer-col">
           <h4>اتصال</h4>
-          <a href="tel:+201101076000"><Icon name="phone" /> <span dir="ltr">+20 110 107 6000</span></a>
+          <a href="tel:+201101076000" onClick={() => trackEvent('phone_click', { location: 'footer' })}><Icon name="phone" /> <span dir="ltr">+20 110 107 6000</span></a>
           <a href="#contact-email" onClick={openProtectedEmail} aria-label="راسلنا عبر البريد الإلكتروني الرسمي">
             <Icon name="envelope" /> راسلنا عبر البريد الإلكتروني
           </a>
-          <a href="https://maps.google.com/maps?cid=12356417319018489130" target="_blank" rel="noopener noreferrer"><Icon name="map-marker-alt" /> الموقع الجغرافي</a>
+          <a href="https://maps.google.com/maps?cid=12356417319018489130" target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('map_click', { location: 'footer' })}><Icon name="map-marker-alt" /> الموقع الجغرافي</a>
         </div>
       </div>
       <div className="footer-bottom">
