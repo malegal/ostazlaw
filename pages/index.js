@@ -34,14 +34,14 @@ export default function Home({ articles, news, googleReviews }) {
   return (
     <Layout>
       <Head>
-        <title>مكتب جاد الرب للمحاماة بأسوان | محمود عبد الحميد جاد الرب</title>
-        <meta name="description" content="مكتب جاد الرب للمحاماة في أسوان، يديره الأستاذ محمود عبد الحميد جاد الرب، المحامي بالنقض والدستورية والإدارية العليا، بخبرة مهنية منذ 2005." />
+        <title>محامي في أسوان | مكتب جاد الرب للمحاماة – محمود عبد الحميد</title>
+        <meta name="description" content="محامي في أسوان بخبرة مهنية منذ 2005. مكتب جاد الرب للمحاماة بإدارة الأستاذ محمود عبد الحميد جاد الرب، المحامي بالنقض والدستورية والإدارية العليا. احجز استشارتك القانونية الأولية في أسوان ومختلف محافظات مصر." />
         <link rel="canonical" href={`${SITE_URL}/`} />
         <link rel="preload" as="image" href="/hero-legal-aswan.webp" type="image/webp" />
-        <meta property="og:title" content="مكتب جاد الرب للمحاماة في أسوان | مسألتك القانونية لا تواجهها وحدك" />
+        <meta property="og:title" content="محامي في أسوان | مكتب جاد الرب للمحاماة – محمود عبد الحميد" />
         <meta
           property="og:description"
-          content="نصغي إليك أولاً، ونفحص مستنداتك، ونشرح لك الموقف القانوني والخيارات بلغة واضحة قبل أي خطوة."
+          content="محامي في أسوان بخبرة مهنية منذ 2005. مكتب جاد الرب للمحاماة بإدارة الأستاذ محمود عبد الحميد جاد الرب، المحامي بالنقض والدستورية والإدارية العليا. احجز استشارتك القانونية الأولية في أسوان ومختلف محافظات مصر."
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${SITE_URL}/`} />
@@ -64,7 +64,7 @@ export default function Home({ articles, news, googleReviews }) {
                   '@type': 'WebPage',
                   '@id': `${SITE_URL}/#webpage`,
                   url: `${SITE_URL}/`,
-                  name: 'مكتب جاد الرب للمحاماة بأسوان | محمود عبد الحميد جاد الرب',
+                  name: 'محامي في أسوان | مكتب جاد الرب للمحاماة – محمود عبد الحميد',
                   description: 'استشارة قانونية أولية وخدمات قانونية للأفراد والشركات والمستثمرين في أسوان ومختلف محافظات مصر.',
                   isPartOf: { '@id': `${SITE_URL}/#website` },
                   about: { '@id': `${SITE_URL}/#organization` },
@@ -202,7 +202,7 @@ export default function Home({ articles, news, googleReviews }) {
             <p>اختر ما يشبه موقفك، وستعرف كيف نقف معك.</p>
           </div>
           <div className="client-segments-grid">
-            <Link href="/specialties" className="client-segment-card client-segment-individuals reveal">
+            <Link href="/sectors/individuals" className="client-segment-card client-segment-individuals reveal">
               <div className="client-segment-image" role="img" aria-label="الاستشارات القانونية للأفراد والأسر"></div>
               <div className="client-segment-body">
                 <span className="client-segment-kicker">للأفراد والأسر</span>
@@ -219,7 +219,7 @@ export default function Home({ articles, news, googleReviews }) {
               </div>
             </Link>
 
-            <Link href="/specialties/business-commercial" className="client-segment-card client-segment-business reveal">
+            <Link href="/sectors/business" className="client-segment-card client-segment-business reveal">
               <div className="client-segment-image" role="img" aria-label="الخدمات القانونية للشركات والمنشآت"></div>
               <div className="client-segment-body">
                 <span className="client-segment-kicker">للشركات والمنشآت</span>
@@ -236,7 +236,7 @@ export default function Home({ articles, news, googleReviews }) {
               </div>
             </Link>
 
-            <Link href="/specialties/business-commercial" className="client-segment-card client-segment-entrepreneurs reveal">
+            <Link href="/sectors/investors" className="client-segment-card client-segment-entrepreneurs reveal">
               <div className="client-segment-image" role="img" aria-label="الاستشارات القانونية للمستثمرين ورجال الأعمال"></div>
               <div className="client-segment-body">
                 <span className="client-segment-kicker">للمستثمرين ورجال الأعمال</span>
@@ -265,35 +265,35 @@ export default function Home({ articles, news, googleReviews }) {
             <p>لا تقلق من التصنيف. احكِ لنا ما حدث، ونحدد نحن المجال القانوني المناسب.</p>
           </div>
           <div className="practice-grid">
-            <Link href="/specialties" className="practice-link">
+            <Link href="/specialties/contracts-civil" className="practice-link">
               <div className="practice-card reveal">
                 <div className="icon-wrap"><Icon name="gavel" /></div>
                 <h3>المنازعات المدنية</h3>
                 <p>خلاف على عقد أو ملكية أو إيجار أو تعويض.</p>
               </div>
             </Link>
-            <Link href="/specialties" className="practice-link">
+            <Link href="/specialties/business-commercial" className="practice-link">
               <div className="practice-card reveal">
                 <div className="icon-wrap"><Icon name="chart-pie" /></div>
                 <h3>المعاملات التجارية</h3>
                 <p>شراكة أو صفقة أو عقد تجاري تريد تأمينه.</p>
               </div>
             </Link>
-            <Link href="/specialties" className="practice-link">
+            <Link href="/sectors/business" className="practice-link">
               <div className="practice-card reveal">
                 <div className="icon-wrap"><Icon name="building" /></div>
                 <h3>الخدمات القانونية للأعمال</h3>
                 <p>مشروع أو شركة تريد أن تقف على أساس قانوني سليم.</p>
               </div>
             </Link>
-            <Link href="/specialties" className="practice-link">
+            <Link href="/specialties/administrative" className="practice-link">
               <div className="practice-card reveal">
                 <div className="icon-wrap"><Icon name="landmark" /></div>
                 <h3>القضاء الإداري والمنازعات الحكومية</h3>
                 <p>قرار حكومي أضرّ بك وتريد الطعن فيه.</p>
               </div>
             </Link>
-            <Link href="/specialties" className="practice-link">
+            <Link href="/specialties/appeals" className="practice-link">
               <div className="practice-card reveal">
                 <div className="icon-wrap"><Icon name="scale-balanced" /></div>
                 <h3>الطعون القانونية</h3>
@@ -767,9 +767,37 @@ export default function Home({ articles, news, googleReviews }) {
             grid-template-columns: 1fr;
             gap: 2.2rem;
           }
+          .welcome-hero-copy {
+            display: flex;
+            flex-direction: column;
+          }
+          .welcome-hero-title {
+            order: 1;
+          }
+          .welcome-hero-lead {
+            order: 2;
+            margin-bottom: 1.15rem;
+          }
+          .welcome-cta-group {
+            order: 3;
+            margin: 0.25rem 0 0.75rem;
+          }
+          .welcome-track-link-wrap {
+            order: 4;
+            margin-bottom: 1.5rem;
+          }
+          .welcome-hero-body {
+            order: 5;
+          }
+          .welcome-lawyer-sig {
+            order: 6;
+          }
+          .welcome-quote {
+            order: 7;
+          }
           .welcome-hero-portrait {
-            order: -1;
-            max-width: 300px;
+            max-width: 280px;
+            margin: 0 auto;
           }
         }
       `}</style>

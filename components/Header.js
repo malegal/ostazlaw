@@ -12,6 +12,7 @@ export default function Header() {
 
   const isActive = (href) => {
     if (href === '/') return router.pathname === '/';
+    if (href === '/sectors') return router.pathname === '/sectors' || router.pathname.startsWith('/sectors/');
     if (href === '/specialties') return router.pathname === '/specialties' || router.pathname.startsWith('/specialties/');
     if (href === '/articles') {
       return ['/articles', '/news-archive', '/article/[slug]', '/news/[slug]', '/blog'].includes(router.pathname);
@@ -64,6 +65,7 @@ export default function Header() {
         <nav className="header-nav">
           <Link href="/" className={isActive('/') ? 'active' : ''}>الرئيسية</Link>
           <Link href="/about" className={isActive('/about') ? 'active' : ''}>عن المكتب</Link>
+          <Link href="/sectors" className={isActive('/sectors') ? 'active' : ''}>خدماتنا</Link>
           <Link href="/specialties" className={isActive('/specialties') ? 'active' : ''}>التخصصات</Link>
           <Link href="/articles" className={isActive('/articles') ? 'active' : ''}>
             <span className="desktop-nav-label-full">المقالات والرأي القانوني</span>
@@ -98,6 +100,7 @@ export default function Header() {
         <nav>
           <Link href="/" className={isActive('/') ? 'active' : ''} onClick={closeMenu}>الرئيسية</Link>
           <Link href="/about" className={isActive('/about') ? 'active' : ''} onClick={closeMenu}>عن المكتب</Link>
+          <Link href="/sectors" className={isActive('/sectors') ? 'active' : ''} onClick={closeMenu}>خدماتنا</Link>
           <Link href="/specialties" className={isActive('/specialties') ? 'active' : ''} onClick={closeMenu}>التخصصات</Link>
           <Link href="/articles" className={isActive('/articles') ? 'active' : ''} onClick={closeMenu}>المقالات والرأي القانوني</Link>
           <Link href="/faq" className={isActive('/faq') ? 'active' : ''} onClick={closeMenu}>الأسئلة الشائعة</Link>
