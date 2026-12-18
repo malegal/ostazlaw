@@ -8,6 +8,7 @@ import '@fontsource/montserrat/700.css';
 import Script from 'next/script';
 import { useRouter } from 'next/router';
 import { useEffect } from 'react';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import { trackPageView } from '../lib/analytics';
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
@@ -34,7 +35,10 @@ function MyApp({ Component, pageProps }) {
       style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}
     >
       {process.env.NODE_ENV === 'production' && !isPrivateClientRoute && (
-        <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />
+        <>
+          <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />
+          <SpeedInsights />
+        </>
       )}
       {GA_ID && !isPrivateClientRoute && (
         <>

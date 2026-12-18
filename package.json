@@ -12,6 +12,7 @@
     "@fontsource/montserrat": "^5.0.0",
     "@fontsource/playfair-display": "^5.0.0",
     "@supabase/supabase-js": "^2.43.5",
+    "@vercel/speed-insights": "^2.1.1",
     "gray-matter": "^4.0.3",
     "next": "^16.5.1",
     "react": "18.3.1",
